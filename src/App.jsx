@@ -3,8 +3,9 @@ import './App.css'
 function App() {
   return (
     <main className="notebook-container">
-      {/* Sección 1: Encabezado / Botiquín Emocional */}
-      <section className="paper-card hero-card">
+      {/* Nota 1: Botiquín Emocional */}
+      <section className="sticky-note hero-note">
+        <div className="tape-top"></div>
         <h1 className="hero-title handwritten">Botiquín Emocional</h1>
         <div>
           <span className="handwritten highlight-badge">
@@ -16,8 +17,9 @@ function App() {
         </p>
       </section>
 
-      {/* Sección 2: Enfoque transversal / Modelo ecológico */}
-      <section className="paper-card enfoque-card">
+      {/* Nota 2: Enfoque transversal */}
+      <section className="sticky-note enfoque-note">
+        <div className="tape-top"></div>
         <h2 className="section-title handwritten">Enfoque transversal</h2>
         <div className="section-subtitle">Modelo ecológico</div>
         
