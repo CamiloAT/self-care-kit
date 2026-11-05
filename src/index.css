@@ -1,0 +1,27 @@
+:root {
+  --bg-paper: #FAF8F5;
+  --text-main: #3D3A37;
+  --accent-pink: #F8D7DA;
+  --accent-purple: #E2D9F3;
+  --accent-teal: #D1E7DD;
+  --accent-orange: #FFE8D6;
+  --border-doodle: #A09385;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-paper);
+  /* Patrón suave de líneas de libreta */
+  background-image: linear-gradient(#E8ECEF 1px, transparent 1px);
+  background-size: 100% 28px;
+  color: var(--text-main);
+  font-family: 'Quicksand', sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.handwritten {
+  font-family: 'Caveat', cursive;
+}
