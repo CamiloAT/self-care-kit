@@ -1,0 +1,22 @@
+/* ==========================================================================
+   Section placeholder page
+   A single centered note with the section name until the real content
+   is ready.
+   ========================================================================== */
+
+.section-note {
+  grid-column: 1 / -1;
+  justify-self: center;
+
+  width: 100%;
+  max-width: 620px;
+  padding: clamp(44px, 6vh, 64px) 40px clamp(36px, 5vh, 52px);
+
+  background-color: #fffdf0;
+  transform: rotate(-0.6deg);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}

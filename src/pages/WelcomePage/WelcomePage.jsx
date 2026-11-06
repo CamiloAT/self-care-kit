@@ -1,5 +1,7 @@
+import { Link } from 'react-router-dom'
 import Highlight from '../../components/Highlight/Highlight.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
+import { sections } from '../../data/sections.js'
 import './WelcomePage.css'
 
 /**
@@ -106,11 +108,27 @@ function WelcomePage() {
       <StickyNote id="contents" className="contents-note" tape="green">
         <h2 className="section-title handwritten">Contenidos</h2>
         <ol className="contents-list">
-          <li>Necesito Calmarme</li>
-          <li>Un encuentro / situación me afectó</li>
-          <li>Estoy agotado</li>
-          <li>Quiero cuidarme antes de llegar al límite</li>
-          <li>Mi kit de bienestar</li>
+          {sections.map((section, index) => (
+            <li key={section.slug}>
+              <Link className="contents-item" to={`/${section.slug}`}>
+                <span
+                  className="contents-number"
+                  style={{ color: section.color }}
+                  aria-hidden="true"
+                >
+                  {index + 1}
+                </span>
+                <span className="contents-title">{section.title}</span>
+                <svg
+                  className="contents-arrow"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            </li>
+          ))}
         </ol>
       </StickyNote>
     </main>

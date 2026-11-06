@@ -1,7 +1,8 @@
 /* ==========================================================================
    Floating kit navigation
-   Pinned to the top-right corner and always visible. Clicking the kit
-   opens a small note-shaped menu with the site routes.
+   Pinned to the top-left corner and always visible (except on the cover).
+   Clicking the kit opens a note-shaped menu that works like a notebook
+   index: "Bienvenida" groups the kit sections as nested sub-sections.
    ========================================================================== */
 
 .kit-nav {
@@ -13,7 +14,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  /* Leaves room for the tape on top of the menu */
+  gap: 18px;
 }
 
 .kit-nav__toggle {
@@ -46,39 +48,90 @@
   height: 26px;
 }
 
-/* The menu looks like a small sticky note peeled off the paper */
+/* The menu looks like a sticky note peeled off the paper, held by tape */
 .kit-nav__menu {
-  min-width: 190px;
-  padding: 10px;
+  position: relative; /* anchor for the tape */
+
+  width: 262px;
+  padding: 12px;
 
   background-color: #fffdf0;
   box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.16);
 
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-
   animation: kit-nav-in 0.16s ease-out;
 }
 
+/* ------------------------------------------------------------------
+   Top-level items
+   ------------------------------------------------------------------ */
 .kit-nav__link {
-  padding: 9px 12px;
-  border-left: 3px solid transparent;
+  display: block;
+  padding: 8px 10px;
 
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   color: #38332e;
 }
 
-.kit-nav__link:hover {
-  background-color: rgba(226, 217, 243, 0.5);
+.kit-nav__link:hover,
+.kit-nav__link.active {
+  background-color: rgba(226, 217, 243, 0.45);
 }
 
-/* NavLink adds `.active` to the current route */
-.kit-nav__link.active {
-  border-left-color: #e0a269;
-  background-color: rgba(226, 217, 243, 0.35);
+/* "Bienvenida" and its sections read as one block */
+.kit-nav__group {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed #e3dccf;
+}
+
+/* Small handwritten label that introduces the sub-sections */
+.kit-nav__sublabel {
+  margin: 2px 0 4px;
+  padding-left: 10px;
+
+  font-size: 1.05rem;
+  line-height: 1;
+  color: #a79c90;
+}
+
+/* Branch line, like a hand-drawn index */
+.kit-nav__sublist {
+  list-style: none;
+  margin: 0 0 2px 11px;
+  padding: 0 0 0 10px;
+  border-left: 2px solid #e3dccf;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.kit-nav__sublink {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 8px;
+
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  color: #5c554e;
+}
+
+.kit-nav__sublink:hover,
+.kit-nav__sublink.active {
+  background-color: rgba(226, 217, 243, 0.55);
+  color: #38332e;
+}
+
+.kit-nav__number {
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 @keyframes kit-nav-in {

@@ -1,10 +1,10 @@
 /* ==========================================================================
    Welcome page (second page)
    Three rows:
-     1. welcome note, full width
+     1. welcome note, slightly narrower than the row below
      2. environment note on the left + purpose and quote notes stacked on
         the right (2 columns on desktop)
-     3. contents note, full width
+     3. contents note, narrow and centered, with vertical buttons
    On narrow screens every column becomes a single one.
    ========================================================================== */
 
@@ -27,22 +27,6 @@
   gap: 16px;
 }
 
-.page-title {
-  font-size: clamp(2rem, 5.5vw, 3.1rem);
-  line-height: 1.1;
-  margin: 0;
-  color: #38332e;
-}
-
-/* Paragraphs: capped width so lines never run too long */
-.page-text {
-  max-width: 620px;
-  margin: 0 auto;
-  font-size: 0.98rem;
-  line-height: 1.65;
-  color: #5c554e;
-}
-
 /* ------------------------------------------------------------------
    Row 2: two columns (environment | purpose + quote)
    ------------------------------------------------------------------ */
@@ -52,13 +36,15 @@
   display: grid;
   grid-template-columns: 1fr;
   align-items: start;
-  gap: clamp(20px, 3vh, 36px);
+  /* Same logic as the notebook grid: rows need more room than columns */
+  row-gap: clamp(40px, 6vh, 64px);
+  column-gap: clamp(20px, 3vh, 36px);
 }
 
 .welcome-aside {
   display: flex;
   flex-direction: column;
-  gap: clamp(20px, 3vh, 36px);
+  gap: clamp(40px, 6vh, 64px);
 }
 
 .environment-note {
@@ -129,9 +115,9 @@
 }
 
 /* ------------------------------------------------------------------
-   Row 3: contents — full width
-   Hand-numbered list: the numbers come from a CSS counter, so the markup
-   stays semantic (an <ol>).
+   Row 3: contents — a vertical list of buttons
+   Numbers come from the data, so the <ol> stays semantic while the whole
+   row works as a link to its section.
    ------------------------------------------------------------------ */
 .contents-note {
   grid-column: 1 / -1;
@@ -153,51 +139,78 @@
 }
 
 .contents-list {
-  counter-reset: contents;
   list-style: none;
   width: 100%;
   max-width: 440px;
   margin: 0;
   padding: 0;
-  text-align: left;
 
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 
-.contents-list li {
-  counter-increment: contents;
-
+.contents-item {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
 
-  background-color: rgba(255, 255, 255, 0.75);
+  background-color: rgba(255, 255, 255, 0.8);
   box-shadow: 2px 3px 7px rgba(0, 0, 0, 0.07);
 
   font-size: 0.95rem;
   font-weight: 600;
+  text-align: left;
+  text-decoration: none;
   color: #38332e;
+
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
-.contents-list li::before {
-  content: counter(contents);
+.contents-item:hover {
+  transform: translateY(-2px);
+  background-color: #ffffff;
+  box-shadow: 3px 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.contents-item:active {
+  transform: translateY(0);
+}
+
+.contents-item:focus-visible {
+  outline: 2px solid #38332e;
+  outline-offset: 3px;
+}
+
+.contents-number {
   min-width: 1ch;
   font-family: 'Caveat', cursive;
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 1;
-  color: #a79c90;
 }
 
-/* One color per item, taken from the pill palette */
-.contents-list li:nth-child(1)::before { color: #7fbf9c; }
-.contents-list li:nth-child(2)::before { color: #e0a269; }
-.contents-list li:nth-child(3)::before { color: #a895e0; }
-.contents-list li:nth-child(4)::before { color: #e48da5; }
-.contents-list li:nth-child(5)::before { color: #a8ba5f; }
+.contents-title {
+  flex: 1;
+}
+
+.contents-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #a79c90;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.16s ease, stroke 0.16s ease;
+}
+
+.contents-item:hover .contents-arrow {
+  transform: translateX(2px);
+  stroke: #38332e;
+}
 
 /* ------------------------------------------------------------------
    Desktop: the second row splits into 7/5 columns

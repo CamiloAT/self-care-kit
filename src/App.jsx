@@ -1,8 +1,10 @@
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import KitNav from './components/KitNav/KitNav.jsx'
 import ScrollToTop from './components/ScrollToTop/ScrollToTop.jsx'
+import { sections } from './data/sections.js'
 import HomePage from './pages/HomePage/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
+import SectionPage from './pages/SectionPage/SectionPage.jsx'
 import WelcomePage from './pages/WelcomePage/WelcomePage.jsx'
 
 /**
@@ -22,6 +24,16 @@ function AppShell() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/welcome" element={<WelcomePage />} />
+
+        {/* One placeholder route per kit section */}
+        {sections.map((section) => (
+          <Route
+            key={section.slug}
+            path={`/${section.slug}`}
+            element={<SectionPage section={section} />}
+          />
+        ))}
+
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>

@@ -48,7 +48,11 @@ body {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(20px, 3vh, 36px);
+  /* More room between rows than between columns: the tape sticks out
+     ~15px above each note and the tilt shifts the corners, so notes need
+     extra vertical breathing room to avoid overlapping each other. */
+  row-gap: clamp(40px, 6vh, 64px);
+  column-gap: clamp(20px, 3vh, 36px);
 }
 
 /* Section title inside a note (Caveat) */
@@ -57,4 +61,21 @@ body {
   margin-top: 5px;
   margin-bottom: 5px;
   color: #38332e;
+}
+
+/* Page title, used by the welcome and section pages (Caveat) */
+.page-title {
+  font-size: clamp(2rem, 5.5vw, 3.1rem);
+  line-height: 1.1;
+  margin: 0;
+  color: #38332e;
+}
+
+/* Body copy with a capped line length, so lines never run too long */
+.page-text {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #5c554e;
 }
