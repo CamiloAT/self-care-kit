@@ -4,6 +4,7 @@ import ScrollToTop from './components/ScrollToTop/ScrollToTop.jsx'
 import { sections } from './data/sections.js'
 import CalmDownPage from './pages/CalmDownPage/CalmDownPage.jsx'
 import HomePage from './pages/HomePage/HomePage.jsx'
+import ListenAndBreathePage from './pages/ListenAndBreathePage/ListenAndBreathePage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
 import SectionPage from './pages/SectionPage/SectionPage.jsx'
 import WelcomePage from './pages/WelcomePage/WelcomePage.jsx'
@@ -26,6 +27,14 @@ function AppShell() {
         <Route path="/" element={<HomePage />} />
         <Route path="/welcome" element={<WelcomePage />} />
         <Route path="/calm-down" element={<CalmDownPage />} />
+        <Route
+          path="/calm-down/listen-and-breathe"
+          element={<ListenAndBreathePage />}
+        />
+        <Route
+          path="/calm-down/listen-and-breathe/:audioSlug"
+          element={<ListenAndBreathePage />}
+        />
 
         {/* One placeholder route per remaining kit section */}
         {sections

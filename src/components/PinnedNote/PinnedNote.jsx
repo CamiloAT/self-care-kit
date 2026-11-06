@@ -1,4 +1,4 @@
-import notePin from '../../assets/note-pin.svg'
+import notePin from '../../assets/svg/note-pin.svg'
 import StickyNote from '../StickyNote/StickyNote.jsx'
 import './PinnedNote.css'
 

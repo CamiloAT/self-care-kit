@@ -11,6 +11,7 @@ const pauseOptions = [
   {
     label: 'Escucha y respira',
     description: 'Audio guiado',
+    to: '/calm-down/listen-and-breathe',
     color: '#7fbf9c',
     dark: '#5f7d5a',
   },
@@ -30,8 +31,9 @@ const pauseOptions = [
 
 /**
  * First section: a short pause with three ways to calm down.
- * The options are index tabs rendered as buttons, so they keep the same
- * arrow shape and dark note border as the contents list.
+ * The options are index tabs, so they keep the same arrow shape and dark
+ * note border as the contents list. The first one links to its page; the
+ * other two are buttons for the exercises that are still to come.
  */
 function CalmDownPage() {
   return (
@@ -69,6 +71,7 @@ function CalmDownPage() {
           {pauseOptions.map((option) => (
             <IndexTab
               key={option.label}
+              to={option.to}
               color={option.color}
               dark={option.dark}
               description={option.description}

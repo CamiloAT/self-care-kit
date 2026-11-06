@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Audio transcript
+   A lined list, like a page of notes: handwritten time marks in the
+   margin and the spoken text next to them. The segment being played gets
+   a marker band, so it reads like subtitles.
+   ========================================================================== */
+
+.audio-transcript {
+  --transcript-ink: #5f7d5a;
+  --transcript-accent: rgba(168, 230, 193, 0.52);
+
+  width: 100%;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 2px dashed rgba(95, 125, 90, 0.35);
+  text-align: left;
+}
+
+.audio-transcript__title {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: #38332e;
+}
+
+.audio-transcript__hint {
+  margin: 5px 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #8a8279;
+}
+
+/* Scrolls on its own, so long transcripts never push the page */
+.audio-transcript__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 14px;
+
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  border-left: 2px solid rgba(95, 125, 90, 0.32);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(95, 125, 90, 0.45) transparent;
+}
+
+.audio-transcript__list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.audio-transcript__list::-webkit-scrollbar-thumb {
+  background-color: rgba(95, 125, 90, 0.4);
+}
+
+.audio-transcript__line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 10px;
+
+  border: 0;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: left;
+  color: #6b645c;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.audio-transcript__line:hover {
+  background-color: rgba(95, 125, 90, 0.08);
+}
+
+/* Marker band on the phrase being played */
+.audio-transcript__line.is-active {
+  color: #38332e;
+  background-image: linear-gradient(
+    100deg,
+    rgba(168, 230, 193, 0) 0%,
+    var(--transcript-accent) 3%,
+    var(--transcript-accent) 97%,
+    rgba(168, 230, 193, 0) 100%
+  );
+}
+
+.audio-transcript__line.is-active .audio-transcript__text {
+  font-weight: 600;
+}
+
+.audio-transcript__line:focus-visible {
+  outline: 2px solid var(--transcript-ink);
+  outline-offset: -2px;
+}
+
+.audio-transcript__time {
+  flex-shrink: 0;
+  min-width: 3.2ch;
+
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--transcript-ink);
+}
+
+.audio-transcript__text {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-transcript__line {
+    transition: none;
+  }
+}
