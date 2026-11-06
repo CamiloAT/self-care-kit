@@ -1,25 +1,31 @@
 /* ==========================================================================
    Index tab
-   A colored tab with a pointed right end. Used by the contents list as a
-   link, so the shape itself shows where the link goes.
+   Arrow-ended tab used by the contents list (as a link) and by in-page
+   options (as a button).
 
-   The tab color comes from `--tab-color` (set inline from the section
-   data); the pastel background is mixed from it so every section keeps
-   its own identity without extra color rules.
+   It is built in two layers: the outer element paints the dark frame and
+   the inner surface paints the pastel paper. Both share the arrow shape,
+   so the border follows the pointed end instead of being clipped away.
+
+   The tab color comes from `--tab-color`; the frame uses `--tab-dark`, a
+   dark shade of that same color, like the border of the notes.
    ========================================================================== */
 
 .index-tab {
   --tab-color: #d9d2c6;
+  --tab-dark: color-mix(in srgb, var(--tab-color) 45%, #38332e);
   --tab-point: 16px;
+  --tab-border: 2px;
 
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: block;
+  box-sizing: border-box;
   width: 100%;
-  padding: 11px calc(var(--tab-point) + 16px) 11px 16px;
+  padding: var(--tab-border);
 
-  background-color: color-mix(in srgb, var(--tab-color) 22%, #fffdf6);
+  border: 0; /* button reset */
+  appearance: none;
+
+  background-color: var(--tab-dark);
   /* Arrow-shaped right end */
   clip-path: polygon(
     0 0,
@@ -31,26 +37,53 @@
   /* box-shadow would be clipped away; a drop-shadow follows the shape */
   filter: drop-shadow(2px 3px 2px rgba(56, 51, 46, 0.16));
 
+  font-family: inherit;
   font-size: 0.95rem;
   font-weight: 600;
   text-align: left;
   text-decoration: none;
   color: #38332e;
+  cursor: pointer;
 
-  transition: transform 0.16s ease, filter 0.16s ease,
-    background-color 0.16s ease;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+/* Pastel paper inside the dark frame */
+.index-tab__surface {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px calc(var(--tab-point) + 14px) 11px 14px;
+
+  background-color: color-mix(in srgb, var(--tab-color) 22%, #fffdf6);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--tab-point)) 0,
+    100% 50%,
+    calc(100% - var(--tab-point)) 100%,
+    0 100%
+  );
+
+  transition: background-color 0.16s ease;
 }
 
 .index-tab:hover {
   transform: translateX(4px);
-  background-color: color-mix(in srgb, var(--tab-color) 34%, #fffdf6);
   filter: drop-shadow(3px 5px 4px rgba(56, 51, 46, 0.2));
+}
+
+.index-tab:hover .index-tab__surface {
+  background-color: color-mix(in srgb, var(--tab-color) 34%, #fffdf6);
 }
 
 .index-tab:focus-visible {
   outline: none;
-  background-color: color-mix(in srgb, var(--tab-color) 44%, #fffdf6);
-  box-shadow: inset 0 0 0 2px rgba(56, 51, 46, 0.75);
+}
+
+.index-tab:focus-visible .index-tab__surface {
+  box-shadow: inset 0 0 0 2px var(--tab-dark);
 }
 
 .index-tab__number {
@@ -63,8 +96,23 @@
   color: color-mix(in srgb, var(--tab-color) 68%, #38332e);
 }
 
-.index-tab__label {
+.index-tab__body {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.index-tab__label {
+  line-height: 1.25;
+}
+
+.index-tab__description {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--tab-dark) 70%, #5c554e);
+  letter-spacing: 0.01em;
 }
 
 @media (prefers-reduced-motion: reduce) {

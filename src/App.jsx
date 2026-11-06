@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import KitNav from './components/KitNav/KitNav.jsx'
 import ScrollToTop from './components/ScrollToTop/ScrollToTop.jsx'
 import { sections } from './data/sections.js'
+import CalmDownPage from './pages/CalmDownPage/CalmDownPage.jsx'
 import HomePage from './pages/HomePage/HomePage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
 import SectionPage from './pages/SectionPage/SectionPage.jsx'
@@ -24,15 +25,18 @@ function AppShell() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/welcome" element={<WelcomePage />} />
+        <Route path="/calm-down" element={<CalmDownPage />} />
 
-        {/* One placeholder route per kit section */}
-        {sections.map((section) => (
-          <Route
-            key={section.slug}
-            path={`/${section.slug}`}
-            element={<SectionPage section={section} />}
-          />
-        ))}
+        {/* One placeholder route per remaining kit section */}
+        {sections
+          .filter((section) => section.slug !== 'calm-down')
+          .map((section) => (
+            <Route
+              key={section.slug}
+              path={`/${section.slug}`}
+              element={<SectionPage section={section} />}
+            />
+          ))}
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

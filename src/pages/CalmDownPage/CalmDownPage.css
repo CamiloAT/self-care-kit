@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Calm-down page (first section)
+   Three notes: the section heading, the explanation of what overwhelm
+   feels like, and the three pause options rendered as index tabs.
+   ========================================================================== */
+
+.calm-hero-note {
+  --note-dark: #5f7d5a; /* Dark green: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 820px;
+
+  background-color: #f6fbf3; /* Very soft green */
+  transform: rotate(-1deg);
+  padding: clamp(46px, 6vh, 64px) 56px clamp(36px, 5vh, 52px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.calm-hero-note__number {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.58em;
+  font-weight: 700;
+  line-height: 1;
+  color: #5f7d5a;
+}
+
+.calm-context-note__text {
+  max-width: 620px;
+  margin: 0;
+  font-size: clamp(1.35rem, 2.6vw, 1.6rem);
+  line-height: 1.35;
+  color: #5c554e;
+}
+
+.calm-context-note {
+  --note-dark: #9a842f; /* Dark yellow: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 760px;
+
+  background-color: #fffdf0; /* Soft post-it yellow */
+  transform: rotate(0.6deg);
+  padding: 36px 44px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.calm-options-note {
+  --note-dark: #6d5f93; /* Dark lilac: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 620px;
+
+  background-color: #f7f4fd; /* Very soft lilac */
+  transform: rotate(-0.8deg);
+  padding: 36px 40px 40px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.calm-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 460px;
+}
+
+/* ------------------------------------------------------------------
+   Narrow screens: less side padding so the text does not get cut
+   ------------------------------------------------------------------ */
+@media (max-width: 560px) {
+  .calm-hero-note,
+  .calm-context-note,
+  .calm-options-note {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
