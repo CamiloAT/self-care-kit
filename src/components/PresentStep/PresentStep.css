@@ -88,6 +88,13 @@
   color: #38332e;
 }
 
+.present-step__question {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #5c554e;
+}
+
 .present-step__instruction {
   margin: 0;
   font-size: 0.93rem;
@@ -105,6 +112,25 @@
 .present-step__example-label {
   font-weight: 700;
   color: var(--step-dark);
+}
+
+.present-step__examples {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #5c554e;
+}
+
+.present-step__need-prompt {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--step-dark-strong);
 }
 
 @media (prefers-reduced-motion: reduce) {

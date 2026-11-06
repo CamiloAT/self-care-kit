@@ -7,8 +7,11 @@ import './PresentStep.css'
  *
  * @param {{
  *   title: string,
- *   instruction: string,
+ *   instruction?: string,
  *   example?: string,
+ *   question?: string,
+ *   examples?: string[],
+ *   needPrompt?: string,
  *   done?: boolean,
  *   onChange?: () => void,
  *   children?: import('react').ReactNode
@@ -20,10 +23,17 @@ function PresentStep({
   title,
   instruction,
   example,
+  question,
+  examples,
+  needPrompt,
   done = false,
   onChange,
   children,
 }) {
+  const hasPromptLayout = Boolean(
+    question && Array.isArray(examples) && examples.length > 0,
+  )
+
   return (
     <article className={done ? 'present-step is-done' : 'present-step'}>
       <label className="present-step__toggle">
@@ -42,14 +52,32 @@ function PresentStep({
         </span>
       </label>
 
+      {hasPromptLayout && <p className="present-step__question">{question}</p>}
       <h3 className="present-step__title handwritten">{title}</h3>
-      <p className="present-step__instruction">{instruction}</p>
 
-      {example && (
-        <p className="present-step__example">
-          <span className="present-step__example-label">Por ejemplo:</span>{' '}
-          {example}
-        </p>
+      {hasPromptLayout ? (
+        <>
+          <ul className="present-step__examples">
+            {examples.map((exampleItem) => (
+              <li key={exampleItem}>{exampleItem}</li>
+            ))}
+          </ul>
+
+          {needPrompt && (
+            <p className="present-step__need-prompt handwritten">{needPrompt}</p>
+          )}
+        </>
+      ) : (
+        <>
+          {instruction && <p className="present-step__instruction">{instruction}</p>}
+
+          {example && (
+            <p className="present-step__example">
+              <span className="present-step__example-label">Por ejemplo:</span>{' '}
+              {example}
+            </p>
+          )}
+        </>
       )}
 
       {children}
