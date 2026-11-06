@@ -6,34 +6,36 @@ import './ReturnToPresentPage.css'
 
 /**
  * Four grounding steps of the exercise.
- * Only the titles are shown on the cards; the instructions and examples
- * guide the pause without turning it into a task list.
+ * Each card has a title, a prompt, and a short example or closing cue.
  */
 const steps = [
   {
     title: 'Mira a tu alrededor',
-    question: '¿Qué necesidad reconoces en este momento?',
-    examples: [
-      'Necesito respirar y hacer una pausa.',
-      'Necesito tomar agua y estirarme.',
-      'Necesito pedir apoyo o compañía.',
-    ],
-    needPrompt: 'Identifica tu propia necesidad.',
+    question: 'Identifica tres cosas que puedas ver.',
+    example: 'Una ventana, una planta o un cuaderno.',
+    showExampleLabel: true,
   },
   {
     title: 'Escucha',
-    instruction: 'Identifica dos sonidos que puedas escuchar en este momento.',
-    example: 'un reloj, el viento, tu respiración.',
+    question: 'Identifica dos sonidos que puedas percibir.',
+    example: 'Pueden ser sonidos cercanos o lejanos.',
+    showExampleLabel: true,
   },
   {
     title: 'Siente el contacto',
-    instruction: 'Nota en qué partes de tu cuerpo sientes apoyo.',
-    example: 'tus pies en el suelo, la silla en tu espalda.',
+    question: 'Reconoce una sensación física que notes ahora.',
+    example: 'Los pies apoyados en el suelo o la espalda en una silla. No necesitas cambiarla.',
+    showExampleLabel: true,
   },
   {
     title: 'Reconoce este momento',
-    instruction: 'Repite para ti una frase que te ancle al momento.',
-    example: '«Estoy aquí. Esto es suficiente por ahora.»',
+    question: '¿Qué podría ayudarte a continuar?',
+    options: [
+      'Continuar con calma',
+      'Tomarte un descanso',
+      'Hablar con alguien',
+    ],
+    needPrompt: 'Identifica tu propia necesidad.',
   },
 ]
 
@@ -92,7 +94,7 @@ function ReturnToPresentPage() {
         </p>
 
         <p className="page-text">
-          Puedes hacerlo a tu ritmo. Marca cada paso cuando lo hayas completado.
+          No necesitas cerrar los ojos ni cambiar lo que sientes. Solo vamos a explorar el entorno paso a paso. Marca cada paso cuando lo hayas completado.
         </p>
       </StickyNote>
 
@@ -123,10 +125,10 @@ function ReturnToPresentPage() {
             <PresentStep
               key={step.title}
               title={step.title}
-              instruction={step.instruction}
-              example={step.example}
               question={step.question}
-              examples={step.examples}
+              example={step.example}
+              showExampleLabel={step.showExampleLabel}
+              options={step.options}
               needPrompt={step.needPrompt}
               done={doneSteps[index]}
               onChange={() => toggleStep(index)}
