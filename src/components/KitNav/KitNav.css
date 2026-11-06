@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Floating kit navigation
+   Pinned to the top-right corner and always visible. Clicking the kit
+   opens a small note-shaped menu with the site routes.
+   ========================================================================== */
+
+.kit-nav {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.kit-nav__toggle {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f8d7da 0%, #e2d9f3 100%);
+  color: #38332e;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(56, 51, 46, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kit-nav__toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(56, 51, 46, 0.22);
+}
+
+.kit-nav__toggle:focus-visible {
+  outline: 2px solid #38332e;
+  outline-offset: 4px;
+}
+
+.kit-nav__icon {
+  width: 26px;
+  height: 26px;
+}
+
+/* The menu looks like a small sticky note peeled off the paper */
+.kit-nav__menu {
+  min-width: 190px;
+  padding: 10px;
+
+  background-color: #fffdf0;
+  box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.16);
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  animation: kit-nav-in 0.16s ease-out;
+}
+
+.kit-nav__link {
+  padding: 9px 12px;
+  border-left: 3px solid transparent;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #38332e;
+}
+
+.kit-nav__link:hover {
+  background-color: rgba(226, 217, 243, 0.5);
+}
+
+/* NavLink adds `.active` to the current route */
+.kit-nav__link.active {
+  border-left-color: #e0a269;
+  background-color: rgba(226, 217, 243, 0.35);
+}
+
+@keyframes kit-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-nav__toggle,
+  .kit-nav__menu {
+    animation: none;
+    transition: none;
+  }
+
+  .kit-nav__toggle:hover {
+    transform: none;
+  }
+}

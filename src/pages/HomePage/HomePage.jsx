@@ -3,10 +3,14 @@ import KitButton from '../../components/KitButton/KitButton.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import './HomePage.css'
 
+/**
+ * Home page (cover): the big "Botiquín Emocional" note and the smaller
+ * "Enfoque transversal" note beside it.
+ */
 function HomePage() {
   return (
     <main className="notebook-container">
-      {/* Nota 1: Botiquín Emocional */}
+      {/* Note 1: Botiquín Emocional */}
       <StickyNote className="hero-note">
         <h1 className="hero-title handwritten">Botiquín Emocional</h1>
         <div>
@@ -17,15 +21,15 @@ function HomePage() {
         <p className="hero-subtitle">
           Una pausa para quienes acompañan, escuchan y protegen
         </p>
-        <KitButton targetId="enfoque">Abrir el botiquín</KitButton>
+        <KitButton to="/welcome">Abrir el botiquín</KitButton>
       </StickyNote>
 
-      {/* Nota 2: Enfoque transversal */}
-      <StickyNote id="enfoque" className="enfoque-note">
+      {/* Note 2: Enfoque transversal */}
+      <StickyNote className="focus-note">
         <h2 className="section-title handwritten">Enfoque transversal</h2>
         <div className="section-subtitle">Modelo ecológico</div>
 
-        {/* Resaltados con rough-notation (tipo highlight) */}
+        {/* rough-notation highlights (highlight type) */}
         <div className="pills-grid">
           <Highlight className="pill" color="#A8E6C1">
             Persona

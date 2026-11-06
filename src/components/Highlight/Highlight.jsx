@@ -3,15 +3,14 @@ import { useAnnotation } from '../../hooks/useAnnotation.js'
 import './Highlight.css'
 
 /**
- * Resalta el contenido con un trazo de marcador dibujado a mano.
- * Usa la librería rough-notation (tipo `highlight`): pinta una banda
- * por detrás del texto con bordes irregulares y la "dibuja" al cargar
- * la página.
+ * Highlights its content with a hand-drawn marker stroke.
+ * Uses rough-notation (`highlight` type): it paints an irregular band
+ * behind the text and draws it as the page loads.
  *
- * El wrapper `.highlight` no es decorativo: rough-notation inserta su
- * SVG como hermano del elemento anotado, y al estar el wrapper
- * posicionado ese SVG queda justo al lado. Sin él, dentro de una nota
- * inclinada el trazo quedaría desalineado respecto al texto.
+ * The `.highlight` wrapper is not decorative: rough-notation inserts its
+ * SVG as a sibling of the annotated element, and since the wrapper is
+ * positioned, that SVG lands right next to it. Without the wrapper, inside
+ * a tilted note the stroke would be misaligned with the text.
  *
  * @param {{
  *   color?: string,
@@ -19,12 +18,12 @@ import './Highlight.css'
  *   className?: string,
  *   children?: import('react').ReactNode
  * }} props
- *   - `color`: color del marcador. Va por prop porque la librería lo
- *     necesita en JS (no se puede leer desde CSS).
- *   - `animationDuration`: duración del trazo, en milisegundos.
- *   - `className`: clases para el texto que queda resaltado.
- *     El espacio alrededor se controla con el padding de esa clase,
- *     ya que la opción `padding` de la librería no aplica a `highlight`.
+ *   - `color`: marker color. It goes through props because the library
+ *     needs it in JS (it cannot read a CSS variable).
+ *   - `animationDuration`: stroke duration, in milliseconds.
+ *   - `className`: classes for the highlighted text. Spacing is controlled
+ *     with that class's padding, since the library's `padding` option does
+ *     not apply to `highlight`.
  */
 function Highlight({
   color = '#A8E6C1',

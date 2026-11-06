@@ -1,43 +1,34 @@
+import { Link } from 'react-router-dom'
+import KitIcon from '../KitIcon/KitIcon.jsx'
 import './KitButton.css'
 
 /**
- * Botón que lleva a otra sección de la página (por `targetId`).
- *
- * Se ve como un botiquín: forma de maletín redondeado, icono de
- * botiquín que se mece y flecha que rebota para indicar que la
- * página sigue.
+ * Call-to-action that looks like a first-aid kit.
+ * It always navigates to another route; the kit icon wiggles and the
+ * arrow bounces to hint that there is somewhere else to go.
  *
  * @param {{
- *   targetId: string,
+ *   to: string,
+ *   showArrow?: boolean,
  *   children?: import('react').ReactNode
  * }} props
- *   - `targetId`: `id` de la sección a la que lleva el scroll.
- *   - `children`: texto del botón.
+ *   - `to`: route to open (e.g. `/welcome`).
+ *   - `showArrow`: shows the bouncing arrow (default `true`).
+ *   - `children`: button label.
  */
-function KitButton({ targetId, children = 'Abrir el botiquín' }) {
-  const handleClick = () => {
-    const target = document.getElementById(targetId)
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }
-
+function KitButton({ to, showArrow = true, children = 'Abrir el botiquín' }) {
   return (
-    <button type="button" className="kit-button" onClick={handleClick}>
-      {/* Icono de botiquín */}
-      <svg className="kit-button__icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9.2 6.6V5.3A1.8 1.8 0 0 1 11 3.5h2a1.8 1.8 0 0 1 1.8 1.8v1.3" />
-        <rect x="3" y="6.6" width="18" height="13.9" rx="3.2" />
-        <path d="M12 10.4v6.4M8.8 13.6h6.4" />
-      </svg>
+    <Link className="kit-button" to={to}>
+      <KitIcon className="kit-button__icon" />
 
       <span className="kit-button__label">{children}</span>
 
-      {/* Flecha: indica que baja a la siguiente sección */}
-      <svg className="kit-button__arrow" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M7 10l5 5 5-5" />
-      </svg>
-    </button>
+      {showArrow && (
+        <svg className="kit-button__arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 10l5 5 5-5" />
+        </svg>
+      )}
+    </Link>
   )
 }
 

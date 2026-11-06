@@ -1,29 +1,20 @@
 /* ==========================================================================
-   Página principal (home)
-   Estilos propios de esta página: contenedor de las notas, nota hero
-   (grande) y nota de enfoque (chica en comparación).
-
-   Nota: los márgenes, la separación y la altura de la nota hero usan
-   `vh`/`clamp()` para que todo el contenido quepa en pantalla.
+   Home page
+   Stacked layout, like the cover was before: the big hero note on top and
+   the smaller focus note centered below it.
+   Sizes use `vh`/`clamp()` so everything still fits on one screen.
    ========================================================================== */
 
-/* Contenedor: las notas se apilan en columna */
-.notebook-container {
-  max-width: 960px;
-  width: 90%;
-  margin: clamp(20px, 4vh, 44px) auto;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(24px, 4vh, 44px);
-}
-
 /* ------------------------------------------------------------------
-   Nota 1: Botiquín Emocional — la nota grande de la página
-   Sigue siendo bastante más grande que la segunda, pero su altura
-   crece con la ventana para no desbordar el scroll.
+   Note 1: Botiquín Emocional — the big note
    ------------------------------------------------------------------ */
 .hero-note {
-  background-color: #FFFDF0; /* Amarillo suave tipo post-it */
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 880px;
+
+  background-color: #fffdf0; /* Soft post-it yellow */
   transform: rotate(-1deg);
 
   min-height: clamp(320px, 48vh, 470px);
@@ -40,7 +31,7 @@
   font-size: clamp(2.5rem, 7.5vw, 3.9rem);
   line-height: 1.05;
   margin: 0;
-  color: #38332E;
+  color: #38332e;
 }
 
 .highlight-badge {
@@ -55,62 +46,35 @@
   box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.06);
 }
 
+/* Hero subtitle: same typeface as `.section-subtitle` ("Modelo ecológico"),
+   a bit smaller so it does not weigh as much. */
 .hero-subtitle {
-  font-size: clamp(1rem, 2.6vw, 1.35rem);
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
   line-height: 1.55;
-  color: #5C554E;
-  max-width: 560px;
+  color: #5c554e;
+  max-width: 520px;
   margin: 0;
 }
 
 /* ------------------------------------------------------------------
-   Nota 2: Enfoque Transversal — chiquita en comparación
-   Más angosta, centrada y con tipografía y relleno más acotados.
+   Note 2: Enfoque transversal — smaller than the hero note
    ------------------------------------------------------------------ */
-.enfoque-note {
-  background-color: #F7F9F5; /* Verde/Blanco artesanal */
+.focus-note {
+  grid-column: 1 / -1;
+  justify-self: center;
+
+  background-color: #f7f9f5; /* Handmade green/white */
   transform: rotate(1deg);
 
-  /* Deja un margen cuando el botón hace scroll hasta acá */
-  scroll-margin-top: 32px;
-
-  align-self: center;
   width: 100%;
   max-width: 440px;
   padding: 26px 28px 28px;
 }
 
-.section-title {
-  font-size: 1.7rem;
-  margin-top: 5px;
-  margin-bottom: 5px;
-  color: #38332E;
-}
-
 .section-subtitle {
   font-size: 1rem;
   font-weight: 700;
-  color: #6E665E;
+  color: #6e665e;
   margin-bottom: 16px;
-}
-
-/* ------------------------------------------------------------------
-   Red de pills del Modelo Ecológico
-   El resaltado con marcador lo dibuja rough-notation (ver
-   components/Highlight); acá queda solo la tipografía y el espacio
-   entre cada uno.
-   ------------------------------------------------------------------ */
-.pills-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-.pill {
-  padding: 0 7px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  line-height: 1;
-  color: #38332E;
 }

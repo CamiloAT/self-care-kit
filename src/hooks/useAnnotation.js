@@ -2,17 +2,17 @@ import { useEffect } from 'react'
 import { annotate } from 'rough-notation'
 
 /**
- * Dibuja una anotación de rough-notation sobre el elemento del `ref`
- * y la vuelve a dibujar si cambia la configuración.
+ * Draws a rough-notation annotation over the element behind `ref` and
+ * redraws it whenever the configuration changes.
  *
- * Al desmontar llama a `annotation.remove()`: la librería inserta un
- * SVG en el DOM y sin esa limpieza quedaría huérfano (importante en
- * desarrollo, donde React monta los componentes dos veces).
+ * On unmount it calls `annotation.remove()`: the library inserts an SVG
+ * into the DOM, and without that cleanup it would be left orphaned
+ * (important in development, where React mounts components twice).
  *
- * El elemento anotado debe vivir dentro de un contenedor con
- * `position: relative` que lo envuelva pegado arriba-izquierda; así el
- * SVG que inserta la librería queda justo al lado y el trazo se mantiene
- * alineado aunque el ancestro esté inclinado.
+ * The annotated element must live inside a `position: relative` wrapper
+ * that hugs it at the top-left corner; that way the SVG inserted by the
+ * library lands right next to it and the stroke stays aligned even when
+ * an ancestor is tilted.
  *
  * @param {import('react').RefObject} ref
  * @param {{
@@ -34,22 +34,27 @@ export function useAnnotation(ref, config) {
     const element = ref.current
     if (!element) return
 
-    // Objeto mutable en lugar de variables sueltas: evita reasignar
-    // valores tras terminar el render (regla de inmutabilidad de oxlint).
+    // Mutable object instead of standalone variables: it avoids
+    // reassigning values after render (oxlint's immutability rule).
     const state = { cancelled: false, annotation: null }
 
     const draw = () => {
       if (state.cancelled) return
-      state.annotation = annotate(element, { type, color, animationDuration, padding })
+      state.annotation = annotate(element, {
+        type,
+        color,
+        animationDuration,
+        padding,
+      })
       state.annotation.show()
     }
 
-    // IMPORTANTE: rough-notation redibuja SIN animación si el elemento
-    // cambia de tamaño mientras el trazo va en curso (lo hace a los
-    // 400ms de notificar el ResizeObserver). Las fuentes de Google
-    // cargan después del montaje y reacomodan el texto: eso disparaba
-    // ese redibujado y dejaba el efecto "a medio dibujar y de golpe
-    // completo". Esperamos a que estén listas para medir una sola vez.
+    // IMPORTANT: rough-notation redraws WITHOUT animation if the element
+    // resizes while the stroke is in progress (400 ms after the
+    // ResizeObserver fires). Google Fonts load after mount and reflow the
+    // text, which used to trigger that redraw and left the effect looking
+    // "half drawn, then suddenly complete". Wait for the fonts so the
+    // element is measured only once.
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       document.fonts.ready.then(draw)
     } else {

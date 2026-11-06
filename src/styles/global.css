@@ -1,39 +1,60 @@
 /* ==========================================================================
-   Estilos globales del proyecto
-   - `:root`: variables de color (tokens) usadas en todas las páginas
-   - `body`: base de la página (papel de libreta)
-   - utilidades compartidas entre componentes (`.handwritten`)
+   Global styles
+   - `:root`: color tokens used across pages
+   - `body`: page base (notebook paper)
+   - shared utilities (`.handwritten`, `.notebook-container`, ...)
    ========================================================================== */
 
 :root {
-  /* Papel y texto */
-  --bg-paper: #FAF8F5;
-  --text-main: #3D3A37;
+  /* Paper and text */
+  --bg-paper: #faf8f5;
+  --text-main: #3d3a37;
 
-  /* Acentos pastel */
-  --accent-pink: #F8D7DA;
-  --accent-purple: #E2D9F3;
-  --accent-teal: #D1E7DD;
-  --accent-orange: #FFE8D6;
+  /* Pastel accents */
+  --accent-pink: #f8d7da;
+  --accent-purple: #e2d9f3;
+  --accent-teal: #d1e7dd;
+  --accent-orange: #ffe8d6;
 
-  --border-doodle: #A09385;
+  --border-doodle: #a09385;
 }
 
 body {
   margin: 0;
   padding: 0;
   background-color: var(--bg-paper);
-  /* Patrón suave de líneas de libreta */
-  background-image: linear-gradient(#D6DEE5 1px, transparent 1px);
+  /* Soft notebook line pattern */
+  background-image: linear-gradient(#d6dee5 1px, transparent 1px);
   background-size: 100% 28px;
   color: var(--text-main);
   font-family: 'Quicksand', sans-serif;
-  display: flex;
-  justify-content: center;
   min-height: 100vh;
 }
 
-/* Tipografía manuscrita (fuente Caveat) */
+/* Handwritten typography (Caveat) */
 .handwritten {
   font-family: 'Caveat', cursive;
+}
+
+/* ------------------------------------------------------------------
+   Utilities shared by every page
+   ------------------------------------------------------------------ */
+
+/* Notes container: a 12-column grid, so notes can sit side by side
+   with different widths (each page decides how many columns it spans) */
+.notebook-container {
+  width: min(90%, 960px);
+  margin: clamp(20px, 4vh, 44px) auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(20px, 3vh, 36px);
+}
+
+/* Section title inside a note (Caveat) */
+.section-title {
+  font-size: 1.7rem;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  color: #38332e;
 }

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Botón "Abrir el botiquín"
-   Forma de maletín redondeado con degradado pastel, icono que se mece
-   y flecha que rebota.
+   Kit button
+   Rounded briefcase shape with a pastel gradient, a wiggling kit icon and
+   a bouncing arrow. Rendered as a router link, so it navigates client-side.
    ========================================================================== */
 
 .kit-button {
@@ -17,6 +17,7 @@
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1;
+  text-decoration: none;
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(56, 51, 46, 0.14);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
@@ -42,16 +43,10 @@
   line-height: 1;
 }
 
-/* Icono de botiquín: se mece suavemente, como si lo llevaran en la mano */
+/* Kit icon: sways gently, as if carried in the hand */
 .kit-button__icon {
   width: 22px;
   height: 22px;
-  flex-shrink: 0;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
   transform-origin: 50% 75%;
   animation: kit-wiggle 3s ease-in-out infinite;
 }
@@ -61,11 +56,10 @@
   50% { transform: rotate(7deg); }
 }
 
-/* Flecha hacia abajo: rebota para indicar que la página sigue */
+/* Down arrow: bounces to point at the next section/page */
 .kit-button__arrow {
   width: 16px;
   height: 16px;
-  flex-shrink: 0;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.2;

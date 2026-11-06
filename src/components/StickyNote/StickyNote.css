@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Nota adhesiva (post-it): contenedor base de cada nota.
-   Los colores e inclinaciones de notas concretas viven en la página que
-   las usa (`pages/HomePage/HomePage.css`).
+   Sticky note: base container for every note.
+   Colors and tilts for concrete notes live in the page that uses them
+   (inside `src/pages/<page>`).
    ========================================================================== */
 
 .sticky-note {
-  position: relative; /* ancla para la cinta */
+  position: relative; /* anchor for the tape */
   padding: 40px 30px 30px 30px;
   text-align: center;
   box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.08),
@@ -13,7 +13,7 @@
   transition: transform 0.2s ease-in-out;
 }
 
-/* Efecto al pasar el cursor (hover suave) */
+/* Soft hover: the note lifts and straightens a bit */
 .sticky-note:hover {
   transform: translateY(-2px) rotate(0deg) !important;
 }

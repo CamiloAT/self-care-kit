@@ -1,0 +1,24 @@
+import KitButton from '../../components/KitButton/KitButton.jsx'
+import StickyNote from '../../components/StickyNote/StickyNote.jsx'
+import './NotFoundPage.css'
+
+/**
+ * Fallback page for unknown routes, keeping the notebook look.
+ */
+function NotFoundPage() {
+  return (
+    <main className="notebook-container">
+      <StickyNote className="not-found-note" tape="orange">
+        <h1 className="not-found-title handwritten">Esta página no existe</h1>
+        <p className="not-found-text">
+          Puede que el enlace esté roto o que la nota se haya despegado.
+        </p>
+        <KitButton to="/" showArrow={false}>
+          Ir al inicio
+        </KitButton>
+      </StickyNote>
+    </main>
+  )
+}
+
+export default NotFoundPage

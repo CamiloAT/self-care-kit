@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Welcome page (second page)
+   Three rows:
+     1. welcome note, full width
+     2. environment note on the left + purpose and quote notes stacked on
+        the right (2 columns on desktop)
+     3. contents note, full width
+   On narrow screens every column becomes a single one.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------
+   Row 1: welcome — full width
+   ------------------------------------------------------------------ */
+.welcome-note {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 820px;
+
+  background-color: #fffdf0; /* Soft post-it yellow */
+  transform: rotate(-1deg);
+  padding: clamp(46px, 6vh, 64px) 56px clamp(36px, 5vh, 52px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-title {
+  font-size: clamp(2rem, 5.5vw, 3.1rem);
+  line-height: 1.1;
+  margin: 0;
+  color: #38332e;
+}
+
+/* Paragraphs: capped width so lines never run too long */
+.page-text {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #5c554e;
+}
+
+/* ------------------------------------------------------------------
+   Row 2: two columns (environment | purpose + quote)
+   ------------------------------------------------------------------ */
+.welcome-split {
+  grid-column: 1 / -1;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: clamp(20px, 3vh, 36px);
+}
+
+.welcome-aside {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vh, 36px);
+}
+
+.environment-note {
+  background-color: #fff7f9; /* Very soft pink */
+  transform: rotate(-0.6deg);
+  padding: 32px 34px 34px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Levels of care: one column inside the note, two when there is room */
+.levels-list {
+  list-style: none;
+  width: 100%;
+  margin: 2px 0 0;
+  padding: 0;
+  text-align: left;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px 26px;
+}
+
+.levels-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.levels-list li span {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: #5c554e;
+}
+
+.purpose-note {
+  background-color: #f7f4fd; /* Very soft lilac */
+  transform: rotate(1deg);
+  padding: 28px 30px 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* The closing sentence now lives in its own note */
+.quote-note {
+  background-color: #fff8f0; /* Very soft peach */
+  transform: rotate(-0.8deg);
+  padding: 26px 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quote-text {
+  margin: 0;
+  max-width: 340px;
+  font-size: clamp(1.35rem, 2.6vw, 1.6rem);
+  line-height: 1.35;
+  color: #5c554e;
+}
+
+/* ------------------------------------------------------------------
+   Row 3: contents — full width
+   Hand-numbered list: the numbers come from a CSS counter, so the markup
+   stays semantic (an <ol>).
+   ------------------------------------------------------------------ */
+.contents-note {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 560px;
+
+  background-color: #f6fbf3; /* Very soft green */
+  transform: rotate(0.8deg);
+  padding: 34px 40px 36px;
+
+  /* Leaves room for the floating nav when linked as /welcome#contents */
+  scroll-margin-top: 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.contents-list {
+  counter-reset: contents;
+  list-style: none;
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.contents-list li {
+  counter-increment: contents;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+
+  background-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 2px 3px 7px rgba(0, 0, 0, 0.07);
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #38332e;
+}
+
+.contents-list li::before {
+  content: counter(contents);
+  min-width: 1ch;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #a79c90;
+}
+
+/* One color per item, taken from the pill palette */
+.contents-list li:nth-child(1)::before { color: #7fbf9c; }
+.contents-list li:nth-child(2)::before { color: #e0a269; }
+.contents-list li:nth-child(3)::before { color: #a895e0; }
+.contents-list li:nth-child(4)::before { color: #e48da5; }
+.contents-list li:nth-child(5)::before { color: #a8ba5f; }
+
+/* ------------------------------------------------------------------
+   Desktop: the second row splits into 7/5 columns
+   ------------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  .welcome-split {
+    grid-template-columns: 7fr 5fr;
+    /* The right column (purpose + quote) is vertically centered against
+       the taller environment note on the left */
+    align-items: center;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Narrow screens: less side padding so the text does not get cut
+   ------------------------------------------------------------------ */
+@media (max-width: 560px) {
+  .welcome-note,
+  .environment-note,
+  .purpose-note,
+  .quote-note,
+  .contents-note {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}

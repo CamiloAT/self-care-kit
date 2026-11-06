@@ -1,11 +1,11 @@
 import './Tape.css'
 
 /**
- * Cinta adhesiva que sujeta una nota al papel.
- * Es puramente decorativa, por eso queda oculta para los lectores de pantalla.
+ * Strip of adhesive tape holding a note to the paper.
+ * Purely decorative, so it is hidden from screen readers.
  *
  * @param {{ tone?: 'yellow' | 'beige' | 'pink' | 'green' | 'purple' | 'orange' }} props
- *   `tone` define el color de la cinta (por defecto: amarilla translúcida).
+ *   `tone` sets the tape color (defaults to translucent yellow).
  */
 function Tape({ tone = 'yellow' }) {
   return <span className={`tape tape--${tone}`} aria-hidden="true" />

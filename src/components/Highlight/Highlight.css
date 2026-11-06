@@ -1,16 +1,35 @@
 /* ==========================================================================
-   Contenedor del resaltado (rough-notation)
+   Highlight wrapper (rough-notation)
 
-   rough-notation inserta su SVG como hermano del elemento anotado.
-   Este wrapper posicionado hace que el SVG quede justo al lado del
-   texto, que es lo que permite que el trazo quede alineado aunque la
-   nota esté inclinada.
+   rough-notation inserts its SVG as a sibling of the annotated element.
+   This positioned wrapper keeps that SVG right next to the text, which is
+   what keeps the stroke aligned even when the note is tilted.
 
-   `display: flex` mantiene el texto pegado arriba-izquierda, de modo
-   que el desfase medido por la librería sea (0, 0).
+   `display: flex` keeps the text pinned to the top-left corner, so the
+   offset measured by the library is (0, 0).
    ========================================================================== */
 
 .highlight {
   position: relative;
   display: flex;
+}
+
+/* ------------------------------------------------------------------
+   Shared style for marker-highlighted "pills".
+   The color comes from the `color` prop in each page; here only the
+   typography and spacing live, and they define the band height.
+   ------------------------------------------------------------------ */
+.pills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pill {
+  padding: 0 7px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: #38332e;
 }

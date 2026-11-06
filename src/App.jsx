@@ -1,11 +1,42 @@
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import KitNav from './components/KitNav/KitNav.jsx'
+import ScrollToTop from './components/ScrollToTop/ScrollToTop.jsx'
 import HomePage from './pages/HomePage/HomePage.jsx'
+import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
+import WelcomePage from './pages/WelcomePage/WelcomePage.jsx'
 
 /**
- * Shell de la aplicación. Aquí se enganchan, en el futuro,
- * el router, proveedores globales, layout, etc.
+ * Inner shell: needs the router context to read the current location.
+ * The floating kit navigation is hidden on the cover (`/`), where the
+ * "Abrir el botiquín" button already handles the next step.
+ */
+function AppShell() {
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+
+  return (
+    <>
+      <ScrollToTop />
+      {!isHome && <KitNav />}
+
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/welcome" element={<WelcomePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
+  )
+}
+
+/**
+ * App shell: router and scroll restoration.
  */
 function App() {
-  return <HomePage />
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
+  )
 }
 
 export default App

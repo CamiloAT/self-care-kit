@@ -1,15 +1,15 @@
 /* ==========================================================================
-   Cinta adhesiva
-   Se posiciona sobre el borde superior de la nota para "pegarla" al papel.
+   Adhesive tape
+   Sits over the top edge of a note to "stick" it to the paper.
 
-   Detalles que la hacen leer como una cinta de verdad:
-   - color sólido translúcido: el papel se ve debajo (tipo cinta amarillenta)
-   - extremos rasgados a mano (clip-path en los laterales)
-   - leve inclinación: parece colocada a mano
+   Details that make it read as real tape:
+   - solid translucent color: the paper shows through
+   - hand-torn ends (clip-path on the sides)
+   - slight tilt, as if placed by hand
    ========================================================================== */
 
 .tape {
-  /* Color sólido translúcido; lo sobreescribe cada tono (ver abajo) */
+  /* Solid translucent color; each tone overrides it (see below) */
   --tape-color: rgba(238, 224, 158, 0.62);
 
   position: absolute;
@@ -20,23 +20,23 @@
   transform: translateX(-50%) rotate(-2deg);
   z-index: 10;
   pointer-events: none;
-  /* La sombra vive en el contenedor: si la pusiéramos en la tira,
-     el clip-path la recortaría y desaparecería. */
+  /* The shadow lives on the container: on the strip itself the clip-path
+     would cut it off and it would disappear. */
   filter: drop-shadow(0 2px 2px rgba(56, 51, 46, 0.18));
 }
 
-/* La tira propiamente tal */
+/* The strip itself */
 .tape::before {
   content: '';
   display: block;
   width: 100%;
   height: 100%;
-  /* Extremos rasgados (serrado fino en los laterales) */
+  /* Torn ends (fine serration on the sides) */
   clip-path: polygon(
-    /* borde superior */
+    /* top edge */
     0% 0%,
     100% 0%,
-    /* extremo derecho rasgado */
+    /* torn right end */
     96% 12.5%,
     100% 25%,
     96% 37.5%,
@@ -45,9 +45,9 @@
     100% 75%,
     96% 87.5%,
     100% 100%,
-    /* borde inferior */
+    /* bottom edge */
     0% 100%,
-    /* extremo izquierdo rasgado */
+    /* torn left end */
     4% 87.5%,
     0% 75%,
     4% 62.5%,
@@ -56,8 +56,8 @@
     0% 25%,
     4% 12.5%
   );
-  /* Color plano, sin rayas: solo los bordes superior e inferior están
-     apenas más marcados, que es lo que da el grosor de la cinta. */
+  /* Flat color, no stripes: only the top and bottom edges are slightly
+     darker, which is what gives the tape its thickness. */
   background-color: var(--tape-color);
   background-image:
     linear-gradient(
@@ -72,9 +72,9 @@
     );
 }
 
-/* --- Tonos disponibles ---------------------------------------------------
-   Salen de la paleta de acentos de `styles/global.css`, en versión
-   translúcida. Agregar un color nuevo = agregar una regla acá.
+/* --- Available tones ----------------------------------------------------
+   Taken from the accent palette in `styles/global.css`, in a translucent
+   version. A new color means a new rule here.
    ------------------------------------------------------------------------ */
 .tape--yellow {
   --tape-color: rgba(238, 224, 158, 0.62);
