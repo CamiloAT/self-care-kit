@@ -6,6 +6,7 @@ import CalmDownPage from './pages/CalmDownPage/CalmDownPage.jsx'
 import HomePage from './pages/HomePage/HomePage.jsx'
 import ListenAndBreathePage from './pages/ListenAndBreathePage/ListenAndBreathePage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
+import ReturnToPresentPage from './pages/ReturnToPresentPage/ReturnToPresentPage.jsx'
 import SectionPage from './pages/SectionPage/SectionPage.jsx'
 import WelcomePage from './pages/WelcomePage/WelcomePage.jsx'
 
@@ -34,6 +35,10 @@ function AppShell() {
         <Route
           path="/calm-down/listen-and-breathe/:audioSlug"
           element={<ListenAndBreathePage />}
+        />
+        <Route
+          path="/calm-down/return-to-present"
+          element={<ReturnToPresentPage />}
         />
 
         {/* One placeholder route per remaining kit section */}

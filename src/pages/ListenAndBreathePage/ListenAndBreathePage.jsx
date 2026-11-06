@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import AudioPlayer from '../../components/AudioPlayer/AudioPlayer.jsx'
+import BackLink from '../../components/BackLink/BackLink.jsx'
 import IndexTab from '../../components/IndexTab/IndexTab.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import { getGuidedAudio, guidedAudios } from '../../data/guidedAudios.js'
@@ -51,9 +52,7 @@ function GuidedAudio({ audio }) {
     <main className="notebook-container">
       {/* Title and intro */}
       <StickyNote className="listen-hero-note" tape="green" fold="right">
-        <Link className="listen-back" to="/calm-down">
-          <span aria-hidden="true">←</span> Necesito calmarme
-        </Link>
+        <BackLink to="/calm-down">Necesito calmarme</BackLink>
 
         <span className="listen-hero-note__subtitle handwritten">
           {audio.subtitle}

@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Present step
+   A card inside the "Volver al presente" exercise: paper, dark border and
+   a hand-checkable box. Cards keep their own color defaults, so the
+   component can be reused in another section by overriding `--step-dark`.
+   ========================================================================== */
+
+.present-step {
+  --step-dark: #a8714e;
+  --step-dark-strong: #8a5434;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 18px 20px;
+
+  background-color: #fffdf6;
+  border: 2px solid var(--step-dark);
+  box-shadow: 2px 3px 0 rgba(168, 113, 78, 0.14);
+  text-align: center;
+
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.present-step.is-done {
+  background-color: #fdf2e7;
+  border-color: var(--step-dark-strong);
+}
+
+/* Checkbox: native input hidden, hand-drawn box in its place */
+.present-step__toggle {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--step-dark-strong);
+  cursor: pointer;
+}
+
+.present-step__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.present-step__box {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+
+  border: 2px solid var(--step-dark);
+  background-color: #fffdf6;
+  color: #fffdf6;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.present-step.is-done .present-step__box {
+  background-color: var(--step-dark);
+}
+
+.present-step__toggle:focus-within .present-step__box {
+  outline: 2px solid #38332e;
+  outline-offset: 2px;
+}
+
+.present-step:not(.is-done) .present-step__toggle:hover .present-step__box {
+  background-color: #f7e4d2;
+}
+
+.present-step__title {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: #38332e;
+}
+
+.present-step__instruction {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: #5c554e;
+}
+
+.present-step__example {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #7a7168;
+}
+
+.present-step__example-label {
+  font-weight: 700;
+  color: var(--step-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .present-step {
+    transition: none;
+  }
+}
