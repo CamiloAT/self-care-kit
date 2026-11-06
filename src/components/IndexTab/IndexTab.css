@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Index tab
+   A colored tab with a pointed right end. Used by the contents list as a
+   link, so the shape itself shows where the link goes.
+
+   The tab color comes from `--tab-color` (set inline from the section
+   data); the pastel background is mixed from it so every section keeps
+   its own identity without extra color rules.
+   ========================================================================== */
+
+.index-tab {
+  --tab-color: #d9d2c6;
+  --tab-point: 16px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px calc(var(--tab-point) + 16px) 11px 16px;
+
+  background-color: color-mix(in srgb, var(--tab-color) 22%, #fffdf6);
+  /* Arrow-shaped right end */
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--tab-point)) 0,
+    100% 50%,
+    calc(100% - var(--tab-point)) 100%,
+    0 100%
+  );
+  /* box-shadow would be clipped away; a drop-shadow follows the shape */
+  filter: drop-shadow(2px 3px 2px rgba(56, 51, 46, 0.16));
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  color: #38332e;
+
+  transition: transform 0.16s ease, filter 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.index-tab:hover {
+  transform: translateX(4px);
+  background-color: color-mix(in srgb, var(--tab-color) 34%, #fffdf6);
+  filter: drop-shadow(3px 5px 4px rgba(56, 51, 46, 0.2));
+}
+
+.index-tab:focus-visible {
+  outline: none;
+  background-color: color-mix(in srgb, var(--tab-color) 44%, #fffdf6);
+  box-shadow: inset 0 0 0 2px rgba(56, 51, 46, 0.75);
+}
+
+.index-tab__number {
+  min-width: 1ch;
+  flex-shrink: 0;
+
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: color-mix(in srgb, var(--tab-color) 68%, #38332e);
+}
+
+.index-tab__label {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index-tab {
+    transition: none;
+  }
+
+  .index-tab:hover {
+    transform: none;
+  }
+}

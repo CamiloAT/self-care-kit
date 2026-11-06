@@ -5,9 +5,12 @@
    ========================================================================== */
 
 .sticky-note {
-  position: relative; /* anchor for the tape */
+  position: relative; /* anchor for the tape and the folded corner */
+  box-sizing: border-box;
   padding: 40px 30px 30px 30px;
   text-align: center;
+  /* Dark shade of the note's paper color, set by each page */
+  border: 2px solid var(--note-dark, #6f6a60);
   box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.08),
     0px 1px 3px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s ease-in-out;
@@ -16,4 +19,81 @@
 /* Soft hover: the note lifts and straightens a bit */
 .sticky-note:hover {
   transform: translateY(-2px) rotate(0deg) !important;
+}
+
+/* ------------------------------------------------------------------
+   Folded corner (optional, bottom-left or bottom-right)
+
+   The corner is cut with `clip-path`; a small triangle then sits on top
+   of the cut, painted with a dark shade of the note's own color.
+   The clip starts above the note (`-60px`) on purpose: that way the tape,
+   which sticks out over the top edge, is not clipped away.
+   ------------------------------------------------------------------ */
+
+.sticky-note--fold-left,
+.sticky-note--fold-right {
+  --fold-size: 30px;
+
+  /* The box-shadow would be clipped by clip-path; a drop-shadow follows
+     the cut silhouette instead (tape included). */
+  box-shadow: none;
+  filter: drop-shadow(3px 5px 7px rgba(56, 51, 46, 0.16));
+}
+
+.sticky-note--fold-right {
+  clip-path: polygon(
+    0 -60px,
+    100% -60px,
+    100% calc(100% - var(--fold-size)),
+    calc(100% - var(--fold-size)) 100%,
+    0 100%
+  );
+}
+
+.sticky-note--fold-left {
+  clip-path: polygon(
+    0 -60px,
+    100% -60px,
+    100% 100%,
+    var(--fold-size) 100%,
+    0 calc(100% - var(--fold-size))
+  );
+}
+
+/* The flap: only the triangle inside the clip survives, so it reads as
+   the corner folded over the note. Each note sets `--note-dark` to a dark
+   shade of its own paper color, so the fold never turns generic gray. */
+.sticky-note__fold {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+
+  width: var(--fold-size);
+  height: var(--fold-size);
+
+  background-color: var(--note-dark, #6f6a60);
+  pointer-events: none;
+}
+
+.sticky-note--fold-right .sticky-note__fold {
+  right: 0;
+  /* The darkest stop sits on the 50% line, which is exactly the crease:
+     the clipped half is invisible, so the visible flap goes from the
+     crease to a slightly lighter shade at the free corner. Both use the
+     note's dark tone mixed with white, so the fold is a bit lighter than
+     the border. */
+  background-image: linear-gradient(
+    315deg,
+    color-mix(in srgb, var(--note-dark, #6f6a60), #fff 10%) 50%,
+    color-mix(in srgb, var(--note-dark, #6f6a60), #fff 30%) 100%
+  );
+}
+
+.sticky-note--fold-left .sticky-note__fold {
+  left: 0;
+  background-image: linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--note-dark, #6f6a60), #fff 10%) 50%,
+    color-mix(in srgb, var(--note-dark, #6f6a60), #fff 30%) 100%
+  );
 }

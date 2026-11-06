@@ -9,6 +9,8 @@
    Note 1: Botiquín Emocional — the big note
    ------------------------------------------------------------------ */
 .hero-note {
+  --note-dark: #9a842f; /* Dark yellow: border and fold keep the note hue */
+
   grid-column: 1 / -1;
   justify-self: center;
   width: 100%;
@@ -61,6 +63,8 @@
    Note 2: Enfoque transversal — smaller than the hero note
    ------------------------------------------------------------------ */
 .focus-note {
+  --note-dark: #5f7d5a; /* Dark green: border and fold keep the note hue */
+
   grid-column: 1 / -1;
   justify-self: center;
 
@@ -69,7 +73,7 @@
 
   width: 100%;
   max-width: 440px;
-  padding: 26px 28px 28px;
+  padding: 26px 28px 34px;
 }
 
 .section-subtitle {

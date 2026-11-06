@@ -1,11 +1,12 @@
 import Highlight from '../../components/Highlight/Highlight.jsx'
 import KitButton from '../../components/KitButton/KitButton.jsx'
+import PinnedNote from '../../components/PinnedNote/PinnedNote.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import './HomePage.css'
 
 /**
  * Home page (cover): the big "Botiquín Emocional" note and the smaller
- * "Enfoque transversal" note beside it.
+ * pinned "Enfoque transversal" note below it.
  */
 function HomePage() {
   return (
@@ -24,8 +25,8 @@ function HomePage() {
         <KitButton to="/welcome">Abrir el botiquín</KitButton>
       </StickyNote>
 
-      {/* Note 2: Enfoque transversal */}
-      <StickyNote className="focus-note">
+      {/* Note 2: Enfoque transversal — small pinned note with a folded corner */}
+      <PinnedNote className="focus-note" fold="right">
         <h2 className="section-title handwritten">Enfoque transversal</h2>
         <div className="section-subtitle">Modelo ecológico</div>
 
@@ -47,7 +48,7 @@ function HomePage() {
             Cultura del cuidado
           </Highlight>
         </div>
-      </StickyNote>
+      </PinnedNote>
     </main>
   )
 }

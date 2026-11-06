@@ -4,6 +4,8 @@
    ========================================================================== */
 
 .not-found-note {
+  --note-dark: #9a842f; /* Dark yellow: border and fold keep the note hue */
+
   grid-column: 1 / -1;
   justify-self: center;
 

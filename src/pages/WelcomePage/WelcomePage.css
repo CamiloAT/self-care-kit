@@ -4,14 +4,16 @@
      1. welcome note, slightly narrower than the row below
      2. environment note on the left + purpose and quote notes stacked on
         the right (2 columns on desktop)
-     3. contents note, narrow and centered, with vertical buttons
+     3. contents note, narrow and centered, with vertical index tabs
    On narrow screens every column becomes a single one.
    ========================================================================== */
 
 /* ------------------------------------------------------------------
-   Row 1: welcome — full width
+   Row 1: welcome — centered, slightly narrower than the rows below
    ------------------------------------------------------------------ */
 .welcome-note {
+  --note-dark: #9a842f; /* Dark yellow: border and fold keep the note hue */
+
   grid-column: 1 / -1;
   justify-self: center;
   width: 100%;
@@ -48,6 +50,8 @@
 }
 
 .environment-note {
+  --note-dark: #a06476; /* Dark rose: border and fold keep the note hue */
+
   background-color: #fff7f9; /* Very soft pink */
   transform: rotate(-0.6deg);
   padding: 32px 34px 34px;
@@ -85,6 +89,8 @@
 }
 
 .purpose-note {
+  --note-dark: #6d5f93; /* Dark lilac: border and fold keep the note hue */
+
   background-color: #f7f4fd; /* Very soft lilac */
   transform: rotate(1deg);
   padding: 28px 30px 30px;
@@ -95,11 +101,13 @@
   gap: 14px;
 }
 
-/* The closing sentence now lives in its own note */
+/* The closing sentence now lives in its own note, with the corner folded */
 .quote-note {
+  --note-dark: #a8714e; /* Dark peach: border and fold keep the note hue */
+
   background-color: #fff8f0; /* Very soft peach */
   transform: rotate(-0.8deg);
-  padding: 26px 30px;
+  padding: 26px 30px 34px;
 
   display: flex;
   flex-direction: column;
@@ -115,11 +123,13 @@
 }
 
 /* ------------------------------------------------------------------
-   Row 3: contents — a vertical list of buttons
-   Numbers come from the data, so the <ol> stays semantic while the whole
-   row works as a link to its section.
+   Row 3: contents — a vertical list of index tabs
+   The handwritten number comes from the IndexTab component, so the <ol>
+   stays semantic while each tab links to its section.
    ------------------------------------------------------------------ */
 .contents-note {
+  --note-dark: #5f7d5a; /* Dark green: border and fold keep the note hue */
+
   grid-column: 1 / -1;
   justify-self: center;
   width: 100%;
@@ -147,69 +157,11 @@
 
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.contents-item {
-  display: flex;
-  align-items: center;
   gap: 12px;
-  padding: 10px 14px;
-
-  background-color: rgba(255, 255, 255, 0.8);
-  box-shadow: 2px 3px 7px rgba(0, 0, 0, 0.07);
-
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-align: left;
-  text-decoration: none;
-  color: #38332e;
-
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
-.contents-item:hover {
-  transform: translateY(-2px);
-  background-color: #ffffff;
-  box-shadow: 3px 6px 12px rgba(0, 0, 0, 0.1);
-}
-
-.contents-item:active {
-  transform: translateY(0);
-}
-
-.contents-item:focus-visible {
-  outline: 2px solid #38332e;
-  outline-offset: 3px;
-}
-
-.contents-number {
-  min-width: 1ch;
-  font-family: 'Caveat', cursive;
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.contents-title {
-  flex: 1;
-}
-
-.contents-arrow {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  fill: none;
-  stroke: #a79c90;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.16s ease, stroke 0.16s ease;
-}
-
-.contents-item:hover .contents-arrow {
-  transform: translateX(2px);
-  stroke: #38332e;
+.contents-list li {
+  display: flex;
 }
 
 /* ------------------------------------------------------------------

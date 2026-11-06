@@ -50,12 +50,16 @@
 
 /* The menu looks like a sticky note peeled off the paper, held by tape */
 .kit-nav__menu {
+  --note-dark: #9a842f; /* Dark yellow: border keeps the note hue */
+
   position: relative; /* anchor for the tape */
+  box-sizing: border-box;
 
   width: 262px;
   padding: 12px;
 
   background-color: #fffdf0;
+  border: 2px solid var(--note-dark);
   box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.16);
 
   animation: kit-nav-in 0.16s ease-out;

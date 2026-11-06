@@ -1,19 +1,19 @@
-import { Link } from 'react-router-dom'
 import Highlight from '../../components/Highlight/Highlight.jsx'
+import IndexTab from '../../components/IndexTab/IndexTab.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import { sections } from '../../data/sections.js'
 import './WelcomePage.css'
 
 /**
  * Second page: welcome, purpose, levels of care and contents.
- * Uses the same components as the home page (StickyNote, Highlight), so
- * the notebook style stays consistent.
+ * Mixes the note styles (tape, folded corners and index tabs) so the
+ * notebook keeps the handmade look while feeling varied.
  */
 function WelcomePage() {
   return (
     <main className="notebook-container">
       {/* Row 1: welcome */}
-      <StickyNote className="welcome-note" tape="yellow">
+      <StickyNote className="welcome-note" tape="yellow" fold="right">
         <h1 className="page-title handwritten">
           Bienvenido/a a tu espacio de cuidado
         </h1>
@@ -95,7 +95,7 @@ function WelcomePage() {
             </div>
           </StickyNote>
 
-          <StickyNote className="quote-note" tape="orange">
+          <StickyNote className="quote-note" tape="orange" fold="left">
             <p className="quote-text handwritten">
               Cuidarme es importante; construir entornos que permitan cuidarnos
               también lo es.
@@ -110,23 +110,13 @@ function WelcomePage() {
         <ol className="contents-list">
           {sections.map((section, index) => (
             <li key={section.slug}>
-              <Link className="contents-item" to={`/${section.slug}`}>
-                <span
-                  className="contents-number"
-                  style={{ color: section.color }}
-                  aria-hidden="true"
-                >
-                  {index + 1}
-                </span>
-                <span className="contents-title">{section.title}</span>
-                <svg
-                  className="contents-arrow"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
+              <IndexTab
+                to={`/${section.slug}`}
+                number={index + 1}
+                color={section.color}
+              >
+                {section.title}
+              </IndexTab>
             </li>
           ))}
         </ol>

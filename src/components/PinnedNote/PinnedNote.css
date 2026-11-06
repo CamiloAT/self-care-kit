@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Pinned note
+   The note itself is a `StickyNote` (see `StickyNote.css`); this file only
+   places the pushpin that replaces the strip of tape.
+   ========================================================================== */
+
+.pinned-note__pin {
+  position: absolute;
+  top: -27px;
+  left: 50%;
+  z-index: 10;
+
+  width: 60px;
+  height: 60px;
+  transform: translateX(-50%) rotate(-6deg);
+  pointer-events: none;
+  user-select: none;
+
+  filter: drop-shadow(0 3px 4px rgba(56, 51, 46, 0.35));
+}
