@@ -12,8 +12,13 @@ import './ReturnToPresentPage.css'
 const steps = [
   {
     title: 'Mira a tu alrededor',
-    instruction: 'Nombra tres cosas que puedes ver ahora mismo.',
-    example: 'la ventana, una lámpara, tus manos.',
+    question: '¿Qué necesidad reconoces en este momento?',
+    examples: [
+      'Necesito respirar y hacer una pausa.',
+      'Necesito tomar agua y estirarme.',
+      'Necesito pedir apoyo o compañía.',
+    ],
+    needPrompt: 'Identifica tu propia necesidad.',
   },
   {
     title: 'Escucha',
@@ -120,6 +125,9 @@ function ReturnToPresentPage() {
               title={step.title}
               instruction={step.instruction}
               example={step.example}
+              question={step.question}
+              examples={step.examples}
+              needPrompt={step.needPrompt}
               done={doneSteps[index]}
               onChange={() => toggleStep(index)}
             />
