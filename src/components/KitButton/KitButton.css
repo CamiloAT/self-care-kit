@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Botón "Abrir el botiquín"
+   Forma de maletín redondeado con degradado pastel, icono que se mece
+   y flecha que rebota.
+   ========================================================================== */
+
+.kit-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f8d7da 0%, #e2d9f3 100%);
+  color: #38332e;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(56, 51, 46, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.kit-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(56, 51, 46, 0.18);
+  filter: saturate(1.1);
+}
+
+.kit-button:active {
+  transform: translateY(-1px);
+  filter: saturate(1.1) brightness(0.97);
+}
+
+.kit-button:focus-visible {
+  outline: 2px solid #38332e;
+  outline-offset: 8px;
+}
+
+.kit-button__label {
+  line-height: 1;
+}
+
+/* Icono de botiquín: se mece suavemente, como si lo llevaran en la mano */
+.kit-button__icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 75%;
+  animation: kit-wiggle 3s ease-in-out infinite;
+}
+
+@keyframes kit-wiggle {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+
+/* Flecha hacia abajo: rebota para indicar que la página sigue */
+.kit-button__arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: kit-bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes kit-bounce {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-button,
+  .kit-button__icon,
+  .kit-button__arrow {
+    animation: none;
+    transition: none;
+  }
+
+  .kit-button:hover,
+  .kit-button:active {
+    transform: none;
+  }
+}

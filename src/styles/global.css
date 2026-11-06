@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Estilos globales del proyecto
+   - `:root`: variables de color (tokens) usadas en todas las páginas
+   - `body`: base de la página (papel de libreta)
+   - utilidades compartidas entre componentes (`.handwritten`)
+   ========================================================================== */
+
+:root {
+  /* Papel y texto */
+  --bg-paper: #FAF8F5;
+  --text-main: #3D3A37;
+
+  /* Acentos pastel */
+  --accent-pink: #F8D7DA;
+  --accent-purple: #E2D9F3;
+  --accent-teal: #D1E7DD;
+  --accent-orange: #FFE8D6;
+
+  --border-doodle: #A09385;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-paper);
+  /* Patrón suave de líneas de libreta */
+  background-image: linear-gradient(#D6DEE5 1px, transparent 1px);
+  background-size: 100% 28px;
+  color: var(--text-main);
+  font-family: 'Quicksand', sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Tipografía manuscrita (fuente Caveat) */
+.handwritten {
+  font-family: 'Caveat', cursive;
+}

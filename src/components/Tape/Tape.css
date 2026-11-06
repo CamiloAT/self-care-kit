@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Cinta adhesiva
+   Se posiciona sobre el borde superior de la nota para "pegarla" al papel.
+
+   Detalles que la hacen leer como una cinta de verdad:
+   - color sólido translúcido: el papel se ve debajo (tipo cinta amarillenta)
+   - extremos rasgados a mano (clip-path en los laterales)
+   - leve inclinación: parece colocada a mano
+   ========================================================================== */
+
+.tape {
+  /* Color sólido translúcido; lo sobreescribe cada tono (ver abajo) */
+  --tape-color: rgba(238, 224, 158, 0.62);
+
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 140px;
+  height: 30px;
+  transform: translateX(-50%) rotate(-2deg);
+  z-index: 10;
+  pointer-events: none;
+  /* La sombra vive en el contenedor: si la pusiéramos en la tira,
+     el clip-path la recortaría y desaparecería. */
+  filter: drop-shadow(0 2px 2px rgba(56, 51, 46, 0.18));
+}
+
+/* La tira propiamente tal */
+.tape::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Extremos rasgados (serrado fino en los laterales) */
+  clip-path: polygon(
+    /* borde superior */
+    0% 0%,
+    100% 0%,
+    /* extremo derecho rasgado */
+    96% 12.5%,
+    100% 25%,
+    96% 37.5%,
+    100% 50%,
+    96% 62.5%,
+    100% 75%,
+    96% 87.5%,
+    100% 100%,
+    /* borde inferior */
+    0% 100%,
+    /* extremo izquierdo rasgado */
+    4% 87.5%,
+    0% 75%,
+    4% 62.5%,
+    0% 50%,
+    4% 37.5%,
+    0% 25%,
+    4% 12.5%
+  );
+  /* Color plano, sin rayas: solo los bordes superior e inferior están
+     apenas más marcados, que es lo que da el grosor de la cinta. */
+  background-color: var(--tape-color);
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(150, 132, 70, 0.3),
+      rgba(150, 132, 70, 0) 2px
+    ),
+    linear-gradient(
+      to top,
+      rgba(150, 132, 70, 0.24),
+      rgba(150, 132, 70, 0) 2px
+    );
+}
+
+/* --- Tonos disponibles ---------------------------------------------------
+   Salen de la paleta de acentos de `styles/global.css`, en versión
+   translúcida. Agregar un color nuevo = agregar una regla acá.
+   ------------------------------------------------------------------------ */
+.tape--yellow {
+  --tape-color: rgba(238, 224, 158, 0.62);
+}
+
+.tape--beige {
+  --tape-color: rgba(240, 234, 214, 0.6);
+}
+
+.tape--pink {
+  --tape-color: rgba(244, 205, 209, 0.58);
+}
+
+.tape--green {
+  --tape-color: rgba(203, 227, 214, 0.6);
+}
+
+.tape--purple {
+  --tape-color: rgba(219, 209, 238, 0.58);
+}
+
+.tape--orange {
+  --tape-color: rgba(250, 220, 190, 0.6);
+}

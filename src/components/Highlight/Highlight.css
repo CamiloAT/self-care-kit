@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Contenedor del resaltado (rough-notation)
+
+   rough-notation inserta su SVG como hermano del elemento anotado.
+   Este wrapper posicionado hace que el SVG quede justo al lado del
+   texto, que es lo que permite que el trazo quede alineado aunque la
+   nota esté inclinada.
+
+   `display: flex` mantiene el texto pegado arriba-izquierda, de modo
+   que el desfase medido por la librería sea (0, 0).
+   ========================================================================== */
+
+.highlight {
+  position: relative;
+  display: flex;
+}

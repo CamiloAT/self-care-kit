@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Página principal (home)
+   Estilos propios de esta página: contenedor de las notas, nota hero
+   (grande) y nota de enfoque (chica en comparación).
+
+   Nota: los márgenes, la separación y la altura de la nota hero usan
+   `vh`/`clamp()` para que todo el contenido quepa en pantalla.
+   ========================================================================== */
+
+/* Contenedor: las notas se apilan en columna */
+.notebook-container {
+  max-width: 960px;
+  width: 90%;
+  margin: clamp(20px, 4vh, 44px) auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4vh, 44px);
+}
+
+/* ------------------------------------------------------------------
+   Nota 1: Botiquín Emocional — la nota grande de la página
+   Sigue siendo bastante más grande que la segunda, pero su altura
+   crece con la ventana para no desbordar el scroll.
+   ------------------------------------------------------------------ */
+.hero-note {
+  background-color: #FFFDF0; /* Amarillo suave tipo post-it */
+  transform: rotate(-1deg);
+
+  min-height: clamp(320px, 48vh, 470px);
+  padding: clamp(30px, 5vh, 56px) 56px clamp(28px, 4vh, 48px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2vh, 20px);
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 7.5vw, 3.9rem);
+  line-height: 1.05;
+  margin: 0;
+  color: #38332E;
+}
+
+.highlight-badge {
+  display: inline-block;
+  background-color: var(--accent-pink);
+  padding: 5px 20px;
+  border-radius: 24px;
+  font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+  font-weight: bold;
+  transform: rotate(-1.5deg);
+  margin-bottom: 0;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.6vw, 1.35rem);
+  line-height: 1.55;
+  color: #5C554E;
+  max-width: 560px;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------
+   Nota 2: Enfoque Transversal — chiquita en comparación
+   Más angosta, centrada y con tipografía y relleno más acotados.
+   ------------------------------------------------------------------ */
+.enfoque-note {
+  background-color: #F7F9F5; /* Verde/Blanco artesanal */
+  transform: rotate(1deg);
+
+  /* Deja un margen cuando el botón hace scroll hasta acá */
+  scroll-margin-top: 32px;
+
+  align-self: center;
+  width: 100%;
+  max-width: 440px;
+  padding: 26px 28px 28px;
+}
+
+.section-title {
+  font-size: 1.7rem;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  color: #38332E;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #6E665E;
+  margin-bottom: 16px;
+}
+
+/* ------------------------------------------------------------------
+   Red de pills del Modelo Ecológico
+   El resaltado con marcador lo dibuja rough-notation (ver
+   components/Highlight); acá queda solo la tipografía y el espacio
+   entre cada uno.
+   ------------------------------------------------------------------ */
+.pills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pill {
+  padding: 0 7px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: #38332E;
+}
