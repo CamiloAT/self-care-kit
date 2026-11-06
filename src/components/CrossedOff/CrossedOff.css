@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Crossed-off wrapper (rough-notation)
+
+   rough-notation inserts its SVG as a sibling of the annotated element.
+   This positioned wrapper keeps that SVG right next to the text, which is
+   what keeps the X aligned with the words.
+
+   The wrapper is a block that fills its parent, so the X covers the whole
+   block of text and not only the first line. The annotated element is the
+   inner span, which is the one the library measures.
+   ========================================================================== */
+
+.crossed-off {
+  position: relative;
+  display: block;
+  width: 100%;
+}

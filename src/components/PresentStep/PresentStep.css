@@ -28,18 +28,46 @@
   border-color: var(--step-dark-strong);
 }
 
-/* Checkbox: native input hidden, hand-drawn box in its place */
+/* Card body: fills the card and keeps its content vertically centered,
+   so a tall card does not pile everything at the top */
+.present-step__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Text block of the card: when the step is marked, this is the element
+   the crossed-off X is drawn over, so it keeps the same rhythm as the
+   unmarked card */
+.present-step__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Mark button: the native input stays hidden for keyboard and screen
+   readers, and the label is the button the user clicks. */
 .present-step__toggle {
   align-self: flex-end;
   display: inline-flex;
   align-items: center;
   gap: 7px;
 
+  padding: 6px 14px;
+  border: 2px solid var(--step-dark);
+  background-color: #fffdf6;
+
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1;
   color: var(--step-dark-strong);
   cursor: pointer;
+
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .present-step__input {
@@ -54,31 +82,19 @@
   white-space: nowrap;
 }
 
-.present-step__box {
-  width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-
-  border: 2px solid var(--step-dark);
-  background-color: #fffdf6;
-  color: #fffdf6;
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.present-step.is-done .present-step__box {
-  background-color: var(--step-dark);
-}
-
-.present-step__toggle:focus-within .present-step__box {
+.present-step__toggle:focus-within {
   outline: 2px solid #38332e;
   outline-offset: 2px;
 }
 
-.present-step:not(.is-done) .present-step__toggle:hover .present-step__box {
+.present-step:not(.is-done) .present-step__toggle:hover {
   background-color: #f7e4d2;
+}
+
+.present-step.is-done .present-step__toggle {
+  background-color: var(--step-dark);
+  border-color: var(--step-dark-strong);
+  color: #fffdf6;
 }
 
 .present-step__title {
@@ -112,12 +128,18 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 10px;
   list-style: none;
   text-align: center;
   font-size: 0.88rem;
   line-height: 1.45;
   color: #5c554e;
+}
+
+/* Room for the hand-drawn stroke under each example */
+.present-step__option {
+  padding-bottom: 2px;
 }
 
 .present-step__need-prompt {

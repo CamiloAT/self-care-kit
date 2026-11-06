@@ -31,12 +31,13 @@ const steps = [
     title: 'Reconoce este momento',
     question: '¿Qué podría ayudarte a continuar?',
     options: [
-      'Continuar con calma',
-      'Tomarte un descanso',
-      'Hablar con alguien',
+      { text: 'Continuar con calma', color: '#7fbf9c' },
+      { text: 'Tomarse un descanso', color: '#e0a269' },
+      { text: 'Hablar con alguien', color: '#a895e0' },
     ],
     needPrompt: 'Identifica tu propia necesidad.',
   },
+
 ]
 
 /**

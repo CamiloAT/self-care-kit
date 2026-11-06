@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Underline wrapper (rough-notation)
+
+   rough-notation inserts its SVG as a sibling of the annotated element.
+   This positioned wrapper keeps that SVG right next to the text, which is
+   what keeps the stroke aligned.
+
+   `display: inline-flex` makes the wrapper hug the text, so the offset
+   measured by the library is (0, 0) and the stroke covers only the words.
+   ========================================================================== */
+
+.underline {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+}
