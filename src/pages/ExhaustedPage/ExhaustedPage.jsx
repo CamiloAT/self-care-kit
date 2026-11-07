@@ -7,7 +7,7 @@ import './ExhaustedPage.css'
 /**
  * Ways to recover energy after exhaustion.
  * Each option carries its own tint and the matching dark tone used by the
- * tab frame. Only the reflection exercise is available for now.
+ * tab frame. Only the guided video is still waiting for its content.
  */
 const reactivationOptions = [
   {
@@ -26,6 +26,7 @@ const reactivationOptions = [
   {
     label: 'Mi compromiso de descanso',
     description: 'Ejercicio interactivo',
+    to: '/exhausted/rest-commitment',
     color: '#e48da5',
     dark: '#a06476',
   },

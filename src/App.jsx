@@ -11,6 +11,7 @@ import MakingSpacePage from './pages/MakingSpacePage/MakingSpacePage.jsx'
 import MentalRestPage from './pages/MentalRestPage/MentalRestPage.jsx'
 import NameYourFeelingsPage from './pages/NameYourFeelingsPage/NameYourFeelingsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
+import RestCommitmentPage from './pages/RestCommitmentPage/RestCommitmentPage.jsx'
 import ReturnToPresentPage from './pages/ReturnToPresentPage/ReturnToPresentPage.jsx'
 import SectionPage from './pages/SectionPage/SectionPage.jsx'
 import SomethingHappenedPage from './pages/SomethingHappenedPage/SomethingHappenedPage.jsx'
@@ -65,6 +66,10 @@ function AppShell() {
         <Route
           path="/exhausted/mental-rest"
           element={<MentalRestPage />}
+        />
+        <Route
+          path="/exhausted/rest-commitment"
+          element={<RestCommitmentPage />}
         />
 
         {/* One placeholder route per remaining kit section */}
