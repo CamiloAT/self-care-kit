@@ -1,5 +1,6 @@
 import IndexTab from '../../components/IndexTab/IndexTab.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
+import PinnedNote from '../../components/PinnedNote/PinnedNote.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import { sectionTrail } from '../../data/pageTrails.js'
 import './CalmDownPage.css'
@@ -57,14 +58,14 @@ function CalmDownPage() {
       </StickyNote>
 
       {/* Why the pause matters */}
-      <StickyNote className="calm-context-note" tape="yellow" fold="left">
+      <PinnedNote className="calm-context-note" fold="left">
         <p className="calm-context-note__text handwritten">
           Hay momentos en los que podemos sentirnos abrumados por diferentes
           situaciones de nuestra vida. Una preocupación personal, una dificultad
           familiar, un conflicto, una situación laboral o la acumulación de
           varias circunstancias pueden generar tensión y malestar emocional.
         </p>
-      </StickyNote>
+      </PinnedNote>
 
       {/* The three pause options */}
       <StickyNote className="calm-options-note" tape="purple">

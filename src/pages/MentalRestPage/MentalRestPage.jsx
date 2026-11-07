@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import NoteButton from '../../components/NoteButton/NoteButton.jsx'
 import NoteTextarea from '../../components/NoteTextarea/NoteTextarea.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
+import PinnedNote from '../../components/PinnedNote/PinnedNote.jsx'
 import ReturnLink from '../../components/ReturnLink/ReturnLink.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import { exhaustedExerciseTrail } from '../../data/pageTrails.js'
@@ -182,11 +183,7 @@ function MentalRestPage() {
           role="status"
           aria-live="polite"
         >
-          <StickyNote
-            className="mental-rest-closing-note"
-            tape="green"
-            fold="right"
-          >
+          <PinnedNote className="mental-rest-closing-note" fold="right">
             <h2 className="section-title handwritten">
               No todo necesita resolverse hoy.
             </h2>
@@ -197,7 +194,7 @@ function MentalRestPage() {
             </p>
 
             <ReturnLink to="/exhausted">Volver a estoy agotado/a</ReturnLink>
-          </StickyNote>
+          </PinnedNote>
         </div>
       )}
     </main>

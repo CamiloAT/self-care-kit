@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import NoteButton from '../../components/NoteButton/NoteButton.jsx'
 import NoteTextarea from '../../components/NoteTextarea/NoteTextarea.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
+import PinnedNote from '../../components/PinnedNote/PinnedNote.jsx'
 import ReturnLink from '../../components/ReturnLink/ReturnLink.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import { somethingHappenedExerciseTrail } from '../../data/pageTrails.js'
@@ -301,11 +302,7 @@ function NameYourFeelingsPage() {
           role="status"
           aria-live="polite"
         >
-          <StickyNote
-            className="name-feelings-closing-note"
-            tape="green"
-            fold="right"
-          >
+          <PinnedNote className="name-feelings-closing-note" fold="right">
             <h2 className="section-title handwritten">
               Reconocer lo que sientes también es parte del cuidado.
             </h2>
@@ -319,7 +316,7 @@ function NameYourFeelingsPage() {
             <ReturnLink to="/something-happened">
               Volver a una situación me afectó
             </ReturnLink>
-          </StickyNote>
+          </PinnedNote>
         </div>
       )}
     </main>
