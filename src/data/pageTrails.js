@@ -9,6 +9,10 @@
 const home = { label: 'Página principal', to: '/' }
 const welcome = { label: 'Bienvenida', to: '/welcome' }
 const calmDown = { label: 'Necesito calmarme', to: '/calm-down' }
+const somethingHappened = {
+  label: 'Una situación me afectó',
+  to: '/something-happened',
+}
 
 /** Ancestors of the welcome page. */
 export const welcomeTrail = [home]
@@ -18,3 +22,6 @@ export const sectionTrail = [home, welcome]
 
 /** Ancestors of the calm-down exercises. */
 export const calmDownExerciseTrail = [home, welcome, calmDown]
+
+/** Ancestors of the "something happened" exercises. */
+export const somethingHappenedExerciseTrail = [home, welcome, somethingHappened]

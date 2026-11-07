@@ -43,10 +43,10 @@ const guidedAudioSources = [
     },
     transcript: `
 [00:00:0] Esta es una prueba
-[00:01:8] para ver cómo se harán los subtítulos
+[00:02:1] para ver cómo se harán los subtítulos
 [00:05:0] para la web de la Comisaría.
 [00:07:5] Entonces, para ver cómo sería
-[00:10:2] como el tema de la transcripción.
+[00:10:4] como el tema de la transcripción.
 `,
   },
 ]

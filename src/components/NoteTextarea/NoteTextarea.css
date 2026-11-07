@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Note text area
+   Open-answer field used inside the notebook. The border follows the note's
+   dark tone, and the background keeps a soft ruled-paper pattern.
+   ========================================================================== */
+
+.note-textarea {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  text-align: left;
+}
+
+.note-textarea__label {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: #38332e;
+}
+
+.note-textarea__field {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 110px;
+  padding: 8px 12px;
+
+  border: 2px solid var(--note-dark, #5f7d5a);
+  background-color: #fffdf6;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    #e7ded1 27px,
+    #e7ded1 28px
+  );
+  background-position: 0 6px;
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 28px;
+  color: #5c554e;
+  resize: vertical;
+
+  box-shadow: inset 2px 2px 0 rgba(95, 125, 90, 0.06);
+}
+
+.note-textarea__field::placeholder {
+  color: #a39a90;
+}
+
+.note-textarea__field:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--note-dark, #5f7d5a) 80%, #38332e);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--note-dark, #5f7d5a) 18%, transparent);
+}

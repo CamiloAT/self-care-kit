@@ -9,7 +9,7 @@ export const sections = [
   { slug: 'calm-down', title: 'Necesito Calmarme', color: '#7fbf9c', tape: 'green' },
   {
     slug: 'something-happened',
-    title: 'Un encuentro / situación me afectó',
+    title: 'Una situación me afectó',
     color: '#e0a269',
     tape: 'orange',
   },

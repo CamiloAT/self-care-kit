@@ -5,9 +5,11 @@ import { sections } from './data/sections.js'
 import CalmDownPage from './pages/CalmDownPage/CalmDownPage.jsx'
 import HomePage from './pages/HomePage/HomePage.jsx'
 import ListenAndBreathePage from './pages/ListenAndBreathePage/ListenAndBreathePage.jsx'
+import NameYourFeelingsPage from './pages/NameYourFeelingsPage/NameYourFeelingsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
 import ReturnToPresentPage from './pages/ReturnToPresentPage/ReturnToPresentPage.jsx'
 import SectionPage from './pages/SectionPage/SectionPage.jsx'
+import SomethingHappenedPage from './pages/SomethingHappenedPage/SomethingHappenedPage.jsx'
 import WelcomePage from './pages/WelcomePage/WelcomePage.jsx'
 
 /**
@@ -41,9 +43,18 @@ function AppShell() {
           element={<ReturnToPresentPage />}
         />
 
+        <Route path="/something-happened" element={<SomethingHappenedPage />} />
+        <Route
+          path="/something-happened/name-your-feelings"
+          element={<NameYourFeelingsPage />}
+        />
+
         {/* One placeholder route per remaining kit section */}
         {sections
-          .filter((section) => section.slug !== 'calm-down')
+          .filter(
+            (section) =>
+              !['calm-down', 'something-happened'].includes(section.slug),
+          )
           .map((section) => (
             <Route
               key={section.slug}
