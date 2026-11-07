@@ -13,6 +13,7 @@ const somethingHappened = {
   label: 'Una situación me afectó',
   to: '/something-happened',
 }
+const exhausted = { label: 'Estoy agotado/a', to: '/exhausted' }
 
 /** Ancestors of the welcome page. */
 export const welcomeTrail = [home]
@@ -25,3 +26,6 @@ export const calmDownExerciseTrail = [home, welcome, calmDown]
 
 /** Ancestors of the "something happened" exercises. */
 export const somethingHappenedExerciseTrail = [home, welcome, somethingHappened]
+
+/** Ancestors of the "exhausted" exercises. */
+export const exhaustedExerciseTrail = [home, welcome, exhausted]

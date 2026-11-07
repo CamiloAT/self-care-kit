@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Exhausted page (third section)
+   Three notes: the section heading, the context of accumulated tiredness,
+   and the ways to recover energy rendered as index tabs.
+   ========================================================================== */
+
+.exhausted-hero-note {
+  --note-dark: #6d5f93; /* Dark lilac: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 820px;
+
+  background-color: #f7f4fd; /* Very soft lilac */
+  transform: rotate(-1deg);
+  padding: clamp(46px, 6vh, 64px) 56px clamp(36px, 5vh, 52px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.exhausted-hero-note__number {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.58em;
+  font-weight: 700;
+  line-height: 1;
+  color: #6d5f93;
+}
+
+.exhausted-hero-note__subtitle {
+  max-width: 580px;
+  margin: 0;
+  font-size: clamp(1.35rem, 2.8vw, 1.65rem);
+  line-height: 1.25;
+  color: #6d5f93;
+}
+
+.exhausted-context-note {
+  --note-dark: #9a842f; /* Dark yellow: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 760px;
+
+  background-color: #fffdf0; /* Soft post-it yellow */
+  transform: rotate(0.6deg);
+  padding: 36px 44px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.exhausted-context-note__text {
+  max-width: 620px;
+  margin: 0;
+  font-size: clamp(1.3rem, 2.5vw, 1.55rem);
+  line-height: 1.35;
+  color: #5c554e;
+}
+
+.exhausted-options-note {
+  --note-dark: #a8714e; /* Dark peach: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 620px;
+
+  background-color: #fff8f0; /* Very soft peach */
+  transform: rotate(-0.8deg);
+  padding: 36px 40px 40px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.exhausted-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 460px;
+}
+
+/* ------------------------------------------------------------------
+   Narrow screens: less side padding so the text does not get cut
+   ------------------------------------------------------------------ */
+@media (max-width: 560px) {
+  .exhausted-hero-note,
+  .exhausted-context-note,
+  .exhausted-options-note {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}

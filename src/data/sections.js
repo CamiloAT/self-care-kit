@@ -13,7 +13,7 @@ export const sections = [
     color: '#e0a269',
     tape: 'orange',
   },
-  { slug: 'exhausted', title: 'Estoy agotado', color: '#a895e0', tape: 'purple' },
+  { slug: 'exhausted', title: 'Estoy agotado/a', color: '#a895e0', tape: 'purple' },
   {
     slug: 'prevent-burnout',
     title: 'Quiero cuidarme antes de llegar al límite',

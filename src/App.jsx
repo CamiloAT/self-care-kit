@@ -3,10 +3,12 @@ import KitNav from './components/KitNav/KitNav.jsx'
 import ScrollToTop from './components/ScrollToTop/ScrollToTop.jsx'
 import { sections } from './data/sections.js'
 import CalmDownPage from './pages/CalmDownPage/CalmDownPage.jsx'
+import ExhaustedPage from './pages/ExhaustedPage/ExhaustedPage.jsx'
 import HomePage from './pages/HomePage/HomePage.jsx'
 import LetGoPage from './pages/LetGoPage/LetGoPage.jsx'
 import ListenAndBreathePage from './pages/ListenAndBreathePage/ListenAndBreathePage.jsx'
 import MakingSpacePage from './pages/MakingSpacePage/MakingSpacePage.jsx'
+import MentalRestPage from './pages/MentalRestPage/MentalRestPage.jsx'
 import NameYourFeelingsPage from './pages/NameYourFeelingsPage/NameYourFeelingsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
 import ReturnToPresentPage from './pages/ReturnToPresentPage/ReturnToPresentPage.jsx'
@@ -59,11 +61,19 @@ function AppShell() {
           element={<MakingSpacePage />}
         />
 
+        <Route path="/exhausted" element={<ExhaustedPage />} />
+        <Route
+          path="/exhausted/mental-rest"
+          element={<MentalRestPage />}
+        />
+
         {/* One placeholder route per remaining kit section */}
         {sections
           .filter(
             (section) =>
-              !['calm-down', 'something-happened'].includes(section.slug),
+              !['calm-down', 'something-happened', 'exhausted'].includes(
+                section.slug,
+              ),
           )
           .map((section) => (
             <Route
