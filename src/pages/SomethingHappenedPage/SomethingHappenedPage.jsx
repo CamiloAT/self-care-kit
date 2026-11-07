@@ -5,9 +5,8 @@ import { sectionTrail } from '../../data/pageTrails.js'
 import './SomethingHappenedPage.css'
 
 /**
- * Ways to accompany what the person is feeling.
- * The first option is already available; the other two keep their tab
- * shape and will point to their own pages once the content is ready.
+ * Ways to accompany what the person is feeling. Each option opens its own
+ * page: an interactive exercise or a guided audio.
  */
 const feelingOptions = [
   {
@@ -20,12 +19,14 @@ const feelingOptions = [
   {
     label: 'Soltar el control',
     description: 'Ejercicio interactivo',
+    to: '/something-happened/let-go',
     color: '#e48da5',
     dark: '#a06476',
   },
   {
     label: 'Dar espacio a lo que me afectó',
     description: 'Audio guiado',
+    to: '/something-happened/making-space',
     color: '#a895e0',
     dark: '#6d5f93',
   },

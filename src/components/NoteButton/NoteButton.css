@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Note button
+   Action button for the reflection forms. The border and text follow the
+   note's dark tone, so the button changes color with the note it lives in.
+   ========================================================================== */
+
+.note-button {
+  padding: 10px 18px;
+  border: 2px solid var(--note-dark, #5f7d5a);
+  background-color: #fffdf6;
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--note-dark, #5f7d5a) 80%, #38332e);
+  cursor: pointer;
+
+  transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.note-button:hover:not(:disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--note-dark, #5f7d5a) 12%,
+    #fffdf6
+  );
+  transform: translateY(-1px);
+}
+
+.note-button:focus-visible {
+  outline: 2px solid #38332e;
+  outline-offset: 3px;
+}
+
+.note-button--primary {
+  background-color: var(--note-dark, #5f7d5a);
+  color: #fffdf6;
+}
+
+.note-button--primary:hover:not(:disabled) {
+  background-color: color-mix(
+    in srgb,
+    var(--note-dark, #5f7d5a) 82%,
+    #38332e
+  );
+}
+
+.note-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-button {
+    transition: none;
+  }
+
+  .note-button:hover:not(:disabled) {
+    transform: none;
+  }
+}

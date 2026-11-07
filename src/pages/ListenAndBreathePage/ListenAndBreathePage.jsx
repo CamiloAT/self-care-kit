@@ -15,7 +15,7 @@ import './ListenAndBreathePage.css'
  */
 function ListenAndBreathePage() {
   const { audioSlug } = useParams()
-  const audio = getGuidedAudio(audioSlug)
+  const audio = getGuidedAudio(audioSlug, 'calm-down')
 
   return <GuidedAudio key={audio.slug} audio={audio} />
 }
@@ -47,7 +47,9 @@ function GuidedAudio({ audio }) {
     })
   }, [finished])
 
-  const otherAudios = guidedAudios.filter((item) => item.slug !== audio.slug)
+  const otherAudios = guidedAudios.filter(
+    (item) => item.section === 'calm-down' && item.slug !== audio.slug,
+  )
 
   return (
     <main className="notebook-container">

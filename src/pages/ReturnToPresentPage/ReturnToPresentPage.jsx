@@ -169,8 +169,8 @@ function ReturnToPresentPage() {
             </p>
 
             <p className="present-return-note__reminder">
-              Recuerda: si necesitas más tiempo, descanso o compañía, puedes
-              buscarlo.
+              <strong>Recuerda:</strong> Si necesitas más tiempo, descanso o
+              compañía, puedes buscarlo.
             </p>
           </StickyNote>
         </div>

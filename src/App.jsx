@@ -4,7 +4,9 @@ import ScrollToTop from './components/ScrollToTop/ScrollToTop.jsx'
 import { sections } from './data/sections.js'
 import CalmDownPage from './pages/CalmDownPage/CalmDownPage.jsx'
 import HomePage from './pages/HomePage/HomePage.jsx'
+import LetGoPage from './pages/LetGoPage/LetGoPage.jsx'
 import ListenAndBreathePage from './pages/ListenAndBreathePage/ListenAndBreathePage.jsx'
+import MakingSpacePage from './pages/MakingSpacePage/MakingSpacePage.jsx'
 import NameYourFeelingsPage from './pages/NameYourFeelingsPage/NameYourFeelingsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
 import ReturnToPresentPage from './pages/ReturnToPresentPage/ReturnToPresentPage.jsx'
@@ -47,6 +49,14 @@ function AppShell() {
         <Route
           path="/something-happened/name-your-feelings"
           element={<NameYourFeelingsPage />}
+        />
+        <Route
+          path="/something-happened/let-go"
+          element={<LetGoPage />}
+        />
+        <Route
+          path="/something-happened/making-space"
+          element={<MakingSpacePage />}
         />
 
         {/* One placeholder route per remaining kit section */}

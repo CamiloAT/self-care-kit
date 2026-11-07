@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Let go page (second option of "Something happened")
+   Three moments: the title and intro, the four weight cards, and the
+   three control areas that appear only when "Otra" is chosen.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------
+   Title and intro
+   ------------------------------------------------------------------ */
+.let-go-hero-note {
+  --note-dark: #a06476; /* Dark rose: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 820px;
+
+  background-color: #fff7f9; /* Very soft pink */
+  transform: rotate(-0.9deg);
+  padding: clamp(36px, 5vh, 52px) 56px clamp(38px, 5vh, 54px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.let-go-hero-note__subtitle {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #a06476;
+}
+
+/* ------------------------------------------------------------------
+   Step 1: what weighs on the person
+   ------------------------------------------------------------------ */
+.let-go-weights-note {
+  --note-dark: #9a842f; /* Dark yellow: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 820px;
+
+  background-color: #fffdf0; /* Soft post-it yellow */
+  transform: rotate(0.4deg);
+  padding: 34px 40px 42px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.let-go-weights-note__hint {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: #8a7630;
+}
+
+.let-go-weights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.let-go-weight-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 74px;
+  padding: 14px 16px;
+
+  border: 2px solid #a8714e;
+  background-color: #fffdf6;
+  box-shadow: 2px 3px 0 rgba(168, 113, 78, 0.14);
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: #5c554e;
+  text-align: center;
+  cursor: pointer;
+
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.let-go-weight-card:hover {
+  transform: translateY(-2px);
+  background-color: #fff8f0;
+  box-shadow: 3px 5px 0 rgba(168, 113, 78, 0.18);
+}
+
+.let-go-weight-card.is-selected {
+  background-color: #fdf2e7;
+  border-color: #8a5434;
+  box-shadow: 3px 5px 0 rgba(138, 84, 52, 0.2);
+}
+
+.let-go-weight-card:focus-visible {
+  outline: 2px solid #38332e;
+  outline-offset: 2px;
+}
+
+.let-go-weight-card--other {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.let-go-weight-card__check {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+
+  border: 2px solid #8a5434;
+  border-radius: 50%;
+  background-color: #fffdf6;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #8a5434;
+}
+
+.let-go-weights-note__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Step 2: the three control areas (only after choosing "Otra")
+   Three columns, like the printed table of the original exercise.
+   ------------------------------------------------------------------ */
+.let-go-areas-note {
+  --note-dark: #6d5f93; /* Dark lilac: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 940px;
+
+  background-color: #f7f4fd; /* Very soft lilac */
+  transform: rotate(-0.4deg);
+  padding: 32px 28px 40px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.let-go-areas-note__hint {
+  max-width: 640px;
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: #6d5f93;
+  text-align: center;
+}
+
+.let-go-areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+.let-go-area-card {
+  --area-color: #7fbf9c;
+  --area-dark: #5f7d5a;
+
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--area-dark);
+  background-color: #fffdf6;
+  box-shadow: 2px 3px 0
+    color-mix(in srgb, var(--area-dark) 16%, transparent);
+  color: #5c554e;
+
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.let-go-area-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 5px 0
+    color-mix(in srgb, var(--area-dark) 22%, transparent);
+}
+
+.let-go-area-card.is-selected {
+  background-color: color-mix(
+    in srgb,
+    var(--area-color) 18%,
+    #fffdf6
+  );
+  box-shadow: 3px 5px 0
+    color-mix(in srgb, var(--area-dark) 22%, transparent);
+}
+
+/* The whole top of the card is the selectable area, so the writing
+   field can live inside the card without nesting a field in a button */
+.let-go-area-card__select {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  padding: 16px 16px 14px;
+
+  border: 0;
+  background-color: transparent;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.let-go-area-card__select:focus-visible {
+  outline: 2px solid #38332e;
+  outline-offset: 2px;
+}
+
+.let-go-area-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.let-go-area-card__title {
+  font-size: 1.35rem;
+  line-height: 1.05;
+  color: var(--area-dark);
+}
+
+.let-go-area-card__check {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+
+  border: 2px solid var(--area-dark);
+  border-radius: 50%;
+  background-color: #fffdf6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--area-dark);
+}
+
+.let-go-area-card__description {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #5c554e;
+}
+
+.let-go-area-card__examples-label {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--area-dark);
+}
+
+.let-go-area-card__examples {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.let-go-area-card__example {
+  position: relative;
+  padding-left: 12px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #6b6259;
+}
+
+.let-go-area-card__example::before {
+  content: '•';
+  position: absolute;
+  left: 1px;
+  color: var(--area-dark);
+}
+
+.let-go-area-card__question {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--area-dark);
+}
+
+/* Writing field: only inside the chosen card */
+.let-go-area-card__answer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+
+.let-go-area-card__answer .note-textarea__label {
+  font-size: 1.15rem;
+}
+
+.let-go-area-card__answer .note-textarea__field {
+  min-height: 130px;
+  font-size: 0.88rem;
+}
+
+.let-go-area-card__disclaimer {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: #7a7168;
+  text-align: center;
+}
+
+.let-go-areas-note__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Closing note
+   ------------------------------------------------------------------ */
+.let-go-closing {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 700px;
+
+  animation: let-go-in 0.4s ease-out;
+}
+
+.let-go-closing-note {
+  --note-dark: #5f7d5a; /* Dark green: border and fold keep the note hue */
+
+  width: 100%;
+  background-color: #f6fbf3; /* Very soft green */
+  transform: rotate(-0.7deg);
+  padding: 34px 40px 36px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+@keyframes let-go-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Responsive: one card per row on narrow screens
+   ------------------------------------------------------------------ */
+@media (max-width: 860px) {
+  .let-go-areas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .let-go-weights {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .let-go-hero-note,
+  .let-go-weights-note,
+  .let-go-areas-note,
+  .let-go-closing-note {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .let-go-closing {
+    animation: none;
+  }
+
+  .let-go-weight-card,
+  .let-go-area-card {
+    transition: none;
+  }
+
+  .let-go-weight-card:hover,
+  .let-go-area-card:hover {
+    transform: none;
+  }
+}

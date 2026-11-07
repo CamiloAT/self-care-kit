@@ -1,17 +1,18 @@
 import calmDownAudio from '../assets/audio/1-calm-down.mp3'
+import makingSpaceAudio from '../assets/audio/2-making-space.mp3'
+import { parseTranscript } from '../utils/parseTranscript.js'
 
 /**
- * Guided audios of the "Escucha y respira" section.
+ * Guided audios of the kit.
  *
- * Each entry is a full audio page: title, intro, audio file, transcript
- * and closing message. The first entry is the default for
- * `/calm-down/listen-and-breathe`; the rest are reached through
- * `/calm-down/listen-and-breathe/<slug>`.
+ * All guided audios live in this file, whatever their section. Each entry
+ * is a full audio page: title, intro, audio file, transcript and closing
+ * message. `section` tells the page that lists audios where it belongs.
  *
  * TO ADD A NEW AUDIO
  * ------------------
  * 1. Copy the file to `src/assets/audio/` and import it at the top.
- * 2. Add an entry with a unique `slug` and its own copy.
+ * 2. Add an entry with a unique `slug`, its `section` and its own copy.
  * 3. Write the transcript with time marks in the form `[mm:ss:d]`.
  *
  * TRANSCRIPT MARKS
@@ -30,6 +31,7 @@ import calmDownAudio from '../assets/audio/1-calm-down.mp3'
 const guidedAudioSources = [
   {
     slug: 'initial-pause',
+    section: 'calm-down',
     title: 'Escucha y respira',
     subtitle: 'Audio guiado',
     src: calmDownAudio,
@@ -49,65 +51,55 @@ const guidedAudioSources = [
 [00:10:4] como el tema de la transcripción.
 `,
   },
+  {
+    slug: 'making-space',
+    section: 'something-happened',
+    title: 'Dar espacio a lo que me afectó',
+    subtitle: 'Audio guiado',
+    src: makingSpaceAudio,
+    intro: {
+      question: '¿Sientes que lo que pasó sigue ocupando tus pensamientos?',
+      body: 'Hay situaciones personales, familiares, sociales o laborales que pueden quedarse en nuestros pensamientos y emociones incluso después de que han terminado. Este audio te invita a hacer una pausa, reconocer lo que estás sintiendo y recuperar la conexión con el presente.',
+      hint: 'Busca una posición cómoda. No necesitas olvidar lo ocurrido ni dejar de sentir. Solo vamos a regalarnos unos minutos para atender cómo estás.',
+    },
+    closing: {
+      title: 'Antes de continuar, pregúntate…',
+      prompts: [
+        {
+          label: 'Reconozco',
+          text: '¿Qué estoy sintiendo después de esta situación?',
+        },
+        {
+          label: 'Identifico',
+          text: '¿Qué pudo influir en cómo me siento?',
+        },
+        {
+          label: 'Distingo',
+          text: '¿Hay algo que pueda hacer o necesito aceptar que no depende de mí?',
+        },
+        {
+          label: 'Me cuido',
+          text: '¿Qué necesito en este momento: descanso, tranquilidad, espacio o compañía?',
+        },
+        {
+          label: 'Busco apoyo',
+          text: '¿Hay alguien con quien pueda conversar o a quien pueda acudir?',
+        },
+      ],
+      body: 'No tienes que resolverlo todo ni cargar en soledad con aquello que te afecta. Reconocer lo que sientes y atender tus necesidades también es parte de cuidarte.',
+    },
+    // The current recording is a placeholder copy of the first audio, so
+    // this is the same test transcript. Replace both when the final
+    // recording arrives.
+    transcript: `
+[00:00:0] Esta es una prueba
+[00:02:1] para ver cómo se harán los subtítulos
+[00:05:0] para la web de la Comisaría.
+[00:07:5] Entonces, para ver cómo sería
+[00:10:4] como el tema de la transcripción.
+`,
+  },
 ]
-
-// Accepts [mm:ss:d], [mm:ss] and [ss].
-const TIME_MARK = /^\[(\d{1,3}(?::\d{1,2})?(?::\d)?)\]\s*/
-
-/**
- * Turns a time mark into seconds. The third part is tenths of a second.
- *
- * @param {string} mark
- * @returns {number}
- */
-function toSeconds(mark) {
-  const parts = mark.split(':').map(Number)
-
-  if (parts.length === 3) {
-    const [minutes, seconds, tenths] = parts
-    return minutes * 60 + seconds + tenths / 10
-  }
-
-  if (parts.length === 2) {
-    const [minutes, seconds] = parts
-    return minutes * 60 + seconds
-  }
-
-  return parts[0]
-}
-
-/**
- * Parses the marked text into the segments used by the player.
- *
- * @param {string} source
- * @returns {{ time: number, text: string }[]}
- */
-function parseTranscript(source = '') {
-  const segments = []
-
-  source.split('\n').forEach((rawLine) => {
-    const line = rawLine.trim()
-    if (!line) return
-
-    const mark = line.match(TIME_MARK)
-
-    if (mark) {
-      segments.push({
-        time: toSeconds(mark[1]),
-        text: line.slice(mark[0].length).trim(),
-      })
-      return
-    }
-
-    // No mark: the line continues the previous segment.
-    const previous = segments[segments.length - 1]
-    if (previous) previous.text = `${previous.text} ${line}`.trim()
-  })
-
-  return segments
-    .filter((segment) => segment.text)
-    .sort((first, second) => first.time - second.time)
-}
 
 /**
  * Audios with their transcript already parsed into segments.
@@ -118,12 +110,17 @@ export const guidedAudios = guidedAudioSources.map((audio) => ({
 }))
 
 /**
- * Returns the audio matching `slug`, falling back to the first one when
- * the slug is missing or unknown.
+ * Returns the audio matching `slug`, falling back to the first one of the
+ * requested section when the slug is missing or unknown.
  *
  * @param {string | undefined} slug
+ * @param {string} [section] Restricts the search to one section.
  */
-export function getGuidedAudio(slug) {
-  if (!slug) return guidedAudios[0]
-  return guidedAudios.find((audio) => audio.slug === slug) ?? guidedAudios[0]
+export function getGuidedAudio(slug, section) {
+  const pool = section
+    ? guidedAudios.filter((audio) => audio.section === section)
+    : guidedAudios
+
+  if (!slug) return pool[0] ?? guidedAudios[0]
+  return pool.find((audio) => audio.slug === slug) ?? pool[0] ?? guidedAudios[0]
 }

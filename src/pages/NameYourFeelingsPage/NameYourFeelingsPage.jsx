@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import NoteButton from '../../components/NoteButton/NoteButton.jsx'
 import NoteTextarea from '../../components/NoteTextarea/NoteTextarea.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
@@ -268,22 +269,17 @@ function NameYourFeelingsPage() {
               />
 
               <div className="name-feelings-form__actions">
-                <button
-                  type="button"
-                  className="note-action note-action--primary"
+                <NoteButton
+                  variant="primary"
                   disabled={!bothAnswered}
                   onClick={() => setFinished(true)}
                 >
                   Listo
-                </button>
+                </NoteButton>
 
-                <button
-                  type="button"
-                  className="note-action"
-                  onClick={() => setFinished(true)}
-                >
+                <NoteButton onClick={() => setFinished(true)}>
                   No tengo claro cómo responder
-                </button>
+                </NoteButton>
               </div>
 
               {!bothAnswered && (

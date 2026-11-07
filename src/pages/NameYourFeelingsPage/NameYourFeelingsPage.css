@@ -226,45 +226,6 @@
   padding-top: 4px;
 }
 
-.note-action {
-  padding: 10px 18px;
-  border: 2px solid var(--note-dark, #5f7d5a);
-  background-color: #fffdf6;
-
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #4f6a4b;
-  cursor: pointer;
-
-  transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
-}
-
-.note-action:hover:not(:disabled) {
-  background-color: #e9f4e4;
-  transform: translateY(-1px);
-}
-
-.note-action:focus-visible {
-  outline: 2px solid #38332e;
-  outline-offset: 3px;
-}
-
-.note-action--primary {
-  background-color: #5f7d5a;
-  color: #fffdf6;
-}
-
-.note-action--primary:hover:not(:disabled) {
-  background-color: #4f6a4b;
-}
-
-.note-action:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
 .name-feelings-form__hint {
   margin: 0;
   text-align: center;
@@ -330,13 +291,11 @@
     animation: none;
   }
 
-  .emotion-card,
-  .note-action {
+  .emotion-card {
     transition: none;
   }
 
-  .emotion-card:hover,
-  .note-action:hover:not(:disabled) {
+  .emotion-card:hover {
     transform: none;
   }
 }
