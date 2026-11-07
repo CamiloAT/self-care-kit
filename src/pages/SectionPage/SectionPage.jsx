@@ -1,4 +1,6 @@
+import PageTrail from '../../components/PageTrail/PageTrail.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
+import { sectionTrail } from '../../data/pageTrails.js'
 import './SectionPage.css'
 
 /**
@@ -12,6 +14,8 @@ function SectionPage({ section }) {
   return (
     <main className="notebook-container">
       <StickyNote className="section-note" tape={section.tape}>
+        <PageTrail items={sectionTrail} />
+
         <h1 className="page-title handwritten">{section.title}</h1>
         <p className="page-text">Este contenido estará disponible pronto.</p>
       </StickyNote>

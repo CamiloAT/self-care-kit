@@ -1,5 +1,7 @@
 import IndexTab from '../../components/IndexTab/IndexTab.jsx'
+import PageTrail from '../../components/PageTrail/PageTrail.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
+import { sectionTrail } from '../../data/pageTrails.js'
 import './CalmDownPage.css'
 
 /**
@@ -41,6 +43,8 @@ function CalmDownPage() {
     <main className="notebook-container">
       {/* Section heading */}
       <StickyNote className="calm-hero-note" tape="green" fold="right">
+        <PageTrail items={sectionTrail} />
+
         <h1 className="page-title handwritten">
           <span className="calm-hero-note__number" aria-hidden="true">
             01

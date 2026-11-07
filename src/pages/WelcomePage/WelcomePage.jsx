@@ -1,6 +1,8 @@
 import Highlight from '../../components/Highlight/Highlight.jsx'
 import IndexTab from '../../components/IndexTab/IndexTab.jsx'
+import PageTrail from '../../components/PageTrail/PageTrail.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
+import { welcomeTrail } from '../../data/pageTrails.js'
 import { sections } from '../../data/sections.js'
 import './WelcomePage.css'
 
@@ -14,6 +16,8 @@ function WelcomePage() {
     <main className="notebook-container">
       {/* Row 1: welcome */}
       <StickyNote className="welcome-note" tape="yellow" fold="right">
+        <PageTrail items={welcomeTrail} />
+
         <h1 className="page-title handwritten">
           Bienvenido/a a tu espacio de cuidado
         </h1>

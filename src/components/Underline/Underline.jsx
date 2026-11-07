@@ -15,17 +15,22 @@ import './Underline.css'
  * @param {{
  *   color?: string,
  *   animationDuration?: number,
+ *   active?: boolean,
  *   className?: string,
  *   children?: import('react').ReactNode
  * }} props
  *   - `color`: stroke color. It goes through props because the library
- *     needs it in JS (it cannot read a CSS variable).
+ *     needs it in JS (it cannot read a CSS variable). Pass `currentColor`
+ *     to follow the text color.
  *   - `animationDuration`: stroke duration, in milliseconds.
+ *   - `active`: whether the stroke is visible. When `false`, the stroke is
+ *     hidden until it becomes active (used for hover and focus effects).
  *   - `className`: classes for the underlined text.
  */
 function Underline({
   color = '#e0a269',
   animationDuration = 700,
+  active = true,
   className = '',
   children,
 }) {
@@ -35,6 +40,7 @@ function Underline({
     type: 'underline',
     color,
     animationDuration,
+    active,
   })
 
   return (

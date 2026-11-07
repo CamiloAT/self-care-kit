@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { annotate } from 'rough-notation'
 
 /**
@@ -19,7 +19,8 @@ import { annotate } from 'rough-notation'
  *   type: 'underline' | 'box' | 'circle' | 'highlight' | 'strike-through' | 'crossed-off' | 'bracket',
  *   color?: string,
  *   animationDuration?: number,
- *   padding?: number
+ *   padding?: number,
+ *   active?: boolean
  * }} config
  */
 export function useAnnotation(ref, config) {
@@ -28,7 +29,26 @@ export function useAnnotation(ref, config) {
     color = 'currentColor',
     animationDuration = 700,
     padding,
+    active = true,
   } = config
+
+  const annotationRef = useRef(null)
+  const activeRef = useRef(active)
+
+  // Show or hide the existing annotation whenever `active` changes. The
+  // annotation itself is created once by the effect below.
+  useEffect(() => {
+    activeRef.current = active
+
+    const annotation = annotationRef.current
+    if (!annotation) return
+
+    if (active) {
+      annotation.show()
+    } else {
+      annotation.hide()
+    }
+  }, [active])
 
   useEffect(() => {
     const element = ref.current
@@ -46,7 +66,8 @@ export function useAnnotation(ref, config) {
         animationDuration,
         padding,
       })
-      state.annotation.show()
+      annotationRef.current = state.annotation
+      if (activeRef.current) state.annotation.show()
     }
 
     // IMPORTANT: rough-notation redraws WITHOUT animation if the element
@@ -63,6 +84,7 @@ export function useAnnotation(ref, config) {
 
     return () => {
       state.cancelled = true
+      annotationRef.current = null
       if (state.annotation) state.annotation.remove()
     }
   }, [ref, type, color, animationDuration, padding])

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import BackLink from '../../components/BackLink/BackLink.jsx'
+import PageTrail from '../../components/PageTrail/PageTrail.jsx'
 import PresentStep from '../../components/PresentStep/PresentStep.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
+import { calmDownExerciseTrail } from '../../data/pageTrails.js'
 import './ReturnToPresentPage.css'
 
 /**
@@ -82,7 +83,7 @@ function ReturnToPresentPage() {
     <main className="notebook-container">
       {/* Title and intro */}
       <StickyNote className="present-hero-note" tape="orange" fold="right">
-        <BackLink to="/calm-down">Necesito calmarme</BackLink>
+        <PageTrail items={calmDownExerciseTrail} />
 
         <span className="present-hero-note__subtitle handwritten">
           Ejercicio interactivo
