@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import NoteButton from '../../components/NoteButton/NoteButton.jsx'
 import NoteTextarea from '../../components/NoteTextarea/NoteTextarea.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
+import ReturnLink from '../../components/ReturnLink/ReturnLink.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import { somethingHappenedExerciseTrail } from '../../data/pageTrails.js'
 import './LetGoPage.css'
@@ -351,6 +352,10 @@ function LetGoPage() {
               Date permiso para soltar lo que no depende de ti y para buscar
               compañía en lo que sí.
             </p>
+
+            <ReturnLink to="/something-happened">
+              Volver a una situación me afectó
+            </ReturnLink>
           </StickyNote>
         </div>
       )}

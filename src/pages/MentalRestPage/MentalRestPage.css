@@ -1,7 +1,7 @@
 /* ==========================================================================
    Mental rest page (reflection exercise of "Estoy agotado/a")
-   Two main notes: the title with the intro, and the four reflection
-   questions followed by the closing note.
+   The title with the intro, four independent reflection notes in a 2x2
+   grid, and the closing note revealed when all four are answered.
    ========================================================================== */
 
 /* ------------------------------------------------------------------
@@ -40,78 +40,95 @@
 }
 
 /* ------------------------------------------------------------------
-   Reflection form
+   Four independent notes: 2 columns, 2 rows
    ------------------------------------------------------------------ */
-.mental-rest-form-note {
-  --note-dark: #9a842f; /* Dark yellow: border and fold keep the note hue */
-
+.mental-rest-grid {
   grid-column: 1 / -1;
   justify-self: center;
   width: 100%;
-  max-width: 820px;
+  max-width: 900px;
 
-  background-color: #fffdf0; /* Soft post-it yellow */
-  transform: rotate(0.3deg);
-  padding: 34px 44px 40px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 42px 22px;
 }
 
-.mental-rest-form {
+.mental-rest-note-wrap {
   display: flex;
-  flex-direction: column;
-  gap: 22px;
+  min-width: 0;
+}
+
+.mental-rest-note {
   width: 100%;
-  max-width: 640px;
-}
+  background-color: color-mix(
+    in srgb,
+    var(--note-tint, #e0a269) 12%,
+    #fffdf6
+  );
+  padding: 32px 30px 30px;
 
-.mental-rest-question {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 9px;
   text-align: left;
 }
 
-/* Dashed divider between questions, like the ruled sections of a notebook */
-.mental-rest-question + .mental-rest-question {
-  padding-top: 20px;
-  border-top: 2px dashed rgba(154, 132, 47, 0.3);
+/* Slight hand-placed tilt, alternating direction per note */
+.mental-rest-note-wrap:nth-child(odd) .mental-rest-note {
+  transform: rotate(-0.6deg);
 }
 
-.mental-rest-question__title {
+.mental-rest-note-wrap:nth-child(even) .mental-rest-note {
+  transform: rotate(0.5deg);
+}
+
+.mental-rest-note__title {
   margin: 0;
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   line-height: 1.1;
-  color: #6d5f93;
+  color: var(--note-dark, #5f7d5a);
 }
 
-.mental-rest-question__caption {
+.mental-rest-note .note-textarea__label {
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.mental-rest-note__caption {
   margin: 0;
   font-family: 'Caveat', cursive;
   font-size: 1.1rem;
   line-height: 1;
-  color: #8a7630;
+  color: color-mix(in srgb, var(--note-dark, #5f7d5a) 80%, #38332e);
 }
 
-.mental-rest-question__disclaimer {
+.mental-rest-note__disclaimer {
   margin: 0;
   font-size: 0.72rem;
   line-height: 1.45;
   color: #8a8279;
 }
 
-.mental-rest-form__actions {
+/* ------------------------------------------------------------------
+   Shared action: one button for the four notes
+   ------------------------------------------------------------------ */
+.mental-rest-actions {
+  --note-dark: #6d5f93;
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 900px;
+
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  padding-top: 2px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
-.mental-rest-form__hint {
+.mental-rest-actions__hint {
   margin: 0;
   font-size: 0.8rem;
   line-height: 1.4;
@@ -157,12 +174,23 @@
 }
 
 /* ------------------------------------------------------------------
-   Narrow screens: less side padding so the text does not get cut
+   Responsive: one note per row on narrow screens
    ------------------------------------------------------------------ */
+@media (max-width: 820px) {
+  .mental-rest-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
 @media (max-width: 560px) {
   .mental-rest-hero-note,
-  .mental-rest-form-note,
   .mental-rest-closing-note {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .mental-rest-note {
     padding-left: 22px;
     padding-right: 22px;
   }
@@ -171,5 +199,9 @@
 @media (prefers-reduced-motion: reduce) {
   .mental-rest-closing {
     animation: none;
+  }
+
+  .mental-rest-note-wrap .mental-rest-note {
+    transform: none;
   }
 }

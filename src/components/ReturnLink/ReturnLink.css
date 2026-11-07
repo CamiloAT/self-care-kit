@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Return link
+   Section link shown at the end of the closing note of every exercise.
+   It keeps the breadcrumb language: plain text and a hand-drawn underline
+   drawn by the Underline component on hover or keyboard focus.
+   ========================================================================== */
+
+.return-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 2px 2px;
+
+  color: var(--note-dark, #5f7d5a);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+}
+
+.return-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.return-link__arrow {
+  line-height: 1;
+}

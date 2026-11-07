@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import NoteButton from '../../components/NoteButton/NoteButton.jsx'
 import NoteTextarea from '../../components/NoteTextarea/NoteTextarea.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
+import ReturnLink from '../../components/ReturnLink/ReturnLink.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import { exhaustedExerciseTrail } from '../../data/pageTrails.js'
 import './MentalRestPage.css'
 
 /**
  * Questions of the reflection. All of them are required before the
- * closing note appears.
+ * closing note appears. Each one gets its own note color and tape.
  */
 const reflectionQuestions = [
   {
@@ -16,22 +17,34 @@ const reflectionQuestions = [
     title: 'Lo que ocupa mi mente',
     question:
       '¿Qué pensamientos, preocupaciones o responsabilidades están consumiendo mi energía?',
+    color: '#7fbf9c',
+    dark: '#5f7d5a',
+    tape: 'green',
   },
   {
     id: 'attention',
     title: 'Lo que necesita atención',
     question: '¿Qué requiere una acción ahora y qué puede esperar?',
+    color: '#e0a269',
+    dark: '#a8714e',
+    tape: 'orange',
   },
   {
     id: 'let-go',
     title: 'Lo que puedo soltar por hoy',
     question:
       '¿Qué puedo dejar para otro momento sin sentir que debo resolverlo todo?',
+    color: '#a895e0',
+    dark: '#6d5f93',
+    tape: 'purple',
   },
   {
     id: 'needs',
     title: 'Lo que necesito',
     question: '¿Qué me ayudaría a recuperar tranquilidad y claridad?',
+    color: '#e48da5',
+    dark: '#a06476',
+    tape: 'pink',
   },
 ]
 
@@ -41,8 +54,9 @@ const emptyAnswers = Object.fromEntries(
 
 /**
  * First option of the "exhausted" section: a written reflection that helps
- * order what is taking up mental space. The four questions must be answered
- * before the closing note is revealed.
+ * order what is taking up mental space. The four questions are independent
+ * notes in a 2x2 grid, and all of them must be answered before the closing
+ * note is revealed.
  */
 function MentalRestPage() {
   const [answers, setAnswers] = useState(emptyAnswers)
@@ -101,12 +115,23 @@ function MentalRestPage() {
         </p>
       </StickyNote>
 
-      {/* The four reflection questions */}
-      <StickyNote className="mental-rest-form-note" tape="yellow" fold="left">
-        <div className="mental-rest-form">
-          {reflectionQuestions.map((item) => (
-            <div className="mental-rest-question" key={item.id}>
-              <h2 className="mental-rest-question__title handwritten">
+      {/* The four reflection notes, two per row */}
+      <div className="mental-rest-grid">
+        {reflectionQuestions.map((item, index) => (
+          <div
+            className="mental-rest-note-wrap"
+            key={item.id}
+            style={{
+              '--note-dark': item.dark,
+              '--note-tint': item.color,
+            }}
+          >
+            <StickyNote
+              className="mental-rest-note"
+              tape={item.tape}
+              fold={index % 2 === 0 ? 'left' : 'right'}
+            >
+              <h2 className="mental-rest-note__title handwritten">
                 {item.title}
               </h2>
 
@@ -119,34 +144,35 @@ function MentalRestPage() {
                 rows={4}
               />
 
-              <p className="mental-rest-question__caption">
+              <p className="mental-rest-note__caption">
                 Puedes escribir para ti.
               </p>
 
-              <p className="mental-rest-question__disclaimer">
+              <p className="mental-rest-note__disclaimer">
                 La reflexión no se guarda automáticamente en el botiquín. Si la
                 copias, evita conservar información confidencial.
               </p>
-            </div>
-          ))}
-        </div>
+            </StickyNote>
+          </div>
+        ))}
+      </div>
 
-        <div className="mental-rest-form__actions">
-          <NoteButton
-            variant="primary"
-            disabled={!allAnswered}
-            onClick={() => setFinished(true)}
-          >
-            Listo
-          </NoteButton>
-        </div>
+      {/* Shared action, once every note has an answer */}
+      <div className="mental-rest-actions">
+        <NoteButton
+          variant="primary"
+          disabled={!allAnswered}
+          onClick={() => setFinished(true)}
+        >
+          Listo
+        </NoteButton>
 
         {!allAnswered && (
-          <p className="mental-rest-form__hint">
+          <p className="mental-rest-actions__hint">
             Responde las cuatro preguntas para continuar.
           </p>
         )}
-      </StickyNote>
+      </div>
 
       {/* Closing note, revealed when every question is answered */}
       {finished && allAnswered && (
@@ -169,6 +195,8 @@ function MentalRestPage() {
               Darle descanso a tu mente también es una forma de cuidar tu
               bienestar.
             </p>
+
+            <ReturnLink to="/exhausted">Volver a estoy agotado/a</ReturnLink>
           </StickyNote>
         </div>
       )}

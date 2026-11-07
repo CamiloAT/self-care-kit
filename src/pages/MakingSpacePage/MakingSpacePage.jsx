@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import AudioPlayer from '../../components/AudioPlayer/AudioPlayer.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
+import ReturnLink from '../../components/ReturnLink/ReturnLink.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import { getGuidedAudio } from '../../data/guidedAudios.js'
 import { somethingHappenedExerciseTrail } from '../../data/pageTrails.js'
@@ -99,6 +100,10 @@ function MakingSpacePage() {
             </ul>
 
             <p className="page-text">{makingSpaceAudio.closing.body}</p>
+
+            <ReturnLink to="/something-happened">
+              Volver a una situación me afectó
+            </ReturnLink>
           </StickyNote>
         </div>
       )}

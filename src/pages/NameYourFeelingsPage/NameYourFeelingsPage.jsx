@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import NoteButton from '../../components/NoteButton/NoteButton.jsx'
 import NoteTextarea from '../../components/NoteTextarea/NoteTextarea.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
+import ReturnLink from '../../components/ReturnLink/ReturnLink.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import { somethingHappenedExerciseTrail } from '../../data/pageTrails.js'
 import sadImage from '../../assets/image/emotions/sad.png'
@@ -314,6 +315,10 @@ function NameYourFeelingsPage() {
               reconocer tu emoción, atender lo que necesitas y decidir cuál
               será tu siguiente paso.
             </p>
+
+            <ReturnLink to="/something-happened">
+              Volver a una situación me afectó
+            </ReturnLink>
           </StickyNote>
         </div>
       )}

@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import AudioPlayer from '../../components/AudioPlayer/AudioPlayer.jsx'
 import IndexTab from '../../components/IndexTab/IndexTab.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
+import ReturnLink from '../../components/ReturnLink/ReturnLink.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import { getGuidedAudio, guidedAudios } from '../../data/guidedAudios.js'
 import { calmDownExerciseTrail } from '../../data/pageTrails.js'
@@ -121,6 +122,10 @@ function GuidedAudio({ audio }) {
               {audio.closing.title}
             </h2>
             <p className="page-text">{audio.closing.body}</p>
+
+            <ReturnLink to="/calm-down">
+              Volver a necesito calmarme
+            </ReturnLink>
           </StickyNote>
         </div>
       )}

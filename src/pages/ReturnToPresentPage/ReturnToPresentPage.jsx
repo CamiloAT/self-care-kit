@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
 import PresentStep from '../../components/PresentStep/PresentStep.jsx'
+import ReturnLink from '../../components/ReturnLink/ReturnLink.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import { calmDownExerciseTrail } from '../../data/pageTrails.js'
 import './ReturnToPresentPage.css'
@@ -172,6 +173,10 @@ function ReturnToPresentPage() {
               <strong>Recuerda:</strong> Si necesitas más tiempo, descanso o
               compañía, puedes buscarlo.
             </p>
+
+            <ReturnLink to="/calm-down">
+              Volver a necesito calmarme
+            </ReturnLink>
           </StickyNote>
         </div>
       )}
