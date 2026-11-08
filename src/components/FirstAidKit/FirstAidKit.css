@@ -17,6 +17,8 @@
   --kit-width: 200px;
   --kit-lid-height: 58px;
   --kit-body-height: 84px;
+  --kit-border: 4px; /* Main ink outline, shared by every piece */
+  --kit-border-thin: 3px; /* Small inner details: rivets, labels... */
 
   /* Reset the native button look */
   display: inline-block;
@@ -53,7 +55,7 @@
   position: relative;
   display: block;
   width: var(--kit-width);
-  height: calc(var(--kit-lid-height) + var(--kit-body-height) - 3px);
+  height: calc(var(--kit-lid-height) + var(--kit-body-height) - var(--kit-border));
   transition: transform 0.25s ease-in-out, filter 0.25s ease-in-out;
 }
 
@@ -113,7 +115,7 @@
   width: 100%;
   height: var(--kit-body-height);
   background: var(--kit-paper);
-  border: 3px solid var(--kit-ink);
+  border: var(--kit-border) solid var(--kit-ink);
   border-radius: 6px 6px 28px 26px / 6px 6px 26px 28px;
   /* Inner shade on the bottom-right, like the lamps of the traffic light */
   box-shadow: inset -8px -10px 0 rgba(160, 100, 90, 0.16),
@@ -133,9 +135,9 @@
 .first-aid-kit__cross path {
   fill: var(--kit-red);
   stroke: var(--kit-ink);
-  /* The SVG is drawn at 84px over a 48-unit viewBox, so 1.71 units render
-     as the same 3px ink stroke used by the rest of the kit. */
-  stroke-width: 1.714;
+  /* The SVG is drawn at 84px over a 48-unit viewBox, so 2.286 units render
+     as the same 4px ink stroke used by the rest of the kit. */
+  stroke-width: 2.286;
   stroke-linejoin: round;
 }
 
@@ -156,7 +158,7 @@
   width: 32px;
   height: 22px;
   background: var(--kit-red);
-  border: 3px solid var(--kit-ink);
+  border: var(--kit-border) solid var(--kit-ink);
   border-radius: 6px 6px 9px 9px;
   box-shadow: inset -3px -4px 0 var(--kit-red-dark);
 }
@@ -175,14 +177,14 @@
 
 .first-aid-kit__lid {
   position: absolute;
-  bottom: calc(var(--kit-body-height) - 3px);
+  bottom: calc(var(--kit-body-height) - var(--kit-border));
   left: 0;
   z-index: 3;
   box-sizing: border-box;
   width: 100%;
   height: var(--kit-lid-height);
   background: var(--kit-paper);
-  border: 3px solid var(--kit-ink);
+  border: var(--kit-border) solid var(--kit-ink);
   border-radius: 30px 28px 6px 6px / 28px 30px 6px 6px;
   box-shadow: inset -8px -8px 0 rgba(160, 100, 90, 0.16),
     5px 0 0 rgba(43, 38, 34, 0.2);
@@ -218,7 +220,8 @@
   border: 9px solid var(--kit-red);
   border-bottom: 0;
   border-radius: 16px 16px 0 0;
-  box-shadow: 0 0 0 3px var(--kit-ink), inset 0 0 0 3px var(--kit-ink);
+  box-shadow: 0 0 0 var(--kit-border) var(--kit-ink),
+    inset 0 0 0 var(--kit-border) var(--kit-ink);
 }
 
 /* Clasp half that travels with the lid */
@@ -229,7 +232,7 @@
   width: 32px;
   height: 22px;
   background: var(--kit-red);
-  border: 3px solid var(--kit-ink);
+  border: var(--kit-border) solid var(--kit-ink);
   border-radius: 9px 9px 6px 6px;
   box-shadow: inset -3px -4px 0 var(--kit-red-dark);
 }
@@ -240,12 +243,12 @@
   position: absolute;
   top: 3px;
   left: 50%;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
   border-radius: 50%;
   background: var(--kit-paper);
-  border: 2px solid var(--kit-ink);
+  border: var(--kit-border-thin) solid var(--kit-ink);
   box-sizing: border-box;
 }
 
@@ -316,14 +319,14 @@
 /* Dark opening seen above the front wall of the body */
 .first-aid-kit__inside {
   position: absolute;
-  bottom: calc(var(--kit-body-height) - 6px);
+  bottom: calc(var(--kit-body-height) - var(--kit-border) * 2);
   left: 7px;
   z-index: 1;
   box-sizing: border-box;
   width: calc(var(--kit-width) - 14px);
   height: 28px;
   background: var(--kit-inside);
-  border: 3px solid var(--kit-ink);
+  border: var(--kit-border) solid var(--kit-ink);
   border-bottom: 0;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   opacity: 0;
@@ -338,10 +341,10 @@
    its own delay (--delay), rotation (--r) and height (--lift). */
 .first-aid-kit__item {
   position: absolute;
-  bottom: calc(var(--kit-body-height) - 4px);
+  bottom: calc(var(--kit-body-height) - var(--kit-border));
   z-index: 1;
   box-sizing: border-box;
-  border: 3px solid var(--kit-ink);
+  border: var(--kit-border) solid var(--kit-ink);
   transform: translateY(46px) rotate(var(--r)) scale(0.7);
   transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)
     var(--delay);
@@ -373,8 +376,8 @@
   width: 18px;
   margin-left: -9px;
   background: #fbe7d3;
-  border-left: 2px solid var(--kit-ink);
-  border-right: 2px solid var(--kit-ink);
+  border-left: var(--kit-border-thin) solid var(--kit-ink);
+  border-right: var(--kit-border-thin) solid var(--kit-ink);
 }
 
 /* Capsule */
@@ -416,7 +419,7 @@
   right: 3px;
   height: 11px;
   background: var(--kit-red);
-  border: 3px solid var(--kit-ink);
+  border: var(--kit-border) solid var(--kit-ink);
   border-radius: 4px 4px 0 0;
   box-sizing: border-box;
 }
@@ -430,7 +433,7 @@
   right: 3px;
   height: 14px;
   background: var(--kit-paper);
-  border: 2px solid var(--kit-ink);
+  border: var(--kit-border-thin) solid var(--kit-ink);
   border-radius: 3px;
   box-sizing: border-box;
 }

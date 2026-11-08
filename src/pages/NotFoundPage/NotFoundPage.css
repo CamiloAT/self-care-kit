@@ -1,7 +1,17 @@
 /* ==========================================================================
    Not found page
-   A single centered note, just enough to send the user back home.
+   A single note, just enough to send the user back home. The page takes the
+   full viewport height and centers the note vertically.
    ========================================================================== */
+
+.not-found-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(28px, 8vh, 72px) 0;
+  align-content: center;
+}
 
 .not-found-note {
   --note-dark: #9a842f; /* Dark yellow: border and fold keep the note hue */
@@ -20,6 +30,15 @@
   flex-direction: column;
   align-items: center;
   gap: 16px;
+}
+
+.not-found-face {
+  --tilt: -4deg;
+
+  width: 120px;
+  height: 120px;
+  margin: -4px 0 -2px;
+  cursor: default;
 }
 
 .not-found-title {
