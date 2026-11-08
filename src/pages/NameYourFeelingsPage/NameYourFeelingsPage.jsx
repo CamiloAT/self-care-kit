@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import NoteButton from '../../components/NoteButton/NoteButton.jsx'
+import ActionButton from '../../components/ActionButton/ActionButton.jsx'
 import NoteTextarea from '../../components/NoteTextarea/NoteTextarea.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
 import PinnedNote from '../../components/PinnedNote/PinnedNote.jsx'
@@ -271,17 +271,19 @@ function NameYourFeelingsPage() {
               />
 
               <div className="name-feelings-form__actions">
-                <NoteButton
-                  variant="primary"
+                <ActionButton
                   disabled={!bothAnswered}
                   onClick={() => setFinished(true)}
                 >
                   Listo
-                </NoteButton>
+                </ActionButton>
 
-                <NoteButton onClick={() => setFinished(true)}>
+                <ActionButton
+                  variant="soft"
+                  onClick={() => setFinished(true)}
+                >
                   No tengo claro cómo responder
-                </NoteButton>
+                </ActionButton>
               </div>
 
               {!bothAnswered && (

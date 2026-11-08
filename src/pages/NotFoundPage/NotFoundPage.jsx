@@ -1,4 +1,4 @@
-import KitButton from '../../components/KitButton/KitButton.jsx'
+import ActionButton from '../../components/ActionButton/ActionButton.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import './NotFoundPage.css'
 
@@ -13,9 +13,9 @@ function NotFoundPage() {
         <p className="not-found-text">
           Puede que el enlace esté roto o que la nota se haya despegado.
         </p>
-        <KitButton to="/" showArrow={false}>
+        <ActionButton to="/" tone="orange">
           Ir al inicio
-        </KitButton>
+        </ActionButton>
       </StickyNote>
     </main>
   )

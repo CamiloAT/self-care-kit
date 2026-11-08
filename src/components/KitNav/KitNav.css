@@ -19,33 +19,39 @@
 }
 
 .kit-nav__toggle {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
+  display: block;
+  padding: 0;
 
   border: none;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #f8d7da 0%, #e2d9f3 100%);
-  color: #38332e;
+  background: none;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(56, 51, 46, 0.18);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  /* The illustration already has a soft shadow; this one lifts it from the paper */
+  filter: drop-shadow(0 4px 8px rgba(56, 51, 46, 0.16));
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .kit-nav__toggle:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(56, 51, 46, 0.22);
+  transform: translateY(-2px) rotate(-1deg);
+  filter: drop-shadow(0 8px 14px rgba(56, 51, 46, 0.22));
 }
 
 .kit-nav__toggle:focus-visible {
   outline: 2px solid #38332e;
   outline-offset: 4px;
+  border-radius: 14px;
 }
 
-.kit-nav__icon {
-  width: 26px;
-  height: 26px;
+/* The PNG leaves transparent margins around the kit, so the box is wider
+   than the illustration itself; the visible kit keeps the size of the old
+   square toggle. */
+.kit-nav__image {
+  display: block;
+  width: 92px;
+  height: auto;
+
+  pointer-events: none;
+  user-select: none;
 }
 
 /* The menu looks like a sticky note peeled off the paper, held by tape */
@@ -146,6 +152,12 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 560px) {
+  .kit-nav__image {
+    width: 78px;
   }
 }
 

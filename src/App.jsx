@@ -20,7 +20,7 @@ import WelcomePage from './pages/WelcomePage/WelcomePage.jsx'
 /**
  * Inner shell: needs the router context to read the current location.
  * The floating kit navigation is hidden on the cover (`/`), where the
- * "Abrir el botiquín" button already handles the next step.
+ * "Comenzar" button already handles the next step.
  */
 function AppShell() {
   const { pathname } = useLocation()

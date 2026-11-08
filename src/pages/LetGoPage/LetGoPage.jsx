@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import NoteButton from '../../components/NoteButton/NoteButton.jsx'
+import ActionButton from '../../components/ActionButton/ActionButton.jsx'
 import NoteTextarea from '../../components/NoteTextarea/NoteTextarea.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
 import ReturnLink from '../../components/ReturnLink/ReturnLink.jsx'
@@ -215,9 +215,9 @@ function LetGoPage() {
 
         {canFinishWeight && (
           <div className="let-go-weights-note__actions">
-            <NoteButton variant="primary" onClick={() => setFinished(true)}>
+            <ActionButton onClick={() => setFinished(true)}>
               Listo
-            </NoteButton>
+            </ActionButton>
           </div>
         )}
       </StickyNote>
@@ -320,9 +320,9 @@ function LetGoPage() {
 
           {canFinishArea && (
             <div className="let-go-areas-note__actions">
-              <NoteButton variant="primary" onClick={() => setFinished(true)}>
+              <ActionButton onClick={() => setFinished(true)}>
                 Listo
-              </NoteButton>
+              </ActionButton>
             </div>
           )}
         </StickyNote>

@@ -1,36 +1,60 @@
 /* ==========================================================================
    Home page
-   Stacked layout, like the cover was before: the big hero note on top and
-   the smaller focus note centered below it.
-   Sizes use `vh`/`clamp()` so everything still fits on one screen.
+   Three columns: a note with what the kit offers, the clipboard cover in the
+   middle and the transversal-approach note. The two side notes are centered
+   vertically next to the clipboard.
    ========================================================================== */
 
+.home-page {
+  width: min(96%, 1320px);
+
+  grid-template-columns:
+    minmax(0, 285px)
+    minmax(340px, 440px)
+    minmax(0, 285px);
+  justify-content: center;
+  align-items: center;
+  /* Wide gap: the notes sit closer to their own side of the page */
+  column-gap: clamp(32px, 7vw, 120px);
+}
+
 /* ------------------------------------------------------------------
-   Note 1: Botiquín Emocional — the big note
+   Cover clipboard
    ------------------------------------------------------------------ */
-.hero-note {
-  --note-dark: #9a842f; /* Dark yellow: border and fold keep the note hue */
+.home-sheet {
+  --cover-board: #e6d3be; /* Light pastel coffee board */
+  --cover-paper: #fffdf6; /* Warm white paper */
 
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: 100%;
-  max-width: 880px;
+  /* The clipboard clip sticks out above the board */
+  margin-top: 56px;
+}
 
-  background-color: #fffdf0; /* Soft post-it yellow */
-  transform: rotate(-1deg);
-
-  min-height: clamp(320px, 48vh, 470px);
-  padding: clamp(30px, 5vh, 56px) 56px clamp(28px, 4vh, 48px);
+/* Cover content: title block on top, kit illustration in the middle and the
+   button at the bottom of the paper. The top padding drops the whole block a
+   little below the clip, so the title is not glued to the paper edge. */
+.home-sheet__content {
+  flex: 1;
 
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: clamp(12px, 2vh, 20px);
+  justify-content: space-between;
+  gap: clamp(16px, 3vh, 28px);
+  padding-top: clamp(18px, 4vh, 36px);
+
+  text-align: center;
+}
+
+.home-sheet__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.4vh, 12px);
+  text-align: center;
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 7.5vw, 3.9rem);
+  font-size: clamp(2rem, 4.8vw, 2.7rem);
   line-height: 1.05;
   margin: 0;
   color: #38332e;
@@ -39,9 +63,9 @@
 .highlight-badge {
   display: inline-block;
   background-color: var(--accent-pink);
-  padding: 5px 20px;
+  padding: 4px 18px;
   border-radius: 24px;
-  font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
   font-weight: bold;
   transform: rotate(-1.5deg);
   margin-bottom: 0;
@@ -52,28 +76,87 @@
    a bit smaller so it does not weigh as much. */
 .hero-subtitle {
   font-family: 'Quicksand', sans-serif;
-  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
   line-height: 1.55;
   color: #5c554e;
-  max-width: 520px;
+  max-width: 340px;
   margin: 0;
 }
 
+/* The kit is only the cover illustration; the button below is the CTA */
+.home-kit-image {
+  display: block;
+  width: clamp(90px, 18vw, 130px);
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(56, 51, 46, 0.18));
+  pointer-events: none;
+  user-select: none;
+}
+
 /* ------------------------------------------------------------------
-   Note 2: Enfoque transversal — smaller than the hero note
+   Side notes: left (what the kit offers) and right (transversal approach)
    ------------------------------------------------------------------ */
-.focus-note {
-  --note-dark: #5f7d5a; /* Dark green: border and fold keep the note hue */
-
-  grid-column: 1 / -1;
-  justify-self: center;
-
-  background-color: #f7f9f5; /* Handmade green/white */
-  transform: rotate(1deg);
-
+.home-side-note {
   width: 100%;
-  max-width: 440px;
-  padding: 26px 28px 34px;
+  padding: 38px 26px 32px;
+  text-align: left;
+  font-size: 1.05rem;
+
+  /* Matches the clipboard offset, so both notes stay centered with it */
+  margin-top: 56px;
+}
+
+/* Left note: soft yellow, held by tape */
+.home-side-note--left {
+  --note-dark: #9a842f;
+
+  background-color: #fffdf0;
+  transform: rotate(-1.3deg);
+  text-align: center;
+}
+
+.home-side-note__list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  font-size: 1.06rem;
+  line-height: 1.45;
+  color: #5c554e;
+}
+
+.home-side-note__list li {
+  list-style: none;
+}
+
+/* Right note: pin instead of tape, green paper */
+.home-side-note--right {
+  --note-dark: #4f6f4a;
+
+  background-color: #f7f9f5;
+  transform: rotate(1deg);
+  text-align: center;
+}
+
+/* Side notes are narrower than a page, so their type runs a bit smaller
+   than the main notes, but larger than the default note size. */
+.home-side-note .section-title {
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+
+.home-side-note .section-subtitle {
+  font-size: 0.98rem;
+  margin-bottom: 14px;
+}
+
+.home-side-note .pill {
+  font-size: 0.88rem;
 }
 
 .section-subtitle {
@@ -81,4 +164,42 @@
   font-weight: 700;
   color: #6e665e;
   margin-bottom: 16px;
+}
+
+/* ------------------------------------------------------------------
+   Narrow screens: one column, cover first
+   ------------------------------------------------------------------ */
+@media (max-width: 940px) {
+  .home-page {
+    grid-template-columns: minmax(0, 430px);
+    justify-items: center;
+    row-gap: clamp(40px, 6vh, 56px);
+  }
+
+  .home-sheet {
+    order: -1;
+  }
+
+  /* Stacked: no need to mimic the clipboard offset */
+  .home-side-note {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-page {
+    width: min(90%, 430px);
+  }
+
+  .home-sheet {
+    margin-top: 44px;
+  }
+
+  .hero-subtitle {
+    max-width: 260px;
+  }
+
+  .home-side-note {
+    padding: 34px 24px 30px;
+  }
 }

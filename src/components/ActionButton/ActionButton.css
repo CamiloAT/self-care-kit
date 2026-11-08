@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Action button
+   Notebook-style pill: pastel fill, hand-drawn border and a slight tilt that
+   straightens on hover, like the notes. The `tone` classes only swap the
+   three color variables; `--note` follows the surrounding note's dark tone.
+   ========================================================================== */
+
+.action-button {
+  --button-bg: #f8d7da;
+  --button-ink: #8c4d60;
+  --button-border: #d79bab;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  max-width: 100%;
+  padding: 10px 26px;
+
+  border: 2px solid var(--button-border);
+  border-radius: 999px;
+  background-color: var(--button-bg);
+  color: var(--button-ink);
+
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+
+  box-shadow: 0 4px 10px rgba(56, 51, 46, 0.14);
+  cursor: pointer;
+  transform: rotate(-1deg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease,
+    background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.action-button:hover {
+  transform: translateY(-2px) rotate(0deg);
+  box-shadow: 0 8px 16px rgba(56, 51, 46, 0.18);
+  filter: saturate(1.06);
+}
+
+.action-button:active {
+  transform: translateY(0);
+}
+
+.action-button:focus-visible {
+  outline: 2px solid #38332e;
+  outline-offset: 3px;
+}
+
+.action-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: rotate(-1deg);
+}
+
+.action-button:disabled:hover {
+  transform: rotate(-1deg);
+  box-shadow: 0 4px 10px rgba(56, 51, 46, 0.14);
+  filter: none;
+}
+
+/* The label keeps the handwritten size steady inside flex layouts */
+.action-button__label {
+  display: block;
+}
+
+/* ------------------------------------------------------------------
+   Soft variant: paper fill with colored ink
+   ------------------------------------------------------------------ */
+.action-button--soft {
+  background-color: #fffdf6;
+}
+
+.action-button--soft:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--button-bg) 45%,
+    #fffdf6
+  );
+}
+
+/* ------------------------------------------------------------------
+   Tones
+   ------------------------------------------------------------------ */
+.action-button--note {
+  --button-bg: color-mix(
+    in srgb,
+    var(--note-dark, #5f7d5a) 22%,
+    #fffdf6
+  );
+  --button-ink: color-mix(
+    in srgb,
+    var(--note-dark, #5f7d5a) 82%,
+    #38332e
+  );
+  --button-border: color-mix(
+    in srgb,
+    var(--note-dark, #5f7d5a) 62%,
+    #fffdf6
+  );
+}
+
+.action-button--pink {
+  --button-bg: #f8d7da;
+  --button-ink: #8c4d60;
+  --button-border: #d79bab;
+}
+
+.action-button--green {
+  --button-bg: #d9ecd0;
+  --button-ink: #456b41;
+  --button-border: #9dc394;
+}
+
+.action-button--purple {
+  --button-bg: #e2d9f3;
+  --button-ink: #5f5486;
+  --button-border: #b6a6d9;
+}
+
+.action-button--orange {
+  --button-bg: #ffe8d6;
+  --button-ink: #8a5a36;
+  --button-border: #e0b28c;
+}
+
+.action-button--teal {
+  --button-bg: #d1e7dd;
+  --button-ink: #3f6b60;
+  --button-border: #93bdb0;
+}
+
+.action-button--yellow {
+  --button-bg: #fff3c4;
+  --button-ink: #7d6a20;
+  --button-border: #dcc46b;
+}
+
+.action-button--coral {
+  --button-bg: #f7b3a4;
+  --button-ink: #7c3f37;
+  --button-border: #d98b7c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-button,
+  .action-button:hover,
+  .action-button:active {
+    transform: none;
+    transition: none;
+  }
+}

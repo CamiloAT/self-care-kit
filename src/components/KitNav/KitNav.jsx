@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import emotionalKit from '../../assets/image/emotional-kit.png'
 import { sections } from '../../data/sections.js'
-import KitIcon from '../KitIcon/KitIcon.jsx'
 import Tape from '../Tape/Tape.jsx'
 import './KitNav.css'
 
 /**
  * Floating navigation, pinned to the top-left corner.
- * It looks like a small first-aid kit and opens a note-shaped menu that
- * works as a notebook index: "Bienvenida" holds the kit sections as
- * nested sub-sections.
+ * The toggle shows the same kit illustration as the cover, and opens a
+ * note-shaped menu that works as a notebook index: "Bienvenida" holds the
+ * kit sections as nested sub-sections.
  *
  * The menu closes when a link is clicked, when clicking outside, or on Escape.
  */
@@ -47,7 +47,13 @@ function KitNav() {
         aria-controls="kit-nav-menu"
         onClick={() => setOpen((value) => !value)}
       >
-        <KitIcon className="kit-nav__icon" />
+        <img
+          className="kit-nav__image"
+          src={emotionalKit}
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+        />
       </button>
 
       {open && (

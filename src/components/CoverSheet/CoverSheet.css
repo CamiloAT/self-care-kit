@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Cover sheet (clipboard)
+   A colored board with a paper sheet clipped on top. The board keeps a
+   portrait ratio, so it reads like a sheet of paper instead of a wide note.
+   Pages set `--cover-board` and `--cover-paper` to tint it.
+   ========================================================================== */
+
+.cover-sheet {
+  --cover-board: #e6d3be; /* Light pastel coffee board */
+  --cover-paper: #fffdf6; /* Warm white paper */
+
+  position: relative;
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 470px;
+  aspect-ratio: 23 / 32;
+
+  padding: 30px 26px 26px;
+  border: 2px solid #7a6250;
+  border-radius: 20px;
+
+  background-color: var(--cover-board);
+
+  box-shadow: 4px 8px 18px rgba(56, 51, 46, 0.18),
+    0 1px 3px rgba(56, 51, 46, 0.12);
+
+  display: flex;
+  flex-direction: column;
+
+  /* Slightly tilted, like the notes; it straightens on hover */
+  transform: rotate(-1deg);
+  transition: transform 0.2s ease-in-out;
+}
+
+.cover-sheet:hover {
+  transform: translateY(-2px) rotate(0deg);
+}
+
+/* The paper fills the board, leaving the frame visible around it */
+.cover-sheet__paper {
+  position: relative;
+  flex: 1;
+  box-sizing: border-box;
+
+  padding: 36px 24px 30px;
+  background-color: var(--cover-paper);
+  /* Ruled paper: same line rhythm as the notebook background */
+  background-image: linear-gradient(#e6edf0 1px, transparent 1px);
+  background-size: 100% 28px;
+  border: 1px solid #e8e0cd;
+  box-shadow: 0 2px 6px rgba(56, 51, 46, 0.12);
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* The clipboard clip holds the paper from the board's top edge. The SVG
+   keeps transparent margins around the drawing, so the box is wider than
+   the visible clip. */
+.cover-sheet__clip {
+  position: absolute;
+  top: -70px;
+  left: 50%;
+  z-index: 2;
+
+  width: 70%;
+  max-width: 320px;
+  height: auto;
+  transform: translateX(-50%) rotate(-1deg);
+
+  filter: drop-shadow(0 4px 5px rgba(56, 51, 46, 0.22));
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 560px) {
+  .cover-sheet {
+    padding: 24px 18px 18px;
+  }
+
+  .cover-sheet__paper {
+    padding: 30px 20px 26px;
+  }
+
+  .cover-sheet__clip {
+    top: -60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-sheet {
+    transition: none;
+  }
+
+  .cover-sheet:hover {
+    transform: rotate(-1deg);
+  }
+}

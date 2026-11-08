@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import NoteButton from '../../components/NoteButton/NoteButton.jsx'
+import ActionButton from '../../components/ActionButton/ActionButton.jsx'
 import NoteTextarea from '../../components/NoteTextarea/NoteTextarea.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
 import PinnedNote from '../../components/PinnedNote/PinnedNote.jsx'
@@ -160,13 +160,12 @@ function MentalRestPage() {
 
       {/* Shared action, once every note has an answer */}
       <div className="mental-rest-actions">
-        <NoteButton
-          variant="primary"
+        <ActionButton
           disabled={!allAnswered}
           onClick={() => setFinished(true)}
         >
           Listo
-        </NoteButton>
+        </ActionButton>
 
         {!allAnswered && (
           <p className="mental-rest-actions__hint">

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import CrossedOff from '../../components/CrossedOff/CrossedOff.jsx'
-import NoteButton from '../../components/NoteButton/NoteButton.jsx'
+import ActionButton from '../../components/ActionButton/ActionButton.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
 import ReturnLink from '../../components/ReturnLink/ReturnLink.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
@@ -199,13 +199,12 @@ function RestCommitmentPage() {
 
       {/* Shared action, once every question has an answer */}
       <div className="rest-commitment-actions">
-        <NoteButton
-          variant="primary"
+        <ActionButton
           disabled={!allAnswered}
           onClick={() => setFinished(true)}
         >
           Construir mi compromiso
-        </NoteButton>
+        </ActionButton>
 
         {!allAnswered && (
           <p className="rest-commitment-actions__hint">
