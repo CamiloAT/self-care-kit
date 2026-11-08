@@ -1,0 +1,455 @@
+/* ==========================================================================
+   First aid kit: cartoon / notebook-doodle style.
+   Thick ink outlines, wobbly corners and flat offset shadows.
+   Hover: the case wiggles, glows and a shine sweeps across it.
+   Click: the lid pops open and the supplies jump out.
+   ========================================================================== */
+
+.first-aid-kit {
+  /* Palette: ink for outlines, cream paper and a warm red */
+  --kit-ink: #2b2622;
+  --kit-paper: #f9eee8;
+  --kit-red: #ef5b5b;
+  --kit-red-dark: #c93f3f;
+  --kit-inside: #a8524c;
+
+  /* Fixed case geometry; the lid and body heights add up to the box */
+  --kit-width: 200px;
+  --kit-lid-height: 58px;
+  --kit-body-height: 84px;
+
+  /* Reset the native button look */
+  display: inline-block;
+  box-sizing: content-box;
+  margin: 0;
+  /* Headroom for the handle and for the lid when it swings open */
+  padding: 70px 14px 16px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  transform: rotate(var(--tilt, 0deg));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.first-aid-kit:focus-visible {
+  outline: 3px dashed var(--kit-ink);
+  outline-offset: 4px;
+  border-radius: 24px;
+}
+
+/* Decorative version: hover still plays, but it is not clickable */
+.first-aid-kit--static {
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ------------------------------------------------------------------
+   Box: positioning context for every piece of the kit
+   ------------------------------------------------------------------ */
+
+.first-aid-kit__box {
+  position: relative;
+  display: block;
+  width: var(--kit-width);
+  height: calc(var(--kit-lid-height) + var(--kit-body-height) - 3px);
+  transition: transform 0.25s ease-in-out, filter 0.25s ease-in-out;
+}
+
+.first-aid-kit:hover .first-aid-kit__box {
+  transform: translateY(-3px);
+  /* Soft red halo: "something good is inside" */
+  filter: drop-shadow(0 0 9px rgba(239, 91, 91, 0.55));
+}
+
+/* Wiggle only while closed: when open the kit stays still and happy */
+.first-aid-kit:not(.first-aid-kit--open):hover .first-aid-kit__box {
+  animation: first-aid-kit-wiggle 0.6s ease-in-out;
+}
+
+@keyframes first-aid-kit-wiggle {
+  0%,
+  100% {
+    transform: translateY(-3px) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+  45% {
+    transform: translateY(-3px) rotate(3deg);
+  }
+  70% {
+    transform: translateY(-4px) rotate(-1.5deg);
+  }
+}
+
+/* Flat ground shadow; it shrinks a little when the kit hops */
+.first-aid-kit__shadow {
+  position: absolute;
+  bottom: -9px;
+  left: 6px;
+  width: calc(var(--kit-width) - 6px);
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(43, 38, 34, 0.16);
+  transition: transform 0.25s ease-in-out;
+}
+
+.first-aid-kit:hover .first-aid-kit__shadow {
+  transform: scale(0.93);
+}
+
+/* ------------------------------------------------------------------
+   Body: lower half of the case (it also holds the red cross)
+   ------------------------------------------------------------------ */
+
+.first-aid-kit__body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--kit-body-height);
+  background: var(--kit-paper);
+  border: 3px solid var(--kit-ink);
+  border-radius: 6px 6px 28px 26px / 6px 6px 26px 28px;
+  /* Inner shade on the bottom-right, like the lamps of the traffic light */
+  box-shadow: inset -8px -10px 0 rgba(160, 100, 90, 0.16),
+    5px 7px 0 rgba(43, 38, 34, 0.2);
+}
+
+.first-aid-kit__cross {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  overflow: visible;
+}
+
+.first-aid-kit__cross path {
+  fill: var(--kit-red);
+  stroke: var(--kit-ink);
+  /* The SVG is drawn at 84px over a 48-unit viewBox, so 1.71 units render
+     as the same 3px ink stroke used by the rest of the kit. */
+  stroke-width: 1.714;
+  stroke-linejoin: round;
+}
+
+/* Tiny white stroke on the cross: cartoon glint */
+.first-aid-kit__cross .first-aid-kit__cross-glint {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+/* Clasp half that stays on the body */
+.first-aid-kit__catch {
+  position: absolute;
+  top: -1px;
+  box-sizing: border-box;
+  width: 32px;
+  height: 22px;
+  background: var(--kit-red);
+  border: 3px solid var(--kit-ink);
+  border-radius: 6px 6px 9px 9px;
+  box-shadow: inset -3px -4px 0 var(--kit-red-dark);
+}
+
+.first-aid-kit__catch--left {
+  left: 14px;
+}
+
+.first-aid-kit__catch--right {
+  right: 14px;
+}
+
+/* ------------------------------------------------------------------
+   Lid: upper half of the case. It pivots on its bottom-left corner.
+   ------------------------------------------------------------------ */
+
+.first-aid-kit__lid {
+  position: absolute;
+  bottom: calc(var(--kit-body-height) - 3px);
+  left: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--kit-lid-height);
+  background: var(--kit-paper);
+  border: 3px solid var(--kit-ink);
+  border-radius: 30px 28px 6px 6px / 28px 30px 6px 6px;
+  box-shadow: inset -8px -8px 0 rgba(160, 100, 90, 0.16),
+    5px 0 0 rgba(43, 38, 34, 0.2);
+  transform-origin: 0% 100%;
+  /* Overshooting curve = the lid bounces a bit when it opens */
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Glint on the top-left of the lid */
+.first-aid-kit__lid::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 20px;
+  width: 34px;
+  height: 8px;
+  border-radius: 8px;
+  background: #fff;
+  opacity: 0.9;
+  transform: rotate(-6deg);
+}
+
+/* Handle: a thick red arch. The hole is transparent, so it works on any
+   paper; the two ink lines come from outer and inner box-shadows. */
+.first-aid-kit__handle {
+  position: absolute;
+  top: -37px;
+  left: 50%;
+  box-sizing: border-box;
+  width: 76px;
+  height: 34px;
+  margin-left: -38px;
+  border: 9px solid var(--kit-red);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 0 0 3px var(--kit-ink), inset 0 0 0 3px var(--kit-ink);
+}
+
+/* Clasp half that travels with the lid */
+.first-aid-kit__latch {
+  position: absolute;
+  bottom: -10px;
+  box-sizing: border-box;
+  width: 32px;
+  height: 22px;
+  background: var(--kit-red);
+  border: 3px solid var(--kit-ink);
+  border-radius: 9px 9px 6px 6px;
+  box-shadow: inset -3px -4px 0 var(--kit-red-dark);
+}
+
+/* Little cream rivet in the middle of each latch */
+.first-aid-kit__latch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--kit-paper);
+  border: 2px solid var(--kit-ink);
+  box-sizing: border-box;
+}
+
+.first-aid-kit__latch--left {
+  left: 14px;
+}
+
+.first-aid-kit__latch--right {
+  right: 14px;
+}
+
+/* ------------------------------------------------------------------
+   Shine: a white diagonal stripe that sweeps over the lid and the body
+   when the kit is hovered. The wrapper clips it to the case.
+   ------------------------------------------------------------------ */
+
+.first-aid-kit__shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.first-aid-kit__shine::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -40%;
+  width: 22%;
+  height: 140%;
+  background: rgba(255, 255, 255, 0.75);
+  transform: skewX(-22deg);
+  opacity: 0;
+}
+
+.first-aid-kit:hover .first-aid-kit__shine::before {
+  animation: first-aid-kit-shine 0.8s ease-in-out;
+}
+
+/* The body sweep starts a moment later, like one continuous stripe */
+.first-aid-kit:hover .first-aid-kit__body .first-aid-kit__shine::before {
+  animation-delay: 0.12s;
+}
+
+@keyframes first-aid-kit-shine {
+  0% {
+    left: -40%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    left: 130%;
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Open state: the lid hops up and tilts, the supplies jump out
+   ------------------------------------------------------------------ */
+
+.first-aid-kit--open .first-aid-kit__lid {
+  transform: translate(-6px, -22px) rotate(-11deg);
+}
+
+/* Dark opening seen above the front wall of the body */
+.first-aid-kit__inside {
+  position: absolute;
+  bottom: calc(var(--kit-body-height) - 6px);
+  left: 7px;
+  z-index: 1;
+  box-sizing: border-box;
+  width: calc(var(--kit-width) - 14px);
+  height: 28px;
+  background: var(--kit-inside);
+  border: 3px solid var(--kit-ink);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.first-aid-kit--open .first-aid-kit__inside {
+  opacity: 1;
+}
+
+/* Supplies: hidden behind the body while closed, each one pops out with
+   its own delay (--delay), rotation (--r) and height (--lift). */
+.first-aid-kit__item {
+  position: absolute;
+  bottom: calc(var(--kit-body-height) - 4px);
+  z-index: 1;
+  box-sizing: border-box;
+  border: 3px solid var(--kit-ink);
+  transform: translateY(46px) rotate(var(--r)) scale(0.7);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)
+    var(--delay);
+}
+
+.first-aid-kit--open .first-aid-kit__item {
+  transform: translateY(var(--lift)) rotate(var(--r)) scale(1);
+}
+
+/* Bandage */
+.first-aid-kit__item--bandage {
+  --r: -22deg;
+  --lift: -14px;
+  --delay: 0.05s;
+
+  left: 20px;
+  width: 56px;
+  height: 22px;
+  background: #f2c9a5;
+  border-radius: 11px;
+}
+
+.first-aid-kit__item--bandage::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  margin-left: -9px;
+  background: #fbe7d3;
+  border-left: 2px solid var(--kit-ink);
+  border-right: 2px solid var(--kit-ink);
+}
+
+/* Capsule */
+.first-aid-kit__item--pill {
+  --r: 12deg;
+  --lift: -22px;
+  --delay: 0.12s;
+
+  left: 88px;
+  width: 24px;
+  height: 52px;
+  background: linear-gradient(
+    to bottom,
+    var(--kit-red) 50%,
+    #fff 50%
+  );
+  border-radius: 12px;
+}
+
+/* Little bottle */
+.first-aid-kit__item--bottle {
+  --r: 16deg;
+  --lift: -16px;
+  --delay: 0.19s;
+
+  left: 136px;
+  width: 30px;
+  height: 42px;
+  background: #8fd3e8;
+  border-radius: 6px 6px 8px 8px;
+}
+
+/* Red cap */
+.first-aid-kit__item--bottle::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 3px;
+  right: 3px;
+  height: 11px;
+  background: var(--kit-red);
+  border: 3px solid var(--kit-ink);
+  border-radius: 4px 4px 0 0;
+  box-sizing: border-box;
+}
+
+/* Cream label */
+.first-aid-kit__item--bottle::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 3px;
+  right: 3px;
+  height: 14px;
+  background: var(--kit-paper);
+  border: 2px solid var(--kit-ink);
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: keep the open / closed states, drop the movement
+   ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .first-aid-kit__box,
+  .first-aid-kit__shadow,
+  .first-aid-kit__lid,
+  .first-aid-kit__inside,
+  .first-aid-kit__item {
+    transition: none;
+  }
+
+  .first-aid-kit:not(.first-aid-kit--open):hover .first-aid-kit__box,
+  .first-aid-kit:hover .first-aid-kit__shine::before {
+    animation: none;
+  }
+}

@@ -1,10 +1,10 @@
 import ActionButton from '../../components/ActionButton/ActionButton.jsx'
 import CoverSheet from '../../components/CoverSheet/CoverSheet.jsx'
+import FirstAidKit from '../../components/FirstAidKit/FirstAidKit.jsx'
 import Highlight from '../../components/Highlight/Highlight.jsx'
 import PinnedNote from '../../components/PinnedNote/PinnedNote.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
 import Underline from '../../components/Underline/Underline.jsx'
-import emotionalKit from '../../assets/image/emotional-kit.png'
 import './HomePage.css'
 
 /**
@@ -56,13 +56,13 @@ function HomePage() {
             </p>
           </div>
 
-          <img
-            className="home-kit-image"
-            src={emotionalKit}
-            alt=""
-            aria-hidden="true"
-            draggable="false"
-          />
+          {/* Decorative: hover only, the CTA below opens the kit */}
+          <div className="home-kit" aria-hidden="true">
+            <FirstAidKit
+              className="home-kit__illustration"
+              interactive={false}
+            />
+          </div>
 
           <ActionButton to="/welcome" tone="coral">
             Comenzar

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import emotionalKit from '../../assets/image/emotional-kit.png'
 import { sections } from '../../data/sections.js'
+import FirstAidKit from '../FirstAidKit/FirstAidKit.jsx'
 import Tape from '../Tape/Tape.jsx'
 import './KitNav.css'
 
@@ -39,22 +39,16 @@ function KitNav() {
 
   return (
     <div className="kit-nav" ref={navRef}>
-      <button
-        type="button"
-        className="kit-nav__toggle"
-        aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-        aria-expanded={open}
-        aria-controls="kit-nav-menu"
-        onClick={() => setOpen((value) => !value)}
-      >
-        <img
-          className="kit-nav__image"
-          src={emotionalKit}
-          alt=""
-          aria-hidden="true"
-          draggable="false"
+      {/* The kit is the menu toggle: hover wiggles it, click opens the lid
+          (and the menu) with the supplies jumping out. */}
+      <div className="kit-nav__kit-wrap">
+        <FirstAidKit
+          className="kit-nav__kit"
+          open={open}
+          onChange={setOpen}
+          label={open ? 'Cerrar menú' : 'Abrir menú'}
         />
-      </button>
+      </div>
 
       {open && (
         <nav id="kit-nav-menu" className="kit-nav__menu" aria-label="Navegación">

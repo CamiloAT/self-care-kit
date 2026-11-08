@@ -18,40 +18,23 @@
   gap: 18px;
 }
 
-.kit-nav__toggle {
-  display: block;
-  padding: 0;
-
-  border: none;
-  background: none;
-  cursor: pointer;
-
-  /* The illustration already has a soft shadow; this one lifts it from the paper */
-  filter: drop-shadow(0 4px 8px rgba(56, 51, 46, 0.16));
-  transition: transform 0.2s ease, filter 0.2s ease;
+/* The kit toggle: the FirstAidKit component brings its own hover wiggle and
+   click-to-open animation. The wrapper gives it a small footprint in the
+   corner and reserves the space for the menu below. */
+.kit-nav__kit-wrap {
+  position: relative;
+  width: 100px;
+  height: 104px;
 }
 
-.kit-nav__toggle:hover {
-  transform: translateY(-2px) rotate(-1deg);
-  filter: drop-shadow(0 8px 14px rgba(56, 51, 46, 0.22));
-}
-
-.kit-nav__toggle:focus-visible {
-  outline: 2px solid #38332e;
-  outline-offset: 4px;
-  border-radius: 14px;
-}
-
-/* The PNG leaves transparent margins around the kit, so the box is wider
-   than the illustration itself; the visible kit keeps the size of the old
-   square toggle. */
-.kit-nav__image {
-  display: block;
-  width: 92px;
-  height: auto;
-
-  pointer-events: none;
-  user-select: none;
+.kit-nav__kit {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  /* Half the component's 228px layout width */
+  margin-left: -114px;
+  transform: scale(0.46) rotate(-1.5deg);
+  transform-origin: top center;
 }
 
 /* The menu looks like a sticky note peeled off the paper, held by tape */
@@ -156,19 +139,19 @@
 }
 
 @media (max-width: 560px) {
-  .kit-nav__image {
-    width: 78px;
+  .kit-nav__kit-wrap {
+    width: 88px;
+    height: 92px;
+  }
+
+  .kit-nav__kit {
+    transform: scale(0.4) rotate(-1.5deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kit-nav__toggle,
   .kit-nav__menu {
     animation: none;
     transition: none;
-  }
-
-  .kit-nav__toggle:hover {
-    transform: none;
   }
 }

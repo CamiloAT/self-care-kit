@@ -83,14 +83,26 @@
   margin: 0;
 }
 
-/* The kit is only the cover illustration; the button below is the CTA */
-.home-kit-image {
-  display: block;
-  width: clamp(90px, 18vw, 130px);
-  height: auto;
-  filter: drop-shadow(0 6px 10px rgba(56, 51, 46, 0.18));
-  pointer-events: none;
+/* The kit is the cover illustration; the button below is the CTA. The
+   component keeps its full-size geometry and is scaled as a whole, so the
+   doodle proportions stay intact. It is not clickable: only the hover
+   animation plays on the cover. */
+.home-kit {
+  position: relative;
+  flex-shrink: 0;
+  width: 146px;
+  height: 144px;
   user-select: none;
+}
+
+.home-kit .home-kit__illustration {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  /* Half the component's 228px layout width */
+  margin-left: -114px;
+  transform: scale(0.62) rotate(-1.5deg);
+  transform-origin: top center;
 }
 
 /* ------------------------------------------------------------------
@@ -197,6 +209,15 @@
 
   .hero-subtitle {
     max-width: 260px;
+  }
+
+  .home-kit {
+    width: 124px;
+    height: 122px;
+  }
+
+  .home-kit .home-kit__illustration {
+    transform: scale(0.52) rotate(-1.5deg);
   }
 
   .home-side-note {

@@ -3,7 +3,7 @@ import ActionButton from '../../components/ActionButton/ActionButton.jsx'
 import PageTrail from '../../components/PageTrail/PageTrail.jsx'
 import ReturnLink from '../../components/ReturnLink/ReturnLink.jsx'
 import StickyNote from '../../components/StickyNote/StickyNote.jsx'
-import TrafficLight from '../../components/Trafficlight/TrafficLight.jsx'
+import TrafficLight from '../../components/TrafficLight/TrafficLight.jsx'
 import { preventBurnoutExerciseTrail } from '../../data/pageTrails.js'
 import './SelfCareTrafficLightPage.css'
 
