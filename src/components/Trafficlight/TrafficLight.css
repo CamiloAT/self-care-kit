@@ -1,0 +1,261 @@
+/* ==========================================================================
+   Traffic light: cartoon / notebook-doodle style.
+   Thick ink outlines, slightly wobbly corners, flat offset shadows.
+   Click a lamp and it brightens, glows and sprouts little shine lines.
+   ========================================================================== */
+
+.traffic-light {
+  /* Palette: ink for outlines, two housing shades for the body */
+  --tl-ink: #2b2622;
+  --tl-body: #4a423b;
+  --tl-body-light: #62584f;
+  --tl-pole: #6f6a60;
+
+  /* Sizes: everything is derived from the lamp so it scales easily */
+  --lamp-size: 68px;
+  --ray-gap: 12px; /* distance between the lamp edge and the shine lines */
+
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  /* Leave room so the shine lines of the outer lamps are never cut */
+  padding: 10px 24px 0;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+/* ------------------------------------------------------------------
+   Housing: the box that holds the three lamps
+   ------------------------------------------------------------------ */
+
+.traffic-light__housing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+  padding: 26px 24px 22px;
+  background: var(--tl-body);
+  border: 3px solid var(--tl-ink);
+  /* Uneven radii give the hand-drawn wobble */
+  border-radius: 30px 26px 32px 27px / 27px 32px 26px 30px;
+  /* Flat offset shadow, like a doodle shaded with a marker */
+  box-shadow: 5px 7px 0 rgba(43, 38, 34, 0.22),
+    inset 5px 0 0 var(--tl-body-light);
+}
+
+/* Little highlight stroke on the housing, a classic cartoon touch */
+.traffic-light__housing::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 9px;
+  width: 4px;
+  height: 34px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ------------------------------------------------------------------
+   Slot: wraps a lamp and draws its little hood (visor) on top
+   ------------------------------------------------------------------ */
+
+.traffic-light__slot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: var(--lamp-size);
+  height: var(--lamp-size);
+}
+
+.traffic-light__slot::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  z-index: 0;
+  box-sizing: border-box;
+  width: calc(var(--lamp-size) + 18px);
+  height: 34px;
+  transform: translateX(-50%);
+  background: var(--tl-body-light);
+  border: 3px solid var(--tl-ink);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* ------------------------------------------------------------------
+   Lamp: a round button. Colors come from per-tone variables.
+   ------------------------------------------------------------------ */
+
+.traffic-light__lamp {
+  --lamp-on: #ff4d4d;
+  --lamp-off: #5c3333;
+
+  position: relative;
+  z-index: 1;
+  width: var(--lamp-size);
+  height: var(--lamp-size);
+  padding: 0;
+  cursor: pointer;
+  background: var(--lamp-off);
+  border: 3px solid var(--tl-ink);
+  border-radius: 50%;
+  /* Inner shade on the bottom-right makes the lamp look like a glass dome */
+  box-shadow: inset -7px -9px 0 rgba(0, 0, 0, 0.22);
+  transition: background-color 0.25s ease-in-out,
+    box-shadow 0.25s ease-in-out, transform 0.15s ease-in-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.traffic-light__lamp--red {
+  --lamp-on: #ff4d4d;
+  --lamp-off: #5c3333;
+}
+
+.traffic-light__lamp--yellow {
+  --lamp-on: #ffd23f;
+  --lamp-off: #5e5330;
+}
+
+.traffic-light__lamp--green {
+  --lamp-on: #46d369;
+  --lamp-off: #2f5a3a;
+}
+
+/* Glass glint: small white ellipse on the top-left */
+.traffic-light__lamp::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 20px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.22;
+  transform: rotate(-35deg);
+  transition: opacity 0.25s ease-in-out;
+}
+
+.traffic-light__lamp:hover {
+  transform: scale(1.04);
+}
+
+.traffic-light__lamp:active {
+  transform: scale(0.95);
+}
+
+.traffic-light__lamp:focus-visible {
+  outline: 3px dashed #fff;
+  outline-offset: 4px;
+}
+
+/* ------------------------------------------------------------------
+   Lit state: brighter color, glow and a stronger glint
+   ------------------------------------------------------------------ */
+
+.traffic-light__lamp--on {
+  background: var(--lamp-on);
+  box-shadow: inset -7px -9px 0
+      color-mix(in srgb, var(--lamp-on), #000 18%),
+    0 0 14px 4px color-mix(in srgb, var(--lamp-on), transparent 25%),
+    0 0 38px 14px color-mix(in srgb, var(--lamp-on), transparent 60%);
+}
+
+.traffic-light__lamp--on::after {
+  opacity: 0.9;
+}
+
+/* ------------------------------------------------------------------
+   Shine lines: short strokes around the lamp, like in comics.
+   Each one is rotated by its index (--i) in 45deg steps and pushed
+   outwards. They start collapsed (scale 0) and pop out when the lamp
+   is lit.
+   ------------------------------------------------------------------ */
+
+.traffic-light__ray {
+  --ray-angle: calc(var(--i) * 45deg);
+  /* Distance from the lamp center to the start of the line */
+  --ray-dist: calc(var(--lamp-size) / -2 - var(--ray-gap) - 4px);
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 14px;
+  margin: -7px 0 0 -2.5px;
+  border-radius: 5px;
+  background: var(--lamp-on);
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(var(--ray-angle)) translateY(var(--ray-dist)) scale(0);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease-in-out;
+}
+
+/* Diagonal lines are shorter, so the burst feels hand-drawn */
+.traffic-light__ray:nth-child(even) {
+  height: 9px;
+  margin-top: -4.5px;
+}
+
+.traffic-light__lamp--on .traffic-light__ray {
+  opacity: 1;
+  transform: rotate(var(--ray-angle)) translateY(var(--ray-dist)) scale(1);
+  animation: traffic-light-ray-pulse 1.1s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.06s);
+}
+
+@keyframes traffic-light-ray-pulse {
+  0%,
+  100% {
+    transform: rotate(var(--ray-angle)) translateY(var(--ray-dist))
+      scaleY(1);
+  }
+  50% {
+    transform: rotate(var(--ray-angle))
+      translateY(calc(var(--ray-dist) - 3px)) scaleY(0.7);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Pole and base
+   ------------------------------------------------------------------ */
+
+.traffic-light__pole {
+  width: 22px;
+  height: 90px;
+  box-sizing: border-box;
+  background: var(--tl-pole);
+  border: 3px solid var(--tl-ink);
+  border-top: 0;
+  border-bottom: 0;
+  /* Pole highlight */
+  box-shadow: inset 4px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+.traffic-light__base {
+  width: 74px;
+  height: 18px;
+  box-sizing: border-box;
+  background: var(--tl-pole);
+  border: 3px solid var(--tl-ink);
+  border-radius: 24px 22px 8px 8px / 22px 24px 8px 8px;
+  box-shadow: 4px 5px 0 rgba(43, 38, 34, 0.22);
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: keep the lit state, drop the movement
+   ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .traffic-light__lamp,
+  .traffic-light__lamp::after,
+  .traffic-light__ray {
+    transition: none;
+  }
+
+  .traffic-light__lamp--on .traffic-light__ray {
+    animation: none;
+  }
+}

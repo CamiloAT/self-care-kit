@@ -1,0 +1,604 @@
+/* ==========================================================================
+   Self-care traffic light page
+   First option of "Quiero cuidarme antes de llegar al límite".
+   The page holds the intro, an interactive legend built with the
+   TrafficLight component, six dimension cards with their own mini traffic
+   light, and a closing summary grouped by color.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------
+   Title and intro
+   ------------------------------------------------------------------ */
+.self-care-hero-note {
+  --note-dark: #a06476; /* Dark rose: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 840px;
+
+  background-color: #fdf2f5; /* Very soft pink */
+  transform: rotate(-0.9deg);
+  padding: clamp(36px, 5vh, 52px) 56px clamp(38px, 5vh, 54px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.self-care-hero-note__subtitle {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #a06476;
+}
+
+.self-care-hero-note__question {
+  max-width: 600px;
+  margin: 6px 0 2px;
+  font-size: clamp(1.45rem, 3.2vw, 1.9rem);
+  line-height: 1.25;
+  color: #38332e;
+}
+
+/* ------------------------------------------------------------------
+   Legend: one traffic light plus the three color explanations
+   ------------------------------------------------------------------ */
+.self-care-legend-note {
+  --note-dark: #8a6a4f; /* Dark coffee: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 860px;
+
+  background-color: #fffdf6; /* Warm paper */
+  transform: rotate(0.7deg);
+  padding: 34px 40px 38px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.self-care-legend__intro {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.self-care-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vw, 48px);
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* A slightly smaller traffic light so it pairs with the three rows */
+.self-care-legend__light {
+  --lamp-size: 46px;
+
+  flex-shrink: 0;
+  transform: rotate(-2deg);
+}
+
+.self-care-legend__light .traffic-light__pole {
+  height: 56px;
+}
+
+.self-care-legend__light .traffic-light__base {
+  width: 62px;
+}
+
+.self-care-legend__items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.self-care-legend__item {
+  --legend-accent: #c94f4f;
+  --legend-dot: #e05353;
+  --legend-tint: #fdf0ef;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 14px;
+
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background-color: #fffaf2;
+
+  font-family: inherit;
+  color: #3d3a37;
+  text-align: left;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.self-care-legend__item--yellow {
+  --legend-accent: #9a7a12;
+  --legend-dot: #f2d24b;
+  --legend-tint: #fdf8e3;
+}
+
+.self-care-legend__item--green {
+  --legend-accent: #4f8f58;
+  --legend-dot: #63b567;
+  --legend-tint: #eef8ef;
+}
+
+.self-care-legend__item:hover {
+  transform: translateY(-1px);
+  background-color: color-mix(in srgb, var(--legend-dot) 8%, #fffdf6);
+}
+
+.self-care-legend__item.is-active {
+  border-color: color-mix(in srgb, var(--legend-dot) 62%, #fffdf6);
+  background-color: var(--legend-tint);
+}
+
+.self-care-legend__item:focus-visible {
+  outline: 2px solid #38332e;
+  outline-offset: 2px;
+}
+
+.self-care-legend__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 7px;
+}
+
+.self-care-legend__dot {
+  align-self: center;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--legend-dot);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--legend-dot) 25%, transparent);
+}
+
+.self-care-legend__name {
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--legend-accent);
+}
+
+.self-care-legend__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #3d3a37;
+}
+
+.self-care-legend__text {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #5c554e;
+}
+
+/* ------------------------------------------------------------------
+   Six dimension cards: 2 columns, 3 rows
+   ------------------------------------------------------------------ */
+.self-care-grid {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 980px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 44px 24px;
+}
+
+.self-care-note-wrap {
+  display: flex;
+  min-width: 0;
+}
+
+.self-care-note {
+  width: 100%;
+  background-color: color-mix(
+    in srgb,
+    var(--note-tint, #e0a269) 12%,
+    #fffdf6
+  );
+  padding: 30px 28px 28px;
+
+  display: flex;
+  text-align: left;
+}
+
+/* Slight hand-placed tilt, alternating direction per note */
+.self-care-note-wrap:nth-child(odd) .self-care-note {
+  transform: rotate(-0.6deg);
+}
+
+.self-care-note-wrap:nth-child(even) .self-care-note {
+  transform: rotate(0.5deg);
+}
+
+.self-care-note__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  width: 100%;
+}
+
+.self-care-note__text {
+  min-width: 0;
+}
+
+.self-care-note__title {
+  margin: 0 0 7px;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: var(--note-dark, #5f7d5a);
+}
+
+.self-care-note__number {
+  color: color-mix(in srgb, var(--note-dark, #5f7d5a) 70%, #38332e);
+}
+
+.self-care-note__question {
+  margin: 0 0 9px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #4d4843;
+}
+
+.self-care-note__examples {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #6e665e;
+}
+
+.self-care-note__examples-label {
+  font-weight: 700;
+  color: color-mix(in srgb, var(--note-dark, #5f7d5a) 72%, #5c554e);
+}
+
+/* ------------------------------------------------------------------
+   Card selector: mini traffic light and its short status label
+   ------------------------------------------------------------------ */
+.self-care-note__selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.self-care-note__light {
+  --lamp-size: 32px;
+  --ray-gap: 7px;
+
+  padding: 4px 14px 0;
+  transform: rotate(1.5deg);
+}
+
+/* Compact housing, keeping the cartoon proportions of the full light */
+.self-care-note__light .traffic-light__housing {
+  gap: 8px;
+  padding: 12px 10px 10px;
+  border-width: 2px;
+  border-radius: 16px 14px 17px 15px / 15px 17px 14px 16px;
+  box-shadow: 3px 4px 0 rgba(43, 38, 34, 0.2),
+    inset 3px 0 0 var(--tl-body-light);
+}
+
+.self-care-note__light .traffic-light__housing::before {
+  top: 6px;
+  right: 5px;
+  width: 2px;
+  height: 16px;
+}
+
+.self-care-note__light .traffic-light__slot::before {
+  top: -7px;
+  width: calc(var(--lamp-size) + 10px);
+  height: 17px;
+  border-width: 2px;
+}
+
+.self-care-note__light .traffic-light__lamp {
+  border-width: 2px;
+  box-shadow: inset -4px -5px 0 rgba(0, 0, 0, 0.22);
+}
+
+.self-care-note__light .traffic-light__lamp--on {
+  box-shadow: inset -4px -5px 0
+      color-mix(in srgb, var(--lamp-on), #000 18%),
+    0 0 6px 2px color-mix(in srgb, var(--lamp-on), transparent 25%),
+    0 0 16px 6px color-mix(in srgb, var(--lamp-on), transparent 60%);
+}
+
+.self-care-note__light .traffic-light__lamp::after {
+  top: 5px;
+  left: 6px;
+  width: 10px;
+  height: 6px;
+}
+
+.self-care-note__light .traffic-light__ray {
+  width: 3px;
+  height: 8px;
+  margin: -4px 0 0 -1.5px;
+}
+
+.self-care-note__light .traffic-light__ray:nth-child(even) {
+  height: 5px;
+  margin-top: -2.5px;
+}
+
+/* The card selector is just the housing: no pole or base */
+.self-care-note__light .traffic-light__pole,
+.self-care-note__light .traffic-light__base {
+  display: none;
+}
+
+.self-care-note__status {
+  width: 92px;
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  line-height: 1.1;
+  color: #8a8279;
+  text-align: center;
+}
+
+.self-care-note__status--red {
+  color: #b14848;
+}
+
+.self-care-note__status--yellow {
+  color: #8a6a10;
+}
+
+.self-care-note__status--green {
+  color: #467f4e;
+}
+
+/* ------------------------------------------------------------------
+   Shared action: one button for the six cards
+   ------------------------------------------------------------------ */
+.self-care-actions {
+  --note-dark: #a06476;
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 980px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.self-care-actions__hint {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #8a7630;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------
+   Closing summary, grouped by traffic-light color
+   ------------------------------------------------------------------ */
+.self-care-closing {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 900px;
+
+  animation: self-care-in 0.4s ease-out;
+}
+
+.self-care-closing-note {
+  --note-dark: #5f7d5a; /* Dark green: border and fold keep the note hue */
+
+  width: 100%;
+  background-color: #f6fbf3; /* Very soft green */
+  transform: rotate(-0.5deg);
+  padding: 36px 40px 38px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.self-care-result {
+  width: 100%;
+  overflow: hidden;
+
+  border: 2px solid #ddd5c5;
+  border-radius: 14px;
+  background-color: #fffdf6;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.self-care-result__group {
+  --group-color: #c94f4f;
+  --group-bar: #e05353;
+
+  display: flex;
+  border-bottom: 2px solid #e8e0cd;
+}
+
+.self-care-result__group:last-child {
+  border-bottom: 0;
+}
+
+.self-care-result__group--yellow {
+  --group-color: #9a7a12;
+  --group-bar: #f2d24b;
+}
+
+.self-care-result__group--green {
+  --group-color: #4f8f58;
+  --group-bar: #63b567;
+}
+
+.self-care-result__bar {
+  flex-shrink: 0;
+  width: 22px;
+  background-color: var(--group-bar);
+}
+
+.self-care-result__content {
+  padding: 16px 20px 18px;
+  text-align: left;
+}
+
+.self-care-result__title {
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: color-mix(in srgb, var(--group-color) 82%, #38332e);
+}
+
+.self-care-result__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.self-care-result__tag {
+  padding: 3px 10px;
+
+  border: 1.5px solid
+    color-mix(in srgb, var(--group-color) 55%, #fffdf6);
+  border-radius: 999px;
+  background-color: #fffdf6;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--group-color) 78%, #38332e);
+}
+
+.self-care-result__empty {
+  margin: 8px 0 10px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.18rem;
+  line-height: 1.15;
+  color: color-mix(in srgb, var(--group-color) 70%, #6e665e);
+}
+
+.self-care-result__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #5c554e;
+}
+
+@keyframes self-care-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Responsive: stack the legend and the cards
+   ------------------------------------------------------------------ */
+@media (max-width: 820px) {
+  .self-care-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .self-care-legend {
+    flex-direction: column;
+  }
+
+  .self-care-legend__light .traffic-light__pole,
+  .self-care-legend__light .traffic-light__base {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .self-care-hero-note,
+  .self-care-legend-note,
+  .self-care-closing-note {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .self-care-note {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .self-care-note__body {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .self-care-note__selector {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+  }
+
+  .self-care-note__status {
+    width: auto;
+    max-width: 140px;
+    text-align: left;
+  }
+
+  .self-care-result__bar {
+    width: 16px;
+  }
+
+  .self-care-result__content {
+    padding: 14px 16px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .self-care-closing {
+    animation: none;
+  }
+
+  .self-care-note-wrap .self-care-note {
+    transform: none;
+  }
+
+  .self-care-legend__item {
+    transition: none;
+  }
+
+  .self-care-legend__item:hover {
+    transform: none;
+  }
+}

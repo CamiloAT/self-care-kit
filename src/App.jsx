@@ -11,9 +11,11 @@ import MakingSpacePage from './pages/MakingSpacePage/MakingSpacePage.jsx'
 import MentalRestPage from './pages/MentalRestPage/MentalRestPage.jsx'
 import NameYourFeelingsPage from './pages/NameYourFeelingsPage/NameYourFeelingsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
+import PreventBurnoutPage from './pages/PreventBurnoutPage/PreventBurnoutPage.jsx'
 import RestCommitmentPage from './pages/RestCommitmentPage/RestCommitmentPage.jsx'
 import ReturnToPresentPage from './pages/ReturnToPresentPage/ReturnToPresentPage.jsx'
 import SectionPage from './pages/SectionPage/SectionPage.jsx'
+import SelfCareTrafficLightPage from './pages/SelfCareTrafficLightPage/SelfCareTrafficLightPage.jsx'
 import SomethingHappenedPage from './pages/SomethingHappenedPage/SomethingHappenedPage.jsx'
 import WelcomePage from './pages/WelcomePage/WelcomePage.jsx'
 
@@ -72,13 +74,22 @@ function AppShell() {
           element={<RestCommitmentPage />}
         />
 
+        <Route path="/prevent-burnout" element={<PreventBurnoutPage />} />
+        <Route
+          path="/prevent-burnout/self-care-traffic-light"
+          element={<SelfCareTrafficLightPage />}
+        />
+
         {/* One placeholder route per remaining kit section */}
         {sections
           .filter(
             (section) =>
-              !['calm-down', 'something-happened', 'exhausted'].includes(
-                section.slug,
-              ),
+              ![
+                'calm-down',
+                'something-happened',
+                'exhausted',
+                'prevent-burnout',
+              ].includes(section.slug),
           )
           .map((section) => (
             <Route

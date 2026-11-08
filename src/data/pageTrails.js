@@ -14,6 +14,10 @@ const somethingHappened = {
   to: '/something-happened',
 }
 const exhausted = { label: 'Estoy agotado/a', to: '/exhausted' }
+const preventBurnout = {
+  label: 'Quiero cuidarme antes de llegar al límite',
+  to: '/prevent-burnout',
+}
 
 /** Ancestors of the welcome page. */
 export const welcomeTrail = [home]
@@ -29,3 +33,6 @@ export const somethingHappenedExerciseTrail = [home, welcome, somethingHappened]
 
 /** Ancestors of the "exhausted" exercises. */
 export const exhaustedExerciseTrail = [home, welcome, exhausted]
+
+/** Ancestors of the "prevent burnout" exercises. */
+export const preventBurnoutExerciseTrail = [home, welcome, preventBurnout]
