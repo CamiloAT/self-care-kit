@@ -19,6 +19,7 @@ import SelfCareTrafficLightPage from './pages/SelfCareTrafficLightPage/SelfCareT
 import SomethingHappenedPage from './pages/SomethingHappenedPage/SomethingHappenedPage.jsx'
 import SupportNetworkPage from './pages/SupportNetworkPage/SupportNetworkPage.jsx'
 import WelcomePage from './pages/WelcomePage/WelcomePage.jsx'
+import WellbeingKitPage from './pages/WellbeingKitPage/WellbeingKitPage.jsx'
 
 /**
  * Inner shell: needs the router context to read the current location.
@@ -85,6 +86,8 @@ function AppShell() {
           element={<SupportNetworkPage />}
         />
 
+        <Route path="/wellbeing-kit" element={<WellbeingKitPage />} />
+
         {/* One placeholder route per remaining kit section */}
         {sections
           .filter(
@@ -94,6 +97,7 @@ function AppShell() {
                 'something-happened',
                 'exhausted',
                 'prevent-burnout',
+                'wellbeing-kit',
               ].includes(section.slug),
           )
           .map((section) => (
