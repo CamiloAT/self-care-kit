@@ -1,0 +1,560 @@
+/* ==========================================================================
+   Support network page
+   Second option of "Quiero cuidarme antes de llegar al límite".
+   The page holds the intro, three moments (the network as a cross of notes,
+   the aspects to strengthen and one small step) and the closing note.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------
+   Title and intro
+   ------------------------------------------------------------------ */
+.support-hero-note {
+  --note-dark: #a06476; /* Dark rose: border and fold keep the note hue */
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 840px;
+
+  background-color: #fdf2f5; /* Very soft pink */
+  transform: rotate(-0.9deg);
+  padding: clamp(36px, 5vh, 52px) 56px clamp(38px, 5vh, 54px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.support-hero-note__subtitle {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #a06476;
+}
+
+/* ------------------------------------------------------------------
+   Moment headings: one note per moment
+   ------------------------------------------------------------------ */
+.support-moment-note {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 840px;
+
+  padding: 32px 44px 32px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The first heading is held by a pin instead of tape */
+.support-moment-note--first {
+  --note-dark: #9a842f; /* Dark yellow */
+  --note-tint: #f2d36b;
+
+  background-color: #fffdf0; /* Soft post-it yellow */
+  transform: rotate(0.5deg);
+}
+
+.support-moment-note--second {
+  --note-dark: #6d5f93; /* Dark lilac */
+  --note-tint: #a895e0;
+
+  background-color: #f7f4fd; /* Very soft lilac */
+  transform: rotate(-0.6deg);
+}
+
+.support-moment-note--third {
+  --note-dark: #5f7d5a; /* Dark green */
+  --note-tint: #7fbf9c;
+
+  background-color: #f6fbf3; /* Very soft green */
+  transform: rotate(0.5deg);
+}
+
+.support-moment__label {
+  display: inline-block;
+  padding: 1px 13px 2px;
+
+  border: 1.5px dashed
+    color-mix(in srgb, var(--note-dark, #6f6a60) 45%, transparent);
+  border-radius: 999px;
+  background-color: color-mix(
+    in srgb,
+    var(--note-tint, #f2d36b) 18%,
+    #fffdf6
+  );
+
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--note-dark, #6f6a60);
+}
+
+/* ------------------------------------------------------------------
+   Moment 1: the network as a cross of notes
+   ------------------------------------------------------------------ */
+.support-cross {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 980px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    '. family .'
+    'friendships me professional'
+    '. community .';
+  align-items: stretch;
+  gap: 30px 20px;
+}
+
+.support-cross__slot {
+  display: flex;
+  min-width: 0;
+}
+
+.support-cross__slot--me {
+  grid-area: me;
+}
+
+.support-cross__slot--family {
+  grid-area: family;
+}
+
+.support-cross__slot--friendships {
+  grid-area: friendships;
+}
+
+.support-cross__slot--community {
+  grid-area: community;
+}
+
+.support-cross__slot--professional {
+  grid-area: professional;
+}
+
+/* ------------------------------------------------------------------
+   Category cards
+   ------------------------------------------------------------------ */
+.support-card {
+  width: 100%;
+  background-color: color-mix(
+    in srgb,
+    var(--note-tint, #e0a269) 11%,
+    #fffdf6
+  );
+  padding: 24px 20px 22px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+/* Slight hand-placed tilt, one direction per spot of the cross */
+.support-cross__slot--family .support-card {
+  transform: rotate(-0.7deg);
+}
+
+.support-cross__slot--friendships .support-card {
+  transform: rotate(0.6deg);
+}
+
+.support-cross__slot--me .support-card {
+  transform: rotate(-0.4deg);
+}
+
+.support-cross__slot--community .support-card {
+  transform: rotate(0.5deg);
+}
+
+.support-cross__slot--professional .support-card {
+  transform: rotate(-0.6deg);
+}
+
+.support-card__image {
+  display: block;
+  width: 100%;
+  height: 112px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.support-card__title {
+  margin: 2px 0 0;
+  font-size: 1.42rem;
+  line-height: 1.1;
+  color: var(--note-dark, #5f7d5a);
+}
+
+.support-card__description {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #6e665e;
+}
+
+/* Field pinned to the bottom of every card so the inputs line up */
+.support-card__field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 6px;
+  text-align: left;
+}
+
+.support-card__field-label {
+  font-size: 1.02rem;
+  line-height: 1.1;
+  color: color-mix(in srgb, var(--note-dark, #5f7d5a) 82%, #5c554e);
+}
+
+.support-card__input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 10px;
+
+  border: 2px solid
+    color-mix(in srgb, var(--note-dark, #5f7d5a) 42%, transparent);
+  background-color: #fffdf6;
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: #4d4843;
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.support-card__input::placeholder {
+  color: #a39a90;
+}
+
+.support-card__input:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--note-dark, #5f7d5a) 68%,
+    transparent
+  );
+}
+
+.support-card__input:focus {
+  outline: none;
+  border-color: var(--note-dark, #5f7d5a);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--note-dark, #5f7d5a) 16%, transparent);
+}
+
+/* ------------------------------------------------------------------
+   Central card: "Yo"
+   ------------------------------------------------------------------ */
+.support-card--me {
+  --note-dark: #a06476;
+  --note-tint: #e48da5;
+
+  justify-content: center;
+  gap: 10px;
+  background-color: #fdf2f5; /* Very soft pink */
+}
+
+.support-card__image-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.support-card__image-wrap--me {
+  box-sizing: border-box;
+  width: 156px;
+  height: 156px;
+  padding: 6px;
+
+  border: 2px dashed
+    color-mix(in srgb, var(--note-dark, #a06476) 32%, transparent);
+  border-radius: 50%;
+  background-color: color-mix(
+    in srgb,
+    var(--note-tint, #e48da5) 16%,
+    #fffdf6
+  );
+}
+
+.support-card__image--me {
+  width: 100%;
+  height: 100%;
+}
+
+.support-card__me-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.support-card__quote {
+  max-width: 220px;
+  margin: 4px 0 0;
+  font-size: 1.18rem;
+  line-height: 1.15;
+  color: color-mix(in srgb, var(--note-dark, #a06476) 82%, #5c554e);
+}
+
+/* ------------------------------------------------------------------
+   Moment 2: multi-select aspects
+   ------------------------------------------------------------------ */
+.support-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 600px;
+  margin-top: 4px;
+}
+
+.support-option {
+  display: block;
+  width: 100%;
+  padding: 9px 14px;
+
+  border: 2px solid
+    color-mix(in srgb, var(--note-dark, #6d5f93) 36%, transparent);
+  background-color: #fffdf6;
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #5c554e;
+  text-align: left;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.support-option:hover {
+  transform: translateY(-1px);
+  background-color: color-mix(
+    in srgb,
+    var(--note-tint, #a895e0) 12%,
+    #fffdf6
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--note-dark, #6d5f93) 65%,
+    transparent
+  );
+}
+
+.support-option.is-selected {
+  background-color: color-mix(
+    in srgb,
+    var(--note-tint, #a895e0) 18%,
+    #fffdf6
+  );
+  border-color: var(--note-dark, #6d5f93);
+}
+
+.support-option:focus-visible {
+  outline: 2px solid #38332e;
+  outline-offset: 2px;
+}
+
+.support-option__text {
+  display: block;
+}
+
+/* ------------------------------------------------------------------
+   Moment 3: one small step
+   ------------------------------------------------------------------ */
+.support-step__example {
+  max-width: 560px;
+  margin: 2px 0 0;
+  padding: 10px 14px;
+
+  border-left: 4px solid
+    color-mix(in srgb, var(--note-dark, #5f7d5a) 42%, transparent);
+  background-color: #fffdf6;
+
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #5c554e;
+  text-align: left;
+}
+
+.support-step__example-label {
+  margin-right: 3px;
+  font-size: 1.08rem;
+  color: var(--note-dark, #5f7d5a);
+}
+
+.support-moment-note .note-textarea {
+  max-width: 560px;
+}
+
+/* ------------------------------------------------------------------
+   Shared action
+   ------------------------------------------------------------------ */
+.support-actions {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 840px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.support-actions__hint {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #8a7630;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------
+   Closing note
+   ------------------------------------------------------------------ */
+.support-closing {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 800px;
+
+  animation: support-in 0.4s ease-out;
+}
+
+.support-closing-note {
+  --note-dark: #5f7d5a; /* Dark green: border and fold keep the note hue */
+
+  width: 100%;
+  background-color: #f6fbf3; /* Very soft green */
+  transform: rotate(-0.5deg);
+  padding: 36px 40px 38px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+@keyframes support-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Responsive: from the cross to two columns and then one
+   ------------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .support-cross {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'me me'
+      'family friendships'
+      'community professional';
+    gap: 30px 20px;
+  }
+
+  /* The central note becomes a wide featured card at the top */
+  .support-card--me {
+    flex-direction: row;
+    justify-content: center;
+    gap: 22px;
+    padding: 22px 26px;
+    text-align: left;
+  }
+
+  .support-card__image-wrap--me {
+    flex-shrink: 0;
+    width: 132px;
+    height: 132px;
+  }
+
+  .support-card__me-text {
+    align-items: flex-start;
+    max-width: 320px;
+  }
+
+  .support-card__quote {
+    max-width: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .support-cross {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'me'
+      'family'
+      'friendships'
+      'community'
+      'professional';
+    gap: 32px;
+  }
+
+  .support-card--me {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px 22px;
+  }
+
+  .support-card__me-text {
+    align-items: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .support-hero-note,
+  .support-moment-note,
+  .support-closing-note {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .support-moment-note--first {
+    padding-top: 34px;
+  }
+
+  .support-card {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .support-closing {
+    animation: none;
+  }
+
+  .support-moment-note,
+  .support-cross__slot .support-card {
+    transform: none;
+  }
+
+  .support-option,
+  .support-card__input {
+    transition: none;
+  }
+
+  .support-option:hover {
+    transform: none;
+  }
+}

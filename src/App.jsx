@@ -17,6 +17,7 @@ import ReturnToPresentPage from './pages/ReturnToPresentPage/ReturnToPresentPage
 import SectionPage from './pages/SectionPage/SectionPage.jsx'
 import SelfCareTrafficLightPage from './pages/SelfCareTrafficLightPage/SelfCareTrafficLightPage.jsx'
 import SomethingHappenedPage from './pages/SomethingHappenedPage/SomethingHappenedPage.jsx'
+import SupportNetworkPage from './pages/SupportNetworkPage/SupportNetworkPage.jsx'
 import WelcomePage from './pages/WelcomePage/WelcomePage.jsx'
 
 /**
@@ -78,6 +79,10 @@ function AppShell() {
         <Route
           path="/prevent-burnout/self-care-traffic-light"
           element={<SelfCareTrafficLightPage />}
+        />
+        <Route
+          path="/prevent-burnout/support-network"
+          element={<SupportNetworkPage />}
         />
 
         {/* One placeholder route per remaining kit section */}

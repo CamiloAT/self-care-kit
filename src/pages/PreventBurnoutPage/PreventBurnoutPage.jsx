@@ -7,7 +7,7 @@ import './PreventBurnoutPage.css'
 /**
  * Ways to start taking care of ourselves before reaching exhaustion.
  * Each option carries its own tint and the matching dark tone used by the
- * tab frame. Only the first exercise is available for now.
+ * tab frame.
  */
 const careOptions = [
   {
@@ -20,6 +20,7 @@ const careOptions = [
   {
     label: 'Construyo mi red de apoyo',
     description: 'Ejercicio interactivo',
+    to: '/prevent-burnout/support-network',
     color: '#7fbf9c',
     dark: '#5f7d5a',
   },
