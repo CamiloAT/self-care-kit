@@ -28,6 +28,7 @@ const pauseOptions = [
   {
     label: 'Respiración 4x4',
     description: 'Ejercicio de respiración',
+    to: '/calm-down/breathing-4x4',
     color: '#a895e0',
     dark: '#6d5f93',
   },
@@ -36,8 +37,7 @@ const pauseOptions = [
 /**
  * First section: a short pause with three ways to calm down.
  * The options are index tabs, so they keep the same arrow shape and dark
- * note border as the contents list. The first two link to their pages;
- * the last one is still a button waiting for its exercise.
+ * note border as the contents list. Each one opens its own exercise.
  */
 function CalmDownPage() {
   return (

@@ -6,15 +6,15 @@ import { sectionTrail } from '../../data/pageTrails.js'
 import './WellbeingKitPage.css'
 
 /**
- * Every tool gathered in the wellbeing kit. The list keeps the order of the
- * previous sections: audios, video, interactive exercises, cards and the
- * reflection. "Respiración 4x4" is already listed even though its page is
- * still pending, so it will only need a `to` when that exercise is ready.
+ * Every tool gathered in the wellbeing kit, grouped by the section it comes
+ * from and following the same order as the contents list.
  *
- * `color` / `dark` / `tape` keep the identity each tool has in its own
- * section, so the gallery works as a colorful index of the whole kit.
+ * `color` / `dark` / `tape` are the tones of the section, not of the single
+ * exercise, so every card of "Necesito calmarme" is green, every card of
+ * "Una situación me afectó" is orange, and so on.
  */
 const wellbeingTools = [
+  // 01. Necesito calmarme — green
   {
     id: 'listen-and-breathe',
     type: 'Audio guiado',
@@ -27,37 +27,29 @@ const wellbeingTools = [
     tape: 'green',
   },
   {
-    id: 'making-space',
-    type: 'Audio guiado',
-    title: 'Dar espacio a lo que me afectó',
-    description:
-      'Reconocer y validar aquello que ha generado malestar.',
-    to: '/something-happened/making-space',
-    color: '#a895e0',
-    dark: '#6d5f93',
-    tape: 'purple',
-  },
-  {
-    id: 'body-attention',
-    type: 'Video guiado',
-    title: 'Mi cuerpo también necesita atención',
-    description:
-      'Realizar pausas activas para liberar tensiones, activar el cuerpo y promover el bienestar físico.',
-    color: '#7fbf9c',
-    dark: '#5f7d5a',
-    tape: 'green',
-  },
-  {
     id: 'return-to-present',
     type: 'Ejercicio interactivo',
     title: 'Volver al presente',
     description:
       'Centrarse en el aquí y el ahora para recuperar el equilibrio.',
     to: '/calm-down/return-to-present',
-    color: '#e0a269',
-    dark: '#a8714e',
-    tape: 'orange',
+    color: '#7fbf9c',
+    dark: '#5f7d5a',
+    tape: 'green',
   },
+  {
+    id: 'breathing-4x4',
+    type: 'Ejercicio de respiración',
+    title: 'Respiración 4x4',
+    description:
+      'Respirar en cuatro tiempos para recuperar la calma y volver al momento presente.',
+    to: '/calm-down/breathing-4x4',
+    color: '#7fbf9c',
+    dark: '#5f7d5a',
+    tape: 'green',
+  },
+
+  // 02. Una situación me afectó — orange
   {
     id: 'name-your-feelings',
     type: 'Ejercicio interactivo',
@@ -75,41 +67,32 @@ const wellbeingTools = [
     title: 'Soltar el control',
     description: 'Aceptar lo que no depende de mí y reducir la tensión.',
     to: '/something-happened/let-go',
-    color: '#e48da5',
-    dark: '#a06476',
-    tape: 'pink',
+    color: '#e0a269',
+    dark: '#a8714e',
+    tape: 'orange',
   },
   {
-    id: 'rest-commitment',
-    type: 'Ejercicio interactivo',
-    title: 'Mi compromiso de descanso',
-    description: 'Definir acciones concretas para cuidarme.',
-    to: '/exhausted/rest-commitment',
-    color: '#e48da5',
-    dark: '#a06476',
-    tape: 'pink',
-  },
-  {
-    id: 'support-network',
-    type: 'Ejercicio interactivo',
-    title: 'Construyo mi red de apoyo',
+    id: 'making-space',
+    type: 'Audio guiado',
+    title: 'Dar espacio a lo que me afectó',
     description:
-      'Reconocer y fortalecer las personas que brindan apoyo y acompañamiento.',
-    to: '/prevent-burnout/support-network',
-    color: '#7fbf9c',
-    dark: '#5f7d5a',
-    tape: 'green',
+      'Reconocer y validar aquello que ha generado malestar.',
+    to: '/something-happened/making-space',
+    color: '#e0a269',
+    dark: '#a8714e',
+    tape: 'orange',
   },
+
+  // 03. Estoy agotado/a — purple
   {
-    id: 'self-care-traffic-light',
-    type: 'Tarjetas interactivas',
-    title: 'Mi semáforo de autocuidado',
+    id: 'body-attention',
+    type: 'Video guiado',
+    title: 'Mi cuerpo también necesita atención',
     description:
-      'Identificar señales de bienestar, alerta y riesgo para actuar a tiempo.',
-    to: '/prevent-burnout/self-care-traffic-light',
-    color: '#e48da5',
-    dark: '#a06476',
-    tape: 'pink',
+      'Realizar pausas activas para liberar tensiones, activar el cuerpo y promover el bienestar físico.',
+    color: '#a895e0',
+    dark: '#6d5f93',
+    tape: 'purple',
   },
   {
     id: 'mental-rest',
@@ -123,14 +106,38 @@ const wellbeingTools = [
     tape: 'purple',
   },
   {
-    id: 'breathing-4x4',
-    type: 'Ejercicio de respiración',
-    title: 'Respiración 4x4',
-    description:
-      'Respirar en cuatro tiempos para recuperar la calma y volver al momento presente.',
+    id: 'rest-commitment',
+    type: 'Ejercicio interactivo',
+    title: 'Mi compromiso de descanso',
+    description: 'Definir acciones concretas para cuidarme.',
+    to: '/exhausted/rest-commitment',
     color: '#a895e0',
     dark: '#6d5f93',
     tape: 'purple',
+  },
+
+  // 04. Quiero cuidarme antes de llegar al límite — pink
+  {
+    id: 'self-care-traffic-light',
+    type: 'Tarjetas interactivas',
+    title: 'Mi semáforo de autocuidado',
+    description:
+      'Identificar señales de bienestar, alerta y riesgo para actuar a tiempo.',
+    to: '/prevent-burnout/self-care-traffic-light',
+    color: '#e48da5',
+    dark: '#a06476',
+    tape: 'pink',
+  },
+  {
+    id: 'support-network',
+    type: 'Ejercicio interactivo',
+    title: 'Construyo mi red de apoyo',
+    description:
+      'Reconocer y fortalecer las personas que brindan apoyo y acompañamiento.',
+    to: '/prevent-burnout/support-network',
+    color: '#e48da5',
+    dark: '#a06476',
+    tape: 'pink',
   },
 ]
 

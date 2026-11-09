@@ -119,6 +119,8 @@
 
 /* ------------------------------------------------------------------
    One note per tool
+   Each card takes the tint of the section it comes from, with the same
+   22% mix used by the index tabs of the contents list.
    ------------------------------------------------------------------ */
 .wellbeing-tool__note {
   --note-dark: var(--tool-dark, #6f6a60);
@@ -126,7 +128,7 @@
   width: 100%;
   background-color: color-mix(
     in srgb,
-    var(--tool-tint, #e0a269) 11%,
+    var(--tool-tint, #e0a269) 22%,
     #fffdf6
   );
   padding: 28px 24px 24px;
@@ -152,11 +154,11 @@
   padding: 2px 11px 3px;
 
   border: 1.5px solid
-    color-mix(in srgb, var(--tool-dark, #6f6a60) 30%, transparent);
+    color-mix(in srgb, var(--tool-dark, #6f6a60) 34%, transparent);
   border-radius: 999px;
   background-color: color-mix(
     in srgb,
-    var(--tool-tint, #e0a269) 20%,
+    var(--tool-tint, #e0a269) 38%,
     #fffdf6
   );
 

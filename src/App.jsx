@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import KitNav from './components/KitNav/KitNav.jsx'
 import ScrollToTop from './components/ScrollToTop/ScrollToTop.jsx'
 import { sections } from './data/sections.js'
+import Breathing4x4Page from './pages/Breathing4x4Page/Breathing4x4Page.jsx'
 import CalmDownPage from './pages/CalmDownPage/CalmDownPage.jsx'
 import ExhaustedPage from './pages/ExhaustedPage/ExhaustedPage.jsx'
 import HomePage from './pages/HomePage/HomePage.jsx'
@@ -50,6 +51,10 @@ function AppShell() {
         <Route
           path="/calm-down/return-to-present"
           element={<ReturnToPresentPage />}
+        />
+        <Route
+          path="/calm-down/breathing-4x4"
+          element={<Breathing4x4Page />}
         />
 
         <Route path="/something-happened" element={<SomethingHappenedPage />} />
