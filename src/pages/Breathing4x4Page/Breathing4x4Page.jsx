@@ -119,7 +119,9 @@ function Breathing4x4Page() {
   const lastPhaseRef = useRef(0)
   const lastSecondsRef = useRef(PHASE_SECONDS)
 
-  const phase = phases[phaseIndex]
+  // Fall back to the first phase if the index ever lands out of range, so a
+  // bad frame can never render `undefined.color` and blank the page.
+  const phase = phases[phaseIndex] ?? phases[0]
   const isRunning = status === 'running'
   const isFinished = status === 'finished'
 
@@ -155,7 +157,12 @@ function Breathing4x4Page() {
   // The animation runs outside React so the dot moves smoothly; only the
   // phase name and the countdown update the component (once per second).
   const tick = (now) => {
-    const elapsed = (now - startTimeRef.current) / 1000
+    // Browsers can hand requestAnimationFrame a timestamp that is a few
+    // milliseconds earlier than the performance.now() captured in the click
+    // handler. Without clamping that makes the elapsed time negative, the
+    // phase index becomes -1 and `phases[-1]` is undefined. Clamping keeps
+    // the cycle inside its real range on both desktop and mobile.
+    const elapsed = Math.max(0, now - startTimeRef.current) / 1000
     const cycleTime = elapsed % CYCLE_SECONDS
     const nextPhase = Math.floor(cycleTime / PHASE_SECONDS) % phases.length
     const nextSeconds =
@@ -176,15 +183,21 @@ function Breathing4x4Page() {
       setSecondsLeft(nextSeconds)
     }
 
+    // Queue the next frame before touching audio: a sound problem must never
+    // freeze the dot or the exercise.
+    rafRef.current = requestAnimationFrame(tick)
+
     // One cue per second: the corner tone when the dot reaches a corner,
     // otherwise the regular tick.
-    if (phaseChanged) {
-      soundsRef.current?.corner()
-    } else if (secondsChanged) {
-      soundsRef.current?.tick()
+    try {
+      if (phaseChanged) {
+        soundsRef.current?.corner()
+      } else if (secondsChanged) {
+        soundsRef.current?.tick()
+      }
+    } catch {
+      // Play the rest of the session silently instead of breaking the page.
     }
-
-    rafRef.current = requestAnimationFrame(tick)
   }
 
   const start = () => {

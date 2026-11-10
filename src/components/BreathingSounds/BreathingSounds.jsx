@@ -37,12 +37,24 @@ const PITCH_DROP_SECONDS = 0.012
 /** Ignore a repeated start triggered by the same click (ms). */
 const START_DEDUPE_MS = 250
 
+/**
+ * Minimum gap between two scheduled cues, in seconds.
+ *
+ * `AudioContext.currentTime` only advances once per render quantum, so two
+ * cues triggered within the same quantum get the exact same time. Tone
+ * rejects a synth restart when the new start time is not strictly greater
+ * than the previous one (the "Start time must be strictly greater than
+ * previous start time" error), so every cue is nudged just past the last.
+ */
+const MIN_CUE_GAP = 0.001
+
 const BreathingSounds = forwardRef(function BreathingSounds(
   { muted = false },
   ref
 ) {
   const nodesRef = useRef(null)
   const lastStartRef = useRef(0)
+  const lastCueRef = useRef(0)
   const mutedRef = useRef(muted)
   const readyRef = useRef(false)
 
@@ -140,7 +152,12 @@ const BreathingSounds = forwardRef(function BreathingSounds(
 
       const { body, partial, filter } = nodes
       const { startFreq, endFreq, duration, partial: hasPartial } = CUES[name]
-      const now = getContext().now()
+      const context = getContext()
+
+      // Keep cue times strictly increasing, even when two of them land in the
+      // same audio render quantum (for example a restart and the first frame).
+      const now = Math.max(context.now(), lastCueRef.current + MIN_CUE_GAP)
+      lastCueRef.current = now
 
       // Reset static filter cutoff without long ramps to prevent tail decay
       filter.frequency.cancelScheduledValues(now)
@@ -159,9 +176,14 @@ const BreathingSounds = forwardRef(function BreathingSounds(
         synth.triggerRelease(now + duration)
       }
 
-      trigger(body, 1)
-      if (hasPartial) {
-        trigger(partial, 1.48) // Non-integer multiplier for a wooden transient
+      try {
+        trigger(body, 1)
+        if (hasPartial) {
+          trigger(partial, 1.48) // Non-integer multiplier for a wooden transient
+        }
+      } catch {
+        // A refused cue must never reach React: finish the session in silence.
+        readyRef.current = false
       }
     }
 
