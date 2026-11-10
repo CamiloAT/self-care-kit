@@ -1,8 +1,9 @@
 /* ==========================================================================
    Floating kit navigation
    Pinned to the top-left corner and always visible (except on the cover).
-   Clicking the kit opens a note-shaped menu that works like a notebook
-   index: "Bienvenida" groups the kit sections as nested sub-sections.
+   On phones it moves to the top-right corner, where it leaves more room
+   for the notes. Clicking the kit opens a note-shaped menu that works like
+   a notebook index: "Bienvenida" groups the sections as nested sub-sections.
    ========================================================================== */
 
 .kit-nav {
@@ -139,13 +140,48 @@
 }
 
 @media (max-width: 560px) {
+  /* On phones the kit is only a menu toggle: keep it small so it does not
+     take space away from the notes. It also moves to the top-right corner,
+     where it feels lighter over the notebook. */
+  .kit-nav {
+    left: auto;
+    right: 16px;
+    align-items: flex-end;
+  }
+
   .kit-nav__kit-wrap {
-    width: 88px;
-    height: 92px;
+    width: 64px;
+    height: 66px;
   }
 
   .kit-nav__kit {
-    transform: scale(0.4) rotate(-1.5deg);
+    transform: scale(0.28) rotate(-1.5deg);
+  }
+
+  /* Take the note out of the flow and open it from the same right edge.
+     This keeps the kit in place instead of shifting it left when the menu
+     appears, and the width never grows past the screen. */
+  .kit-nav__menu {
+    position: absolute;
+    top: calc(100% + 18px);
+    right: 0;
+    width: min(262px, calc(100vw - 32px));
+  }
+}
+
+/* Landscape phones and very short windows: let the note scroll instead of
+   running past the bottom of the screen. The tape is hidden only here,
+   because a scroll container would clip it anyway. */
+@media (max-width: 560px) and (max-height: 420px) {
+  .kit-nav__menu {
+    max-height: calc(100vh - 116px);
+    max-height: calc(100dvh - 116px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .kit-nav__menu .tape {
+    display: none;
   }
 }
 
