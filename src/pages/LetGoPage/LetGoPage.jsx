@@ -174,7 +174,7 @@ function LetGoPage() {
       {/* Step 1: name what weighs on the person */}
       <StickyNote className="let-go-weights-note" tape="yellow" fold="left">
         <h2 className="section-title handwritten">
-          ¿Qué te está pesando más de esta atención?
+          ¿Qué te está pesando más de esta situación?
         </h2>
 
         <p className="let-go-weights-note__hint handwritten">
