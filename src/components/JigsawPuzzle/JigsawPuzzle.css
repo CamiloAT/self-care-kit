@@ -1,0 +1,278 @@
+/* ==========================================================================
+   Jigsaw puzzle: a sheet of graph paper with marker-outlined pieces.
+   Like the sticky notes, the ink color comes from `--note-dark`, so a page
+   can tint the whole puzzle by setting it on the component (or a parent).
+   ========================================================================== */
+
+.puzzle {
+  --puzzle-ink: var(--note-dark, #6f6a60);
+  --puzzle-paper: #fffdf4;
+  --puzzle-grid: rgba(110, 150, 190, 0.22);
+
+  position: relative; /* anchor for the tape */
+  box-sizing: border-box;
+  width: min(100%, 860px);
+  margin: 0 auto;
+  padding: 36px 20px 20px 20px;
+  background-color: var(--puzzle-paper);
+  border: 2px solid var(--puzzle-ink);
+  box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.08), 0px 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* ------------------------------------------------------------------
+   Top bar: progress counter + shuffle button
+   ------------------------------------------------------------------ */
+
+.puzzle__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* Hand-drawn pill, slightly tilted */
+.puzzle__counter {
+  padding: 4px 14px;
+  border: 2px solid var(--puzzle-ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--puzzle-ink);
+  font-weight: 700;
+  transform: rotate(-1.5deg);
+}
+
+/* Cartoon button: hard offset shadow that "presses" on hover */
+.puzzle__button {
+  padding: 6px 16px;
+  border: 2px solid var(--puzzle-ink);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--puzzle-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--puzzle-ink);
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+}
+
+.puzzle__button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--puzzle-ink);
+}
+
+.puzzle__button:focus-visible {
+  outline: 3px solid var(--puzzle-ink);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------
+   Table: graph paper where the pieces are scattered.
+   Its height comes from an inline `aspect-ratio` set by the component.
+   It has no border or padding on purpose: the JS measures its width and
+   places every piece in pixels from that number.
+   ------------------------------------------------------------------ */
+
+.puzzle__table {
+  position: relative;
+  width: 100%;
+  background-image: linear-gradient(var(--puzzle-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--puzzle-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-radius: 4px;
+}
+
+/* Faint copy of the picture under the slots (optional hint) */
+.puzzle__hint {
+  position: absolute;
+  opacity: 0.14;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Dashed slots: they show where every piece goes */
+.puzzle__slots {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.puzzle__slots path {
+  stroke: var(--puzzle-ink);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  stroke-linejoin: round;
+  opacity: 0.45;
+}
+
+/* ------------------------------------------------------------------
+   Tray: the hand-drawn band that holds the loose pieces below the
+   picture. Its size and position come from the component.
+   ------------------------------------------------------------------ */
+
+.puzzle__tray {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px dashed var(--puzzle-ink);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.45);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   Pieces
+   ------------------------------------------------------------------ */
+
+.puzzle-piece {
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+  touch-action: none; /* lets a finger drag the piece instead of scrolling */
+  /* Only the painted shape reacts, not the transparent corners of the box */
+  pointer-events: none;
+  /* Resting shadow: the piece lies flat on the paper */
+  filter: drop-shadow(1px 2px 0 rgba(56, 51, 46, 0.25));
+  transition: filter 0.15s ease-out;
+}
+
+.puzzle-piece__svg {
+  display: block;
+  overflow: visible;
+}
+
+.puzzle-piece__image {
+  pointer-events: auto;
+}
+
+.puzzle-piece__outline {
+  stroke: var(--puzzle-ink);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: opacity 0.6s ease-out;
+}
+
+/* Picked up: the shadow grows so the piece seems to hover over the paper */
+.puzzle-piece--dragging {
+  cursor: grabbing;
+  filter: drop-shadow(6px 10px 8px rgba(56, 51, 46, 0.35));
+}
+
+/* Locked: no interaction, flat on the paper, and it lets the loose pieces
+   above it be grabbed freely */
+.puzzle-piece--placed {
+  cursor: default;
+  filter: none;
+}
+
+.puzzle-piece--placed .puzzle-piece__image {
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   Solved: the cut lines fade away and a stamp lands on the picture
+   ------------------------------------------------------------------ */
+
+.puzzle--solved .puzzle-piece__outline {
+  opacity: 0.2;
+}
+
+.puzzle--solved .puzzle__slots {
+  opacity: 0;
+}
+
+.puzzle__stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 100;
+  margin: -28px 0 0 -90px;
+  padding: 8px 24px;
+  border: 4px solid var(--puzzle-ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--puzzle-ink);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 5px 5px 0 var(--puzzle-ink);
+}
+
+/* ------------------------------------------------------------------
+   Confirmation dialog for "Mezclar"
+   ------------------------------------------------------------------ */
+
+.puzzle__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(56, 51, 46, 0.38);
+}
+
+.puzzle__confirm {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 380px);
+  padding: 32px 26px 24px;
+  background-color: var(--puzzle-paper);
+  border: 2px solid var(--puzzle-ink);
+  border-radius: 14px;
+  box-shadow: 6px 8px 0 rgba(56, 51, 46, 0.16);
+  transform: rotate(-0.6deg);
+  text-align: center;
+}
+
+.puzzle__confirm-title {
+  margin: 0 0 6px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: #38332e;
+}
+
+.puzzle__confirm-text {
+  margin: 0 auto 20px;
+  max-width: 290px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #38332e;
+}
+
+.puzzle__confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Primary action: filled with the puzzle ink so the choice is obvious */
+.puzzle__button--primary {
+  background-color: var(--puzzle-ink);
+  color: #fff;
+}
+
+.puzzle__button--primary:hover {
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------
+   Small screens
+   ------------------------------------------------------------------ */
+
+@media (max-width: 480px) {
+  .puzzle {
+    /* Almost edge to edge: every pixel counts for the pieces on a phone */
+    padding: 24px 4px 10px 4px;
+  }
+
+  .puzzle__stamp {
+    margin: -22px 0 0 -70px;
+    font-size: 1.5rem;
+  }
+}

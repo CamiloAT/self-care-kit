@@ -115,6 +115,17 @@ const wellbeingTools = [
     dark: '#6d5f93',
     tape: 'purple',
   },
+  {
+    id: 'puzzle',
+    type: 'Ejercicio interactivo',
+    title: 'Rompecabezas para descansar la mente',
+    description:
+      'Armar una imagen pieza a pieza como una pausa tranquila para la mente.',
+    to: '/exhausted/puzzle',
+    color: '#a895e0',
+    dark: '#6d5f93',
+    tape: 'purple',
+  },
 
   // 04. Quiero cuidarme antes de llegar al límite — pink
   {

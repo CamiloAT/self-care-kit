@@ -30,6 +30,13 @@ const reactivationOptions = [
     color: '#e48da5',
     dark: '#a06476',
   },
+  {
+    label: 'Rompecabezas para descansar la mente',
+    description: 'Ejercicio interactivo',
+    to: '/exhausted/puzzle',
+    color: '#7fbf9c',
+    dark: '#5f7d5a',
+  },
 ]
 
 /**

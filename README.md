@@ -17,7 +17,7 @@ A notebook-styled emotional first-aid kit for people who accompany, listen to an
 * **Notebook aesthetic:** every view is assembled from sticky notes, tape, folded corners, pins, handwritten typography, pastel paper and hand-drawn annotations.
 * **Four self-care paths:** calm down, process a difficult situation, recover from exhaustion and prevent burnout, each with its own color and set of tools.
 * **Guided audio with synced transcript:** a custom player highlights the transcript as the recording advances, keeping the content accessible without leaving the page.
-* **Interactive exercises:** grounding steps, emotion naming, letting go, mental rest, rest commitment, a self-care traffic light and a support-network map.
+* **Interactive exercises:** grounding steps, emotion naming, letting go, mental rest, rest commitment, a jigsaw puzzle, a self-care traffic light and a support-network map.
 * **Animated 4x4 breathing:** a dot walks around a square at four seconds per side, with synchronized woodblock cues and a mute toggle.
 * **Wellbeing kit gallery:** all tools gathered in one responsive gallery, grouped by section, with available pages linked and upcoming tools clearly marked.
 * **Polished feedback:** exercises end with a closing note, a return link and a short completion chime. Everything runs client-side, with no account or backend required.
@@ -41,6 +41,7 @@ A notebook-styled emotional first-aid kit for people who accompany, listen to an
 | Exhausted (`/exhausted`) | Section 03: ways to recover energy and recognize accumulated tiredness. |
 | Mental rest (`/exhausted/mental-rest`) | Four-question written reflection that reveals a closing note when completed. |
 | Rest commitment (`/exhausted/rest-commitment`) | Build a concrete commitment to rest and self-care. |
+| Puzzle (`/exhausted/puzzle`) | A quiet 4x5 jigsaw puzzle with no intro or return link: just drag the pieces into place. |
 | Prevent burnout (`/prevent-burnout`) | Section 04: everyday care before reaching the limit. |
 | Self-care traffic light (`/prevent-burnout/self-care-traffic-light`) | Review six dimensions of self-care and rate them with red, yellow or green. |
 | Support network (`/prevent-burnout/support-network`) | Map the people and services around you and define a small step to strengthen that network. |
@@ -158,6 +159,7 @@ self-care-kit/
 | Styling | Hand-written CSS3 (custom properties, grid, flexbox and animations) |
 | Guided audio | Native HTML5 Audio API |
 | Interactive sound | Tone.js 15 |
+| Piece animation | Framer Motion 14 |
 | Sound effects | react-sounds 1.0 + Howler.js |
 | Annotations | rough-notation 0.5 |
 | Linting | Oxlint |
