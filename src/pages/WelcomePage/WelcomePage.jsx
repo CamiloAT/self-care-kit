@@ -36,9 +36,9 @@ function WelcomePage() {
             Mi bienestar también depende de mi entorno
           </h2>
           <p className="page-text">
-            El autocuidado no es solo individual: mis relaciones, mi equipo, las
-            condiciones institucionales y la cultura en la que trabajo también
-            influyen en mi bienestar.
+            El autocuidado no es solo individual, mis relaciones, los entornos en
+            los que participo, las condiciones que me rodean y la cultura en la
+            que vivo también influyen en mi bienestar.
           </p>
           <p className="page-text">
             Este botiquín me invita a cuidarme en diferentes niveles:
@@ -59,11 +59,11 @@ function WelcomePage() {
             </li>
             <li>
               <Highlight className="pill" color="#D9CCFA">
-                Laboral e institucional
+                Contextual
               </Highlight>
               <span>
-                Reconocer las condiciones que afectan mi bienestar y buscar apoyos
-                cuando sea necesario.
+                Identificar las condiciones de mi entorno que pueden favorecer o
+                afectar mi bienestar, y buscar recursos o apoyos cuando los necesite.
               </span>
             </li>
             <li>

@@ -440,8 +440,8 @@ function Breathing4x4Page() {
 
             <p className="page-text">
               Detener también es escucharte. No importa cuánto tiempo hayas
-              respirado: el simple hecho de haberte regalado este momento
-              cuenta.
+              dedicado a este ejercicio, el simple hecho de haberte regalado
+              este momento cuenta.
             </p>
 
             <p className="page-text">
