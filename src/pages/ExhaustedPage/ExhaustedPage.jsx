@@ -31,8 +31,8 @@ const reactivationOptions = [
     dark: '#a06476',
   },
   {
-    label: 'Rompecabezas para descansar la mente',
-    description: 'Ejercicio interactivo',
+    label: 'Pieza a pieza',
+    description: 'Rompecabezas interactivo',
     to: '/exhausted/puzzle',
     color: '#7fbf9c',
     dark: '#5f7d5a',

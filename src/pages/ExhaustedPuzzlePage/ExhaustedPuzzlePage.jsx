@@ -49,11 +49,11 @@ function ExhaustedPuzzlePage() {
         <PageTrail items={exhaustedExerciseTrail} />
 
         <span className="exhausted-puzzle-hero-note__subtitle handwritten">
-          Ejercicio interactivo
+          Rompecabezas interactivo
         </span>
 
         <h1 className="page-title handwritten">
-          Rompecabezas para descansar la mente
+          Pieza a pieza
         </h1>
 
         <p className="page-text">

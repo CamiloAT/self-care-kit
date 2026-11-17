@@ -117,8 +117,8 @@ const wellbeingTools = [
   },
   {
     id: 'puzzle',
-    type: 'Ejercicio interactivo',
-    title: 'Rompecabezas para descansar la mente',
+    type: 'Rompecabezas interactivo',
+    title: 'Pieza a pieza',
     description:
       'Armar una imagen pieza a pieza como una pausa tranquila para la mente.',
     to: '/exhausted/puzzle',
