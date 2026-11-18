@@ -415,6 +415,13 @@
   gap: 10px;
 }
 
+.support-actions__progress {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #5f7d5a;
+}
+
 .support-actions__hint {
   margin: 0;
   font-size: 0.8rem;

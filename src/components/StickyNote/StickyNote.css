@@ -34,10 +34,12 @@
 .sticky-note--fold-right {
   --fold-size: 30px;
 
-  /* The box-shadow would be clipped by clip-path; a drop-shadow follows
-     the cut silhouette instead (tape included). */
+  /* No `filter` on a clipped note. A filter opens a new stacking context,
+     and combining `clip-path` with one makes some Chromium builds skip the
+     note's text at certain zoom levels: title, description and label vanish
+     while images and inputs keep painting. The drop-shadow was clipped by
+     the `clip-path` anyway, so nothing visible is lost. */
   box-shadow: none;
-  filter: drop-shadow(3px 5px 7px rgba(56, 51, 46, 0.16));
 }
 
 .sticky-note--fold-right {

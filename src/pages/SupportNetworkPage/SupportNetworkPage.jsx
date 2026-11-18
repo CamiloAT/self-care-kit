@@ -67,12 +67,15 @@ const strengthenOptions = [
 ]
 
 /**
- * Short hint under the button, pointing at the first missing answer.
- * Keeping it in one function avoids nesting several ternaries in the JSX.
+ * Short hint next to the progress counter, pointing at the first missing
+ * answer. Keeping it in one function avoids nesting several ternaries in
+ * the JSX.
  */
-function getHint(allNamesWritten, selectedAspects, step) {
+function getHint(allNamesWritten, missingNames, selectedAspects, step) {
   if (!allNamesWritten) {
-    return 'Escribe un nombre en las cuatro categorías para continuar.'
+    return missingNames === 1
+      ? 'Falta un nombre en las cuatro categorías.'
+      : `Faltan ${missingNames} nombres en las cuatro categorías.`
   }
 
   if (selectedAspects.length === 0) {
@@ -99,14 +102,26 @@ function SupportNetworkPage() {
   const [finished, setFinished] = useState(false)
   const closingRef = useRef(null)
 
-  const allNamesWritten = supportCategories.every(
+  const namedCategories = supportCategories.filter(
     (category) => (names[category.id] ?? '').trim().length > 0,
+  ).length
+  const allNamesWritten = namedCategories === supportCategories.length
+
+  // One check per moment of the exercise: names, aspects and small step.
+  const momentsDone = [
+    allNamesWritten,
+    selectedAspects.length > 0,
+    step.trim().length > 0,
+  ]
+  const completedMoments = momentsDone.filter(Boolean).length
+  const canFinish = completedMoments === momentsDone.length
+
+  const hint = getHint(
+    allNamesWritten,
+    supportCategories.length - namedCategories,
+    selectedAspects,
+    step,
   )
-  const canFinish =
-    allNamesWritten &&
-    selectedAspects.length > 0 &&
-    step.trim().length > 0
-  const hint = getHint(allNamesWritten, selectedAspects, step)
 
   const updateName = (id, value) => {
     setNames((current) => ({ ...current, [id]: value }))
@@ -346,6 +361,12 @@ function SupportNetworkPage() {
 
       {/* Shared action, once the three moments are answered */}
       <div className="support-actions">
+        <p className="support-actions__progress handwritten">
+          {completedMoments} / {momentsDone.length} completados
+        </p>
+
+        {hint && <p className="support-actions__hint">{hint}</p>}
+
         <ActionButton
           tone="green"
           disabled={!canFinish}
@@ -353,8 +374,6 @@ function SupportNetworkPage() {
         >
           Reconocer mi red de apoyo
         </ActionButton>
-
-        {hint && <p className="support-actions__hint">{hint}</p>}
       </div>
 
       {/* Closing note, revealed when every moment is answered */}

@@ -26,7 +26,10 @@
   appearance: none;
 
   background-color: var(--tab-dark);
-  /* Arrow-shaped right end */
+  /* Arrow-shaped right end.
+     No `filter` here: combined with `clip-path` it opens a stacking context
+     that makes Chromium drop the tab's text at some zoom levels. The shadow
+     was clipped by the arrow shape anyway. */
   clip-path: polygon(
     0 0,
     calc(100% - var(--tab-point)) 0,
@@ -34,8 +37,6 @@
     calc(100% - var(--tab-point)) 100%,
     0 100%
   );
-  /* box-shadow would be clipped away; a drop-shadow follows the shape */
-  filter: drop-shadow(2px 3px 2px rgba(56, 51, 46, 0.16));
 
   font-family: inherit;
   font-size: 0.95rem;
@@ -45,7 +46,7 @@
   color: #38332e;
   cursor: pointer;
 
-  transition: transform 0.16s ease, filter 0.16s ease;
+  transition: transform 0.16s ease;
 }
 
 /* Pastel paper inside the dark frame */
@@ -71,7 +72,6 @@
 
 .index-tab:hover {
   transform: translateX(4px);
-  filter: drop-shadow(3px 5px 4px rgba(56, 51, 46, 0.2));
 }
 
 .index-tab:hover .index-tab__surface {
