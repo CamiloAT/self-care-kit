@@ -106,8 +106,9 @@
 }
 
 /* ------------------------------------------------------------------
-   Tray: the hand-drawn band that holds the loose pieces below the
-   picture. Its size and position come from the component.
+   Tray: the hand-drawn box that holds the loose pieces. It sits under the
+   picture on narrow screens and in a column on the right on wide ones.
+   Its size and position come from the component.
    ------------------------------------------------------------------ */
 
 .puzzle__tray {
@@ -186,7 +187,9 @@
   top: 50%;
   left: 50%;
   z-index: 100;
-  margin: -28px 0 0 -90px;
+  /* Center it on the point given by the component (`left` / `top`) without
+     fighting the scale and rotation that Framer Motion animates. */
+  translate: -50% -50%;
   padding: 8px 24px;
   border: 4px solid var(--puzzle-ink);
   border-radius: 10px;
@@ -272,7 +275,7 @@
   }
 
   .puzzle__stamp {
-    margin: -22px 0 0 -70px;
+    padding: 6px 18px;
     font-size: 1.5rem;
   }
 }

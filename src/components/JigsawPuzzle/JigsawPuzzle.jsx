@@ -37,8 +37,17 @@ const COMPACT_BOARD_FRACTION = 0.92
 const COMPACT_TRAY_SPACING = 1.2
 const COMPACT_STROKE = 2
 
+// Wide screens: the picture sits on the left and the loose pieces in a
+// column on the right, so the whole sheet fits on screen at once. The tray
+// is a little taller than the picture to spread the pieces over more rows.
+const SIDE_MIN_WIDTH = 700
+const SIDE_BOARD_FRACTION = 0.44
+const SIDE_MARGIN = 0.02
+const SIDE_GAP = 0.035
+const SIDE_TRAY_GROWTH = 1.7
+
 // Thickness of the cartoon outline (px)
-const STROKE = 3
+const STROKE = 2.2
 
 // How deep a tab sticks out, relative to the piece's smallest side
 const TAB_DEPTH = 0.28
@@ -339,8 +348,10 @@ function Piece({
  *   - `snap`: how close (as a share of the smallest piece side) a piece must
  *     be to its slot to snap in. Bigger = easier.
  *   - `hint`: shows a faint copy of the picture under the slots
- *   - `tray`: adds a tray under the picture and starts every loose piece
- *     there, in a different random order each time the puzzle is opened
+ *   - `tray`: adds a tray for the loose pieces (under the picture on narrow
+ *     screens, on the right when the sheet is wide enough) and starts every
+ *     loose piece there, in a different random order each time the puzzle is
+ *     opened
  *   - `aspectRatio`: width / height of the image. Optional, it is detected
  *     from the file when omitted.
  *   - `onComplete`: called once every piece is in place
@@ -453,32 +464,67 @@ function JigsawPuzzle({
   // Phones get a wider picture and a tighter tray, so the puzzle does not
   // shrink into a tiny stamp on a narrow screen.
   const compact = tableW > 0 && tableW < COMPACT_WIDTH
-  const boardFraction = compact ? COMPACT_BOARD_FRACTION : BOARD_FRACTION
+  // Wide screens put the picture on the left and the pieces on the right.
+  // Phones and narrow windows keep the tray under the picture.
+  const sideBySide = tray && tableW >= SIDE_MIN_WIDTH
+
+  const boardFraction = sideBySide
+    ? SIDE_BOARD_FRACTION
+    : compact
+      ? COMPACT_BOARD_FRACTION
+      : BOARD_FRACTION
   const traySpacing = compact ? COMPACT_TRAY_SPACING : TRAY_SPACING
   const stroke = compact ? COMPACT_STROKE : STROKE
 
-  const margin = (1 - boardFraction) / 2
-  // With a tray, the picture can sit close to the top: the loose pieces no
-  // longer need room around it.
-  const topMargin = tray ? TRAY_PAD : margin
   const boardHeight = boardFraction / safeAspect
   const cellWf = boardFraction / cols
   const cellHf = boardHeight / rows
 
-  // The tray is a band under the picture wide enough for every piece. Its
-  // slots are sized from the piece size, so the same maths works for any
-  // grid and for narrow screens.
-  const trayCols = tray
-    ? Math.max(1, Math.floor((1 - TRAY_PAD * 2) / (cellWf * traySpacing)))
-    : 0
-  const trayRows = tray ? Math.ceil(total / trayCols) : 0
-  const trayHeight = tray
-    ? TRAY_PAD * 2 + (trayRows - 1) * cellHf * traySpacing + cellHf
-    : 0
-  const trayTop = topMargin + boardHeight + TRAY_GAP
-  const tableHeightRatio = tray
-    ? trayTop + trayHeight + TRAY_PAD
-    : boardHeight + margin * 2
+  // Even frame around the picture. With a tray, the picture no longer needs
+  // room around it in the vertical layout, so it can sit close to the top.
+  const margin = sideBySide ? SIDE_MARGIN : (1 - boardFraction) / 2
+  const topMargin = tray ? TRAY_PAD : margin
+
+  // Tray grid: under the picture it is a wide band, on the side a tall
+  // column. Both are sized from the piece, so any grid works.
+  const belowTrayCols = Math.max(
+    1,
+    Math.floor((1 - TRAY_PAD * 2) / (cellWf * traySpacing)),
+  )
+  const belowTrayRows = Math.ceil(total / belowTrayCols)
+  const belowTrayHeight =
+    TRAY_PAD * 2 + (belowTrayRows - 1) * cellHf * traySpacing + cellHf
+
+  const trayLeft = sideBySide ? margin + boardFraction + SIDE_GAP : TRAY_PAD
+  const trayWidth = sideBySide ? 1 - margin - trayLeft : 1 - TRAY_PAD * 2
+  const trayHeight = sideBySide
+    ? boardHeight * SIDE_TRAY_GROWTH
+    : belowTrayHeight
+
+  // Columns of the tray grid: close to a square grid so every piece gets the
+  // most room available, whatever the picture proportions are.
+  const trayCols = sideBySide
+    ? clamp(
+        Math.round(
+          Math.sqrt((total * trayWidth * cellHf) / (trayHeight * cellWf)),
+        ),
+        1,
+        total,
+      )
+    : belowTrayCols
+  const trayRows = Math.ceil(total / trayCols)
+  const trayTop = sideBySide ? margin : topMargin + boardHeight + TRAY_GAP
+
+  const tableHeightRatio = !tray
+    ? boardHeight + margin * 2
+    : sideBySide
+      ? Math.max(boardHeight, trayHeight) + margin * 2
+      : trayTop + trayHeight + TRAY_PAD
+
+  // On the side the picture is centered against the taller tray column
+  const boardTopFrac = sideBySide
+    ? margin + Math.max(0, (trayHeight - boardHeight) / 2)
+    : topMargin
 
   const boardW = tableW * boardFraction
   const boardH = boardW / safeAspect
@@ -487,7 +533,7 @@ function JigsawPuzzle({
   const unit = Math.min(cellW, cellH)
   const pad = Math.ceil(unit * TAB_DEPTH) + stroke
   const boardLeft = tableW * margin
-  const boardTop = tableW * topMargin
+  const boardTop = tableW * boardTopFrac
 
   const ready = Boolean(aspect) && tableW > 0
 
@@ -511,36 +557,54 @@ function JigsawPuzzle({
   const starts = useMemo(() => {
     if (tray) {
       const slots = shuffledIndices(trayCols * trayRows)
-      const slotW = (1 - TRAY_PAD * 2) / trayCols
-      const slotH = cellHf * traySpacing
+
+      // Inner area of the tray: the whole side column, or the band under the
+      // picture with its small inset.
+      const areaLeft = sideBySide ? trayLeft : TRAY_PAD
+      const areaTop = sideBySide ? trayTop : trayTop + TRAY_PAD
+      const areaWidth = sideBySide ? trayWidth : 1 - TRAY_PAD * 2
+      const areaHeight = sideBySide
+        ? trayHeight
+        : trayHeight - TRAY_PAD * 2
+      const slotW = areaWidth / trayCols
+      const slotH = sideBySide ? areaHeight / trayRows : cellHf * traySpacing
+
+      // Tabs stick out of the cell: the side column keeps that room at its
+      // edges so no piece spills past the dashed box.
+      const edge = sideBySide && tableW > 0 ? pad / tableW : 0
 
       return Array.from({ length: total }, (_, i) => {
         const row = Math.floor(i / cols)
         const col = i % cols
         const homeLeft = margin + col * cellWf
-        const homeTop = topMargin + row * cellHf
+        const homeTop = boardTopFrac + row * cellHf
 
         const slot = slots[i]
         const slotCol = slot % trayCols
         const slotRow = Math.floor(slot / trayCols)
 
         // Center the piece in its slot, then let it drift a little so the
-        // tray looks hand-made while every piece stays reachable. On phones
-        // the drift is smaller, or the bigger pieces would cover each other.
+        // tray looks hand-made while every piece stays reachable. Drift is
+        // smaller on phones and on the narrow side column, or pieces would
+        // cover each other.
         const jitterX =
-          (Math.random() - 0.5) * cellWf * (compact ? 0.35 : 0.9)
+          (Math.random() - 0.5) *
+          cellWf *
+          (sideBySide ? 0.22 : compact ? 0.35 : 0.9)
         const jitterY =
-          (Math.random() - 0.5) * cellHf * (compact ? 0.3 : 0.6)
+          (Math.random() - 0.5) *
+          cellHf *
+          (sideBySide ? 0.18 : compact ? 0.3 : 0.6)
 
         const left = clamp(
-          TRAY_PAD + slotCol * slotW + (slotW - cellWf) / 2 + jitterX,
-          TRAY_PAD,
-          1 - TRAY_PAD - cellWf,
+          areaLeft + slotCol * slotW + (slotW - cellWf) / 2 + jitterX,
+          areaLeft + edge,
+          areaLeft + areaWidth - cellWf - edge,
         )
         const top = clamp(
-          trayTop + TRAY_PAD + slotRow * slotH + jitterY,
-          trayTop + TRAY_PAD,
-          trayTop + trayHeight - TRAY_PAD - cellHf,
+          areaTop + slotRow * slotH + (slotH - cellHf) / 2 + jitterY,
+          areaTop + edge,
+          areaTop + areaHeight - cellHf - edge,
         )
 
         return { fx: left - homeLeft, fy: top - homeTop }
@@ -551,14 +615,33 @@ function JigsawPuzzle({
       const row = Math.floor(i / cols)
       const col = i % cols
       const homeLeft = margin + col * cellWf
-      const homeTop = topMargin + row * cellHf
+      const homeTop = boardTopFrac + row * cellHf
       return {
         fx: Math.random() * (1 - cellWf) - homeLeft,
         fy: Math.random() * (tableHeightRatio - cellHf) - homeTop,
       }
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, cols, safeAspect, round, image, tray, boardFraction, traySpacing])
+  }, [
+    rows,
+    cols,
+    safeAspect,
+    round,
+    image,
+    tray,
+    boardFraction,
+    traySpacing,
+    sideBySide,
+    trayCols,
+    trayRows,
+    trayLeft,
+    trayTop,
+    trayWidth,
+    trayHeight,
+    pad,
+    compact,
+    boardTopFrac,
+  ])
 
   const classes = ['puzzle', className, solved ? 'puzzle--solved' : '']
     .filter(Boolean)
@@ -628,9 +711,9 @@ function JigsawPuzzle({
                 className="puzzle__tray"
                 aria-hidden="true"
                 style={{
-                  left: TRAY_PAD * tableW,
+                  left: trayLeft * tableW,
                   top: trayTop * tableW,
-                  width: (1 - TRAY_PAD * 2) * tableW,
+                  width: trayWidth * tableW,
                   height: trayHeight * tableW,
                 }}
               />
@@ -668,10 +751,15 @@ function JigsawPuzzle({
           <motion.div
             className="puzzle__stamp"
             style={{
-              top: boardTop + boardH / 2,
-              left: boardLeft + boardW / 2,
+              // Land in the empty tray, so the finished picture stays clear.
+              top: tray
+                ? (trayTop + trayHeight / 2) * tableW
+                : boardTop + boardH / 2,
+              left: tray
+                ? (trayLeft + trayWidth / 2) * tableW
+                : boardLeft + boardW / 2,
             }}
-            initial={{ scale: 2.4, opacity: 0, rotate: -22 }}
+            initial={{ scale: 1.8, opacity: 0, rotate: -22 }}
             animate={{ scale: 1, opacity: 1, rotate: -8 }}
             transition={{ type: 'spring', stiffness: 260, damping: 14 }}
           >

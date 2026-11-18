@@ -54,7 +54,7 @@
   grid-column: 1 / -1;
   justify-self: center;
   width: 100%;
-  max-width: 780px;
+  max-width: 920px;
 
   /* Less room above the pieces than the default sheet: the tray already
      gives the puzzle a natural top edge. */
@@ -62,6 +62,21 @@
 
   /* Very soft lilac paper, in line with the section's notes */
   --puzzle-paper: #fbf9ff;
+}
+
+/* Wide windows: the whole notebook column grows, not just the sheet. The
+   sheet used to be wider than the column, so its automatic side margins
+   collapsed to zero and it hung off to the right. Widening the column keeps
+   the sheet, the intro and the closing note centered on the same axis. */
+@media (min-width: 900px) {
+  .notebook-container.exhausted-puzzle-page {
+    width: min(94vw, 1180px);
+  }
+
+  .exhausted-puzzle-page .puzzle {
+    width: 100%;
+    max-width: 1180px;
+  }
 }
 
 /* Small band between the counter row and the picture */
