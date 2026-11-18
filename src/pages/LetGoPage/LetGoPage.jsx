@@ -9,8 +9,8 @@ import './LetGoPage.css'
 
 /**
  * What can weigh on us when a situation asks too much of us.
- * The four cards are a single-choice group; the fourth one opens a field
- * for naming a different weight and reveals the control areas.
+ * The four cards are a single-choice group; the last one lets the person
+ * name a different weight in their own words.
  */
 const weights = [
   {
@@ -27,7 +27,7 @@ const weights = [
   },
   {
     id: 'other',
-    quote: 'Otra',
+    quote: 'Alguna otra',
     isOther: true,
   },
 ]
@@ -95,36 +95,48 @@ const controlAreas = [
 /**
  * Second option of the "something happened" section: letting go of control.
  *
- * The person first picks what weighs on them. Choosing one of the first
- * three options is enough to finish. Choosing "Otra" opens a field for
- * naming it and reveals the three control areas; there the person picks
- * one area, writes inside that card and then finishes.
+ * The person first picks what weighs on them. After any choice, the three
+ * control areas appear; each one has its own field and the person must write
+ * in all three before the closing note and the way back are revealed.
  */
 function LetGoPage() {
   const [selectedWeightId, setSelectedWeightId] = useState(null)
-  const [selectedAreaId, setSelectedAreaId] = useState(null)
   const [areaAnswers, setAreaAnswers] = useState({})
   const [finished, setFinished] = useState(false)
   const closingRef = useRef(null)
+  const areasRef = useRef(null)
 
-  const isOtherWeight = selectedWeightId === 'other'
-  const canFinishWeight = selectedWeightId !== null && !isOtherWeight
-  const canFinishArea = selectedAreaId !== null
-  const canFinish = isOtherWeight ? canFinishArea : canFinishWeight
+  const hasWeight = selectedWeightId !== null
+  const completedAreas = controlAreas.filter(
+    (area) => (areaAnswers[area.id] ?? '').trim() !== '',
+  ).length
+  const canFinish = completedAreas === controlAreas.length
 
   const chooseWeight = (id) => {
     setSelectedWeightId(id)
     setFinished(false)
   }
 
-  const chooseArea = (id) => {
-    setSelectedAreaId(id)
-    setFinished(false)
-  }
-
   const updateAreaAnswer = (id, value) => {
     setAreaAnswers((previous) => ({ ...previous, [id]: value }))
   }
+
+  // Choosing any weight takes the person straight to the next step.
+  useEffect(() => {
+    if (!hasWeight) return
+
+    const areas = areasRef.current
+    if (!areas) return
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    areas.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }, [hasWeight, selectedWeightId])
 
   // When the closing note appears, bring it into view smoothly.
   useEffect(() => {
@@ -212,61 +224,44 @@ function LetGoPage() {
             )
           })}
         </div>
-
-        {canFinishWeight && (
-          <div className="let-go-weights-note__actions">
-            <ActionButton onClick={() => setFinished(true)}>
-              Listo
-            </ActionButton>
-          </div>
-        )}
       </StickyNote>
 
-      {/* Step 2: only for "Otra", choose where that weight sits */}
-      {isOtherWeight && (
-        <StickyNote className="let-go-areas-note" tape="purple" fold="right">
-          <h2 className="section-title handwritten">¿Cuál otra?</h2>
+      {/* Step 2: the three control areas, after choosing any weight */}
+      {hasWeight && (
+        <div className="let-go-areas-step" ref={areasRef}>
+          <StickyNote className="let-go-areas-note" tape="purple" fold="right">
+            <h2 className="section-title handwritten">
+              No todo depende de ti. Identifica qué está en tus manos, qué no y
+              quiénes pueden acompañarte.
+            </h2>
 
-          <p className="let-go-areas-note__hint handwritten">
-            Elige solo una de las tres opciones.
-          </p>
+            <p className="let-go-areas-note__hint handwritten">
+              Mira cada una, reflexiona y anota tu respuesta. Para continuar,
+              escribe en las tres.
+            </p>
 
-          <div className="let-go-areas">
-            {controlAreas.map((area) => {
-              const isSelected = selectedAreaId === area.id
-
-              return (
+            <div className="let-go-areas">
+              {controlAreas.map((area) => (
                 <div
                   key={area.id}
-                  className={
-                    isSelected
-                      ? 'let-go-area-card is-selected'
-                      : 'let-go-area-card'
-                  }
+                  className="let-go-area-card is-selected"
                   style={{
                     '--area-color': area.color,
                     '--area-dark': area.dark,
                   }}
                 >
-                  <button
-                    type="button"
-                    className="let-go-area-card__select"
-                    aria-pressed={isSelected}
-                    onClick={() => chooseArea(area.id)}
-                  >
+                  <div className="let-go-area-card__select">
                     <span className="let-go-area-card__header">
                       <span className="let-go-area-card__title handwritten">
                         {area.number}. {area.title}
                       </span>
 
-                      {isSelected && (
-                        <span
-                          className="let-go-area-card__check"
-                          aria-hidden="true"
-                        >
-                          ✓
-                        </span>
-                      )}
+                      <span
+                        className="let-go-area-card__check"
+                        aria-hidden="true"
+                      >
+                        ✓
+                      </span>
                     </span>
 
                     <span className="let-go-area-card__description">
@@ -287,45 +282,49 @@ function LetGoPage() {
                         </span>
                       ))}
                     </span>
-                  </button>
+                  </div>
 
-                  {isSelected && (
-                    <div className="let-go-area-card__answer">
-                      <p className="let-go-area-card__question">
-                        {area.question}
-                      </p>
+                  <div className="let-go-area-card__answer">
+                    <p className="let-go-area-card__question">{area.question}</p>
 
-                      <NoteTextarea
-                        id={`area-answer-${area.id}`}
-                        label="Puedes escribir para ti."
-                        value={areaAnswers[area.id] ?? ''}
-                        onChange={(event) =>
-                          updateAreaAnswer(area.id, event.target.value)
-                        }
-                        placeholder="Escribe con tus propias palabras…"
-                        rows={4}
-                      />
+                    <NoteTextarea
+                      id={`area-answer-${area.id}`}
+                      label="Puedes escribir para ti."
+                      value={areaAnswers[area.id] ?? ''}
+                      onChange={(event) =>
+                        updateAreaAnswer(area.id, event.target.value)
+                      }
+                      placeholder="Escribe con tus propias palabras…"
+                      rows={4}
+                    />
 
-                      <p className="let-go-area-card__disclaimer">
-                        La reflexión no se guarda automáticamente en el
-                        botiquín. Si la copias, evita conservar información
-                        confidencial.
-                      </p>
-                    </div>
-                  )}
+                    <p className="let-go-area-card__disclaimer">
+                      La reflexión no se guarda automáticamente en el botiquín.
+                      Si la copias, evita conservar información confidencial.
+                    </p>
+                  </div>
                 </div>
-              )
-            })}
-          </div>
+              ))}
+            </div>
 
-          {canFinishArea && (
             <div className="let-go-areas-note__actions">
-              <ActionButton onClick={() => setFinished(true)}>
+              <p className="let-go-areas-note__progress handwritten">
+                {completedAreas} / 3 listos
+              </p>
+
+              <p className="let-go-areas-note__progress-hint">
+                Se podrá darle Listo una vez escribas en las tres.
+              </p>
+
+              <ActionButton
+                onClick={() => setFinished(true)}
+                disabled={!canFinish}
+              >
                 Listo
               </ActionButton>
             </div>
-          )}
-        </StickyNote>
+          </StickyNote>
+        </div>
       )}
 
       {/* Closing note, revealed when the flow is complete */}

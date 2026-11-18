@@ -1,7 +1,7 @@
 /* ==========================================================================
    Let go page (second option of "Something happened")
    Three moments: the title and intro, the four weight cards, and the
-   three control areas that appear only when "Otra" is chosen.
+   three control areas that appear after choosing any weight.
    ========================================================================== */
 
 /* ------------------------------------------------------------------
@@ -109,7 +109,6 @@
 
 .let-go-weight-card--other {
   font-style: normal;
-  font-weight: 700;
 }
 
 .let-go-weight-card__check {
@@ -141,9 +140,19 @@
 }
 
 /* ------------------------------------------------------------------
-   Step 2: the three control areas (only after choosing "Otra")
+   Step 2: the three control areas (after choosing any weight)
    Three columns, like the printed table of the original exercise.
    ------------------------------------------------------------------ */
+
+/* Wrapper so the page can scroll to this step when a weight is chosen */
+.let-go-areas-step {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  max-width: 940px;
+  scroll-margin-top: 24px;
+}
+
 .let-go-areas-note {
   --note-dark: #6d5f93; /* Dark lilac: border and fold keep the note hue */
 
@@ -191,14 +200,7 @@
     color-mix(in srgb, var(--area-dark) 16%, transparent);
   color: #5c554e;
 
-  transition: transform 0.2s ease, background-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.let-go-area-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 3px 5px 0
-    color-mix(in srgb, var(--area-dark) 22%, transparent);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .let-go-area-card.is-selected {
@@ -211,27 +213,21 @@
     color-mix(in srgb, var(--area-dark) 22%, transparent);
 }
 
-/* The whole top of the card is the selectable area, so the writing
-   field can live inside the card without nesting a field in a button */
+/* Top of the card: title, description and examples. The writing field
+   lives below it, inside the same card. */
 .let-go-area-card__select {
   flex: 1;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 7px;
   width: 100%;
   padding: 16px 16px 14px;
 
-  border: 0;
   background-color: transparent;
   font-family: inherit;
   color: inherit;
   text-align: left;
-  cursor: pointer;
-}
-
-.let-go-area-card__select:focus-visible {
-  outline: 2px solid #38332e;
-  outline-offset: 2px;
 }
 
 .let-go-area-card__header {
@@ -334,10 +330,26 @@
 
 .let-go-areas-note__actions {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   padding-top: 2px;
+}
+
+/* Progress above "Listo": how many cards already have an answer */
+.let-go-areas-note__progress {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #6d5f93;
+}
+
+.let-go-areas-note__progress-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #7a7168;
+  text-align: center;
 }
 
 /* ------------------------------------------------------------------
@@ -407,13 +419,11 @@
     animation: none;
   }
 
-  .let-go-weight-card,
-  .let-go-area-card {
+  .let-go-weight-card {
     transition: none;
   }
 
-  .let-go-weight-card:hover,
-  .let-go-area-card:hover {
+  .let-go-weight-card:hover {
     transform: none;
   }
 }
