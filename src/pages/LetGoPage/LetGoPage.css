@@ -107,10 +107,6 @@
   outline-offset: 2px;
 }
 
-.let-go-weight-card--other {
-  font-style: normal;
-}
-
 .let-go-weight-card__check {
   position: absolute;
   top: 6px;
@@ -323,6 +319,7 @@
 .let-go-area-card__disclaimer {
   margin: 0;
   font-size: 0.68rem;
+  font-style: italic;
   line-height: 1.4;
   color: #7a7168;
   text-align: center;
@@ -347,6 +344,7 @@
 .let-go-areas-note__progress-hint {
   margin: 0;
   font-size: 0.78rem;
+  font-style: italic;
   line-height: 1.4;
   color: #7a7168;
   text-align: center;

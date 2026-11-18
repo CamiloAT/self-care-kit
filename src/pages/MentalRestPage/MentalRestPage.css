@@ -100,6 +100,7 @@
   margin: 0;
   font-family: 'Caveat', cursive;
   font-size: 1.1rem;
+  font-style: italic;
   line-height: 1;
   color: color-mix(in srgb, var(--note-dark, #5f7d5a) 80%, #38332e);
 }
@@ -107,6 +108,7 @@
 .mental-rest-note__disclaimer {
   margin: 0;
   font-size: 0.72rem;
+  font-style: italic;
   line-height: 1.45;
   color: #8a8279;
 }
@@ -131,6 +133,7 @@
 .mental-rest-actions__hint {
   margin: 0;
   font-size: 0.8rem;
+  font-style: italic;
   line-height: 1.4;
   color: #8a7630;
   text-align: center;

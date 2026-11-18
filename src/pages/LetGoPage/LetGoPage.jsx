@@ -28,7 +28,6 @@ const weights = [
   {
     id: 'other',
     quote: 'Alguna otra',
-    isOther: true,
   },
 ]
 
@@ -203,7 +202,6 @@ function LetGoPage() {
                 type="button"
                 className={[
                   'let-go-weight-card',
-                  weight.isOther ? 'let-go-weight-card--other' : '',
                   isSelected ? 'is-selected' : '',
                 ]
                   .filter(Boolean)
@@ -212,7 +210,7 @@ function LetGoPage() {
                 onClick={() => chooseWeight(weight.id)}
               >
                 <span className="let-go-weight-card__quote">
-                  {weight.isOther ? weight.quote : `“${weight.quote}”`}
+                  {`“${weight.quote}”`}
                 </span>
 
                 {isSelected && (
@@ -313,7 +311,7 @@ function LetGoPage() {
               </p>
 
               <p className="let-go-areas-note__progress-hint">
-                Se podrá darle Listo una vez escribas en las tres.
+                Se podrá darle “Listo” una vez escribas en las tres.
               </p>
 
               <ActionButton

@@ -418,6 +418,7 @@
 .support-actions__hint {
   margin: 0;
   font-size: 0.8rem;
+  font-style: italic;
   line-height: 1.4;
   color: #8a7630;
   text-align: center;
