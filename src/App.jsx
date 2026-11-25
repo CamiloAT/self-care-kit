@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import KitNav from './components/KitNav/KitNav.jsx'
 import ScrollToTop from './components/ScrollToTop/ScrollToTop.jsx'
 import { sections } from './data/sections.js'
+import BodyAttentionPage from './pages/BodyAttentionPage/BodyAttentionPage.jsx'
 import Breathing4x4Page from './pages/Breathing4x4Page/Breathing4x4Page.jsx'
 import CalmDownPage from './pages/CalmDownPage/CalmDownPage.jsx'
 import ExhaustedPage from './pages/ExhaustedPage/ExhaustedPage.jsx'
@@ -82,6 +83,10 @@ function AppShell() {
           />
 
           <Route path="/exhausted" element={<ExhaustedPage />} />
+          <Route
+            path="/exhausted/body-attention"
+            element={<BodyAttentionPage />}
+          />
           <Route
             path="/exhausted/mental-rest"
             element={<MentalRestPage />}

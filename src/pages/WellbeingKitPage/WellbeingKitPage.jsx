@@ -90,6 +90,7 @@ const wellbeingTools = [
     title: 'Mi cuerpo también necesita atención',
     description:
       'Realizar pausas activas para liberar tensiones, activar el cuerpo y promover el bienestar físico.',
+    to: '/exhausted/body-attention',
     color: '#a895e0',
     dark: '#6d5f93',
     tape: 'purple',

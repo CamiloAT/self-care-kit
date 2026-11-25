@@ -7,12 +7,13 @@ import './ExhaustedPage.css'
 /**
  * Ways to recover energy after exhaustion.
  * Each option carries its own tint and the matching dark tone used by the
- * tab frame. Only the guided video is still waiting for its content.
+ * tab frame.
  */
 const reactivationOptions = [
   {
     label: 'Mi cuerpo también necesita atención',
     description: 'Video guiado',
+    to: '/exhausted/body-attention',
     color: '#7fbf9c',
     dark: '#5f7d5a',
   },

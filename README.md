@@ -17,6 +17,7 @@ A notebook-styled emotional first-aid kit for people who accompany, listen to an
 * **Notebook aesthetic:** every view is assembled from sticky notes, tape, folded corners, pins, handwritten typography, pastel paper and hand-drawn annotations.
 * **Four self-care paths:** calm down, process a difficult situation, recover from exhaustion and prevent burnout, each with its own color and set of tools.
 * **Guided audio with synced transcript:** a custom player highlights the transcript as the recording advances, keeping the content accessible without leaving the page.
+* **Guided video:** an embedded YouTube active break inside a paper frame, closed with a note once the person marks the pause as done.
 * **Interactive exercises:** grounding steps, emotion naming, letting go, mental rest, rest commitment, a jigsaw puzzle, a self-care traffic light and a support-network map.
 * **Animated 4x4 breathing:** a dot walks around a square at four seconds per side, with synchronized woodblock cues and a mute toggle.
 * **Wellbeing kit gallery:** all tools gathered in one responsive gallery, grouped by section, with available pages linked and upcoming tools clearly marked.
@@ -39,6 +40,7 @@ A notebook-styled emotional first-aid kit for people who accompany, listen to an
 | Let go (`/something-happened/let-go`) | Sort what weighs on you into what you can act on, what needs support and what is outside your control. |
 | Making space (`/something-happened/making-space`) | Guided audio plus reflection prompts to recognize what the situation left behind. |
 | Exhausted (`/exhausted`) | Section 03: ways to recover energy and recognize accumulated tiredness. |
+| Body attention (`/exhausted/body-attention`) | Guided YouTube video framed like a pasted photo, with a closing note once the active break is marked as done. |
 | Mental rest (`/exhausted/mental-rest`) | Four-question written reflection that reveals a closing note when completed. |
 | Rest commitment (`/exhausted/rest-commitment`) | Build a concrete commitment to rest and self-care. |
 | Puzzle (`/exhausted/puzzle`) | A quiet 4x5 jigsaw puzzle with no intro or return link: just drag the pieces into place. |
