@@ -63,6 +63,7 @@ function MakingSpacePage() {
 
         <AudioPlayer
           src={makingSpaceAudio.src}
+          ambientSrc={makingSpaceAudio.ambient}
           segments={makingSpaceAudio.segments}
           onStart={() => setFinished(false)}
           onEnded={() => setFinished(true)}

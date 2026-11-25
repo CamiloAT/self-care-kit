@@ -79,6 +79,7 @@ function GuidedAudio({ audio }) {
 
         <AudioPlayer
           src={audio.src}
+          ambientSrc={audio.ambient}
           segments={audio.segments}
           onStart={() => setFinished(false)}
           onEnded={() => setFinished(true)}
