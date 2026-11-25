@@ -160,6 +160,6 @@ self-care-kit/
 | Name | Role | GitHub |
 |---|---|---|
 | **Camilo Andres Arias Tenjo** | Frontend development | [@CamiloAT](https://github.com/CamiloAT) |
-| **Brenda Daiyan Aviles Pardo** | Psychologist in training · Content and psychological guidance | — |
+| **Brenda Daiyan Aviles Pardo** | Content and psychological guidance | — |
 
 *Joint self-care tools development*
