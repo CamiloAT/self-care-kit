@@ -10,6 +10,8 @@
 
 A notebook-styled emotional first-aid kit for people who accompany, listen to and care for others. Through short guided pauses, reflective exercises and support resources, the app helps visitors recognize what they feel and choose a small next step for their own wellbeing. The interface is written in Spanish.
 
+The project was developed together with a psychologist in training to be used at the **Comisaría Cuarta de Familia de Tunja** (Colombia), as a tool to support the emotional care of the people who come to the station.
+
 ---
 
 ## Main Features
@@ -52,7 +54,7 @@ A notebook-styled emotional first-aid kit for people who accompany, listen to an
 
 ---
 
-## Execution and Development Guide
+## Run Locally
 
 1. **Clone the repository**
 
@@ -86,22 +88,6 @@ A notebook-styled emotional first-aid kit for people who accompany, listen to an
 
    ```bash
    npm run lint
-   ```
-
-6. **Deploy on Vercel**
-
-   The repository includes a `vercel.json` with the Vite build settings and the SPA rewrite that React Router needs for deep links.
-
-   * Push the project to GitHub.
-   * In Vercel, select **Add New → Project** and import the repository.
-   * Keep the detected settings: framework **Vite**, build command `npm run build`, output directory `dist`.
-   * Deploy. No environment variables are required.
-
-   You can also deploy from the terminal:
-
-   ```bash
-   npx vercel
-   npx vercel --prod
    ```
 
 > **Note:** Vite 8 requires Node.js `^20.19.0` or `>=22.12.0`. The project has no environment variables, database or backend to configure.
@@ -171,8 +157,9 @@ self-care-kit/
 
 ## Authors
 
-| Name | GitHub |
-|---|---|
-| **Camilo Andres Arias Tenjo** | [@CamiloAT](https://github.com/CamiloAT) |
+| Name | Role | GitHub |
+|---|---|---|
+| **Camilo Andres Arias Tenjo** | Frontend development | [@CamiloAT](https://github.com/CamiloAT) |
+| **Brenda Daiyan Aviles Pardo** | Psychologist in training · Content and psychological guidance | — |
 
-*Frontend Development*
+*Joint self-care tools development*
