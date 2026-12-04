@@ -6,6 +6,7 @@
 [![Tone.js](https://img.shields.io/badge/Tone.js-15-1F2937?style=flat)](https://tonejs.github.io/)
 [![react-sounds](https://img.shields.io/badge/react--sounds-1.0-7C3AED?style=flat)](https://www.reactsounds.com/)
 [![Oxlint](https://img.shields.io/badge/Oxlint-enabled-0F172A?style=flat)](https://oxc.rs/)
+[![License](https://img.shields.io/badge/license-MIT-2E8B57?style=flat)](./LICENSE)
 [![Status](https://img.shields.io/badge/status-active-2E8B57?style=flat)](#)
 
 A notebook-styled emotional first-aid kit for people who accompany, listen to and care for others. Through short guided pauses, reflective exercises and support resources, the app helps visitors recognize what they feel and choose a small next step for their own wellbeing. The interface is written in Spanish.
@@ -151,7 +152,13 @@ self-care-kit/
 | Sound effects | react-sounds 1.0 + Howler.js |
 | Annotations | rough-notation 0.5 |
 | Linting | Oxlint |
-| Assets | PNG, MP3 and SVG |
+| Assets | PNG, M4A, MP3 and SVG |
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE). You are free to use, copy, modify and share this project, as long as the copyright notice is kept.
 
 ---
 
